@@ -1,0 +1,11 @@
+name = "gauss_circle"
+version = "0.1.0"
+defaultTargets = ["GaussCircle"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "GaussCircle"
