@@ -2,19 +2,21 @@
 
 [Read the 32-page proof draft](gauss-circle-upper-bound.pdf) · 31 December 2026
 
-**Status — proposed bound, open for review.** The manuscript uses recent preprints as analytic inputs. The full argument has not been independently verified or proved in Lean. The PDF is the original research draft and credits ChatGPT in its metadata.
+**Authorship.** GPT-6.3 Astra developed the proposed proof entirely on its own, with minimal human input from [@peleg773](https://github.com/peleg773).
+
+**Status — proposed bound, open for review.** The manuscript uses recent preprints as analytic inputs. The full argument has not been independently verified or proved in Lean.
 
 For real squared radius $T$, let
 
-$$
-E(T)=\#\{(a,b)\in\mathbb Z^2:a^2+b^2\le T\}-\pi T.
-$$
+```math
+E(T) = \left\lvert \lbrace (a,b) \in \mathbb{Z}^2 \mid a^2+b^2 \le T \rbrace \right\rvert - \pi T.
+```
 
 The proposed Theorem 1 asserts that for every $\varepsilon>0$ there exists $C_\varepsilon>0$ such that
 
-$$
-|E(r^2)|\le C_\varepsilon r^{13/21+\varepsilon}\qquad(r\ge 2).
-$$
+```math
+|E(r^2)| \le C_\varepsilon r^{13/21+\varepsilon} \qquad (r \ge 2).
+```
 
 The equivalent exponent in $T$ is $13/42+\varepsilon$. The boundary is included. The exponent comes from the meeting of the two-interval sieve and the twelfth-moment estimate at $p=9/14$ and $m=1/2$. The higher range also uses a local tenth moment.
 
