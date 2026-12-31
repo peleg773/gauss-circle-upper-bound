@@ -114,6 +114,15 @@ example : GaussCircle.Dual.Pair.High.RowTransform := GaussCircle.Dual.Pair.High.
 #print GaussCircle.Dual.Pair.High.term
 #print GaussCircle.Dual.Pair.RobertSargos
 #print GaussCircle.Dual.Pair.reciprocalEighthQuads
+#print GaussCircle.Dual.Pair.Eighth.label
+#print GaussCircle.Dual.Pair.Eighth.distinct
+#print GaussCircle.Dual.Pair.Eighth.DistinctBound
+#check GaussCircle.Dual.Pair.Eighth.spacing_iff_distinct
+#print axioms GaussCircle.Dual.Pair.Eighth.spacing_iff_energy
+#print axioms GaussCircle.Dual.Pair.Eighth.remove_repeats
+#print axioms GaussCircle.Dual.Pair.Eighth.spacing_iff_distinct
+example : Dual.Pair.RobertSargos ↔ Dual.Pair.Eighth.DistinctBound :=
+  Dual.Pair.Eighth.spacing_iff_distinct
 #print GaussCircle.Dual.Pair.FrequencyBands
 #print GaussCircle.Dual.Pair.BandBound
 #print GaussCircle.Dual.Pair.column
@@ -161,6 +170,9 @@ example : GaussCircle.Dual.Pair.High.RowTransform := GaussCircle.Dual.Pair.High.
 #print GaussCircle.Sampling.Norms
 #print GaussCircle.Arc.norm
 #check GaussCircle.radius_of_sources
+#check GaussCircle.radius_of_extended_cubic
+#print axioms GaussCircle.small_m_of_cubic
+#print axioms GaussCircle.radius_of_extended_cubic
 #check GaussCircle.radius_of_patches
 #print GaussCircle.Sampling.ThirdTransform
 #print GaussCircle.Arc.Horizontal.Directional
@@ -204,7 +216,7 @@ example : GaussCircle.Dual.Pair.High.RowTransform := GaussCircle.Dual.Pair.High.
 #print axioms GaussCircle.Sampling.sample_of_inputs
 #print axioms GaussCircle.radius_of_sources
 
--- Check both statements again with the count and exponent written out.
+-- Check the radius statements again with the count and exponent written out.
 example : ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r →
     |((Set.ncard {z : ℤ × ℤ | (z.1:ℝ)^2 + (z.2:ℝ)^2 ≤ r^2} : ℕ) : ℝ) -
       Real.pi * r^2| ≤ C * r^(2/3 + ε) :=
@@ -232,7 +244,22 @@ example
     (wa : Dual.Wang.Proposition21)
     (levels : Dual.ProjectedLevels)
     (rs : Dual.Pair.RobertSargos)
-    (ty : Dual.ExponentPair (18/199) (593/796))
+    (gm : Cubic.Moment)
+    (std : Standard.Estimate)
+    (arcs : Sampling.PointArcs)
+    (d12 : Sampling.MomentEstimate .twelve)
+    (d8 : Sampling.MomentEstimate .eight)
+    (d10 : Sampling.MomentEstimate .ten) :
+    ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r →
+    |((Set.ncard {z : ℤ × ℤ | (z.1:ℝ)^2 + (z.2:ℝ)^2 ≤ r^2} : ℕ) : ℝ) -
+      Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
+  GaussCircle.radius_of_extended_cubic hb wa levels rs gm std arcs d12 d8 d10
+
+example
+    (hb : Dual.ExponentPair (1/100) (14/15))
+    (wa : Dual.Wang.Proposition21)
+    (levels : Dual.ProjectedLevels)
+    (rs : Dual.Pair.Eighth.DistinctBound)
     (gm : Cubic.Moment)
     (std : Standard.Estimate)
     (arcs : Sampling.PointArcs)
@@ -244,7 +271,7 @@ example
     ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r →
     |((Set.ncard {z : ℤ × ℤ | (z.1:ℝ)^2 + (z.2:ℝ)^2 ≤ r^2} : ℕ) : ℝ) -
       Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
-  GaussCircle.radius_of_patches hb wa levels rs ty gm std arcs d12 d8 third direction patches
+  GaussCircle.radius_of_patches hb wa levels rs gm std arcs d12 d8 third direction patches
 
 -- Page 23 divides by the square root of KL after taking the maximum.
 example (q K L t c : ℝ) : Arc.norm q K L t c =
@@ -263,6 +290,8 @@ run_cmd do
       ``GaussCircle.Dual.levels_of_caps, ``GaussCircle.Dual.Pair.clipped_sieve, ``GaussCircle.Dual.Pair.By_eps,
       ``GaussCircle.Dual.Pair.High.main_sieve, ``GaussCircle.Dual.Pair.High.return_rows,
       ``GaussCircle.Dual.Poisson.vanDerCorput_poisson_sharp, ``GaussCircle.Dual.Poisson.negative_fresnel,
+      ``GaussCircle.Dual.Pair.Eighth.spacing_iff_energy, ``GaussCircle.Dual.Pair.Eighth.remove_repeats,
+      ``GaussCircle.Dual.Pair.Eighth.spacing_iff_distinct,
       ``GaussCircle.Dual.Pair.High.row_transform, ``GaussCircle.Dual.Pair.High.frequency_bands, ``GaussCircle.Dual.Pair.nonzero_of_bands, ``GaussCircle.Dual.Wang.lemma22_of_prop21, ``GaussCircle.Dual.root_of_exponent,
        ``GaussCircle.Dual.transform_rows, ``GaussCircle.Sieve.lemma6_uniform, ``GaussCircle.Dual.middle_of_sources,
       ``GaussCircle.Cubic.spacing_all, ``GaussCircle.Cubic.dual_spacing,
@@ -271,6 +300,7 @@ run_cmd do
       ``GaussCircle.Arc.Horizontal.Patch.plain_integrable, ``GaussCircle.Arc.Horizontal.Patch.maximal_integrable,
       ``GaussCircle.Arc.Horizontal.Patch.of_envelope, ``GaussCircle.Arc.Horizontal.cut_moment,
       ``GaussCircle.Sampling.tenth_of_patches, ``GaussCircle.radius_of_patches,
+      ``GaussCircle.small_m_of_cubic, ``GaussCircle.radius_of_extended_cubic,
       ``GaussCircle.radius_of_remaining, ``GaussCircle.radius_of_sources] do
     for ax in ← Lean.collectAxioms name do
       unless permitted.contains ax do

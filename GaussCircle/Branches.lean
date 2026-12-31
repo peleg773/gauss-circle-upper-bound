@@ -27,7 +27,7 @@ theorem middle_count (pairs : Dual.FifthPairs) : Dual.ArithmeticPairs := by
 
 theorem cubic_of_moment (gm : Cubic.Moment) :
     ∀ ε : ℝ, 0 < ε → ∃ D : ℝ, 0 < D ∧ ∀ T : ℝ, 4 ≤ T →
-      ∀ (b : Block T) (H : ℕ), b.H = H → 9/14 ≤ b.p → 0.4 ≤ b.m → b.m ≤ m₀ b.p →
+      ∀ (b : Block T) (H : ℕ), b.H = H → 9/14 ≤ b.p → 1/2 - 9*b.p/56 ≤ b.m → b.m ≤ m₀ b.p →
         b.S ≤ D*T^(θ+ε) := by
   intro ε hε
   obtain ⟨A,ha,hs⟩ := Cubic.rows gm hε
@@ -46,12 +46,38 @@ def SampleEstimate : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ D : ℝ, 0 < D ∧ ∀ T : ℝ, 4 ≤ T →
     ∀ (b : Block T) (H : ℕ), b.H = H → SampleRegion b.p b.m → b.S ≤ D*T^(θ+ε)
 
-theorem retained_of_branches
+/-- The small-m part of §7.3 after excluding the already settled harmonics. -/
+def SmallMEstimate : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ T : ℝ, 4 ≤ T →
+    ∀ (b : Block T) (H : ℕ), b.H = H → Remaining b.p b.m →
+      9/14 ≤ b.p → b.m ≤ 0.4 → b.S ≤ C*T^(θ+ε)
+
+/-- The route in the draft, via Trudgian–Yang. -/
+theorem small_m_of_pair (ty : Dual.RootPair (18/199) (593/796)) : SmallMEstimate := by
+  intro ε hε
+  obtain ⟨D,hd,hD⟩ := Dual.block_of_pair ty ε hε
+  refine ⟨D,hd,?_⟩
+  intro T ht b H hh hr _ ml
+  exact hD b ht hh (Dual.length_le b ht hr.2.1.le) (Dual.high_pair (b.parameters ht).2.1 ml)
+
+/-- The extended Lemma 8 covers the same range. The condition h > 1/12
+puts m above the diagonal threshold even at the largest p. -/
+theorem small_m_of_cubic (gm : Cubic.Moment) : SmallMEstimate := by
+  intro ε hε
+  obtain ⟨D,hd,hD⟩ := cubic_of_moment gm ε hε
+  refine ⟨D,hd,?_⟩
+  intro T ht b H hh hr lo ml
+  have hi := (b.parameters ht).2.1
+  have large := hr.2.2
+  unfold h at large
+  exact hD T ht b H hh lo (by linarith) (by unfold m₀ θ; linarith)
+
+theorem retained_of_small_m
     (hb : Dual.RootPair (1/100) (14/15))
     (wa : Dual.Wang.Lemma22)
     (levels : Dual.LocalizedLevels)
     (nz : Dual.Pair.NonzeroDyads)
-    (ty : Dual.RootPair (18/199) (593/796))
+    (high : SmallMEstimate)
     (gm : Cubic.Moment)
     (std : Standard.Estimate)
     (sampled : SampleEstimate) : Prefix.RetainedEstimate θ := by
@@ -60,7 +86,7 @@ theorem retained_of_branches
   obtain ⟨A,ha,hA⟩ := Dual.block_of_pair hb ε hε
   obtain ⟨B,hb',hB⟩ := Dual.Wang.of_sources wa count ε hε
   obtain ⟨C,hc,hC⟩ := Dual.middle_of_sources levels (middle_count count) ε hε
-  obtain ⟨D,hd,hD⟩ := Dual.block_of_pair ty ε hε
+  obtain ⟨D,hd,hD⟩ := high ε hε
   obtain ⟨E,he,hE⟩ := cubic_of_moment gm ε hε
   obtain ⟨F,hf,hF⟩ := Standard.bound std ε hε
   obtain ⟨G,hg,hG⟩ := sampled ε hε
@@ -88,9 +114,9 @@ theorem retained_of_branches
       push Not at hw
       exact lift (by unfold K; linarith) (hC T hT b d.H hH ⟨hw.2.le,hu,hw.1.le⟩)
     rcases le_or_gt b.m 0.4 with ml | ml
-    · exact lift (by unfold K; linarith) (hD b hT hH hn (Dual.high_pair hi ml))
+    · exact lift (by unfold K; linarith) (hD T hT b d.H hH hr lo.le ml)
     rcases le_or_gt b.m (m₀ b.p) with h₀ | h₀
-    · exact lift (by unfold K; linarith) (hE T hT b d.H hH lo.le ml.le h₀)
+    · exact lift (by unfold K; linarith) (hE T hT b d.H hH lo.le (by linarith) h₀)
     by_cases hs : edge b.p ≤ z b.p b.m ∨ 5/7 ≤ b.p + max (z b.p b.m) 0
     · exact lift (by unfold K; linarith) (hF T hT b d.H hH lo.le hh ml h₀ hs)
     push Not at hs
@@ -98,5 +124,16 @@ theorem retained_of_branches
       (hG T hT b d.H hH ⟨lo,hi,ml,mh,hr.2.2,h₀,hs.1,hs.2⟩)
   · exact (outside_remaining b hT hr).trans (mul_le_mul (by unfold K; linarith)
       (Real.rpow_le_rpow_of_exponent_le ht (by linarith)) (by positivity) hk.le)
+
+theorem retained_of_branches
+    (hb : Dual.RootPair (1/100) (14/15))
+    (wa : Dual.Wang.Lemma22)
+    (levels : Dual.LocalizedLevels)
+    (nz : Dual.Pair.NonzeroDyads)
+    (ty : Dual.RootPair (18/199) (593/796))
+    (gm : Cubic.Moment)
+    (std : Standard.Estimate)
+    (sampled : SampleEstimate) : Prefix.RetainedEstimate θ :=
+  retained_of_small_m hb wa levels nz (small_m_of_pair ty) gm std sampled
 
 end GaussCircle

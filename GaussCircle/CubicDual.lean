@@ -109,7 +109,7 @@ theorem dual_pairs {T ω U X Y : ℝ} {H : ℕ} {Ω : Finset (ℕ × ℕ)}
 /-- Apply the spacing result to dual rows at the rounded cubic length,
 including the exact Euclidean cubic tolerance (not modulo one). -/
 theorem dual_spacing {T ω p m C : ℝ} {H : ℕ} {Ω : Finset (ℕ × ℕ)}
-    (hT : 1 ≤ T) (lo : 9/14 ≤ p) (hi : p ≤ 29/42) (ml : 0.4 ≤ m) (mh : m ≤ m₀ p)
+    (hT : 1 ≤ T) (lo : 9/14 ≤ p) (hi : p ≤ 29/42) (ml : 1/2 - 9*p/56 ≤ m) (mh : m ≤ m₀ p)
     (hC : 1 ≤ C) (hh : (H:ℝ) = T^(h p m))
     (incl : Ω ⊆ Dual.sites H (Dual.band (T^(p-m)))) (P : Ω → Ω → Prop)
     (proj : ∀ i j, P i j →

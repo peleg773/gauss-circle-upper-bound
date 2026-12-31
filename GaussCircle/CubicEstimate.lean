@@ -62,7 +62,7 @@ theorem ratio45_nonneg (T p m X Y : ℝ) : 0 ≤ ratio45 T p m X Y :=
 
 /-- The estimate on p. 29, with uniform constants, for every T ≥ 1. -/
 theorem spacing_all (hT : 1 ≤ T) (lo : 9/14 ≤ p) (hi : p ≤ 29/42)
-    (ml : 0.4 ≤ m) (mh : m ≤ m₀ p) (hC : 1 ≤ C) (hx : 0 ≤ X)
+    (ml : 1/2 - 9*p/56 ≤ m) (mh : m ≤ m₀ p) (hC : 1 ≤ C) (hx : 0 ≤ X)
     (hX : X ≤ C/(J T p m)^2) (hY : Y ≤ 2*C/(J T p m)^3) :
     ratio45 T p m X Y ≤ spacingConstant C*(1+log T) * T^(-(47*p/28 - 2*m)) := by
   have ht : 0 < T := by linarith
@@ -92,7 +92,7 @@ theorem spacing_all (hT : 1 ≤ T) (lo : 9/14 ≤ p) (hi : p ≤ 29/42)
 def rhs46 (T p m X Y : ℝ) : ℝ :=
   T^(p/4) + T^(p/2) * (T^(max (-(lam p m)) 0)*ratio45 T p m X Y)^(1/qStar p m)
 
-theorem order_bound (lo : 9/14 ≤ p) (hi : p ≤ 29/42) (ml : 0.4 ≤ m)
+theorem order_bound (lo : 9/14 ≤ p) (hi : p ≤ 29/42) (ml : 1/2 - 9*p/56 ≤ m)
     (mh : m ≤ m₀ p) : 8 ≤ qStar p m := by
   unfold m₀ θ at mh
   have hx : 0 < x p m := by unfold x; linarith
@@ -103,7 +103,7 @@ theorem order_bound (lo : 9/14 ≤ p) (hi : p ≤ 29/42) (ml : 0.4 ≤ m)
   unfold qStar
   linarith
 
-theorem quarter_le (lo : 9/14 ≤ p) (hi : p ≤ 29/42) (ml : 0.4 ≤ m)
+theorem quarter_le (lo : 9/14 ≤ p) (hi : p ≤ 29/42) (ml : 1/2 - 9*p/56 ≤ m)
     (mh : m ≤ m₀ p) : p/4 ≤ cubic p m := by
   unfold m₀ θ at mh
   unfold cubic
@@ -114,7 +114,7 @@ theorem quarter_le (lo : 9/14 ≤ p) (hi : p ≤ 29/42) (ml : 0.4 ≤ m)
 /-- Unconditional evaluation of (46) including the full pair factor,
 the long-interval correction and the logarithm from the harmonic sum. -/
 theorem estimate46 (hT : 1 ≤ T) (lo : 9/14 ≤ p) (hi : p ≤ 29/42)
-    (ml : 0.4 ≤ m) (mh : m ≤ m₀ p) (hC : 1 ≤ C) (hx : 0 ≤ X)
+    (ml : 1/2 - 9*p/56 ≤ m) (mh : m ≤ m₀ p) (hC : 1 ≤ C) (hx : 0 ≤ X)
     (hX : X ≤ C/(J T p m)^2) (hY : Y ≤ 2*C/(J T p m)^3) :
     rhs46 T p m X Y ≤ (1+spacingConstant C)*(1+log T)*T^(cubic p m) := by
   let K := spacingConstant C*(1+log T)
@@ -156,7 +156,7 @@ theorem estimate46 (hT : 1 ≤ T) (lo : 9/14 ≤ p) (hi : p ≤ 29/42)
 The premise is the reduction in (46); no pair or discrepancy estimate
 is needed from the caller. -/
 theorem lemma8_of_46 {η A : ℝ} (b : Block T) (hT : 4 ≤ T)
-    (lo : 9/14 ≤ b.p) (ml : 0.4 ≤ b.m) (mh : b.m ≤ m₀ b.p)
+    (lo : 9/14 ≤ b.p) (ml : 1/2 - 9*b.p/56 ≤ b.m) (mh : b.m ≤ m₀ b.p)
     (hA : 0 ≤ A) (hη : 0 < η) (hC : 1 ≤ C) (hx : 0 ≤ X)
     (hX : X ≤ C/(J T b.p b.m)^2) (hY : Y ≤ 2*C/(J T b.p b.m)^3)
     (eq46 : b.S ≤ A*T^η * rhs46 T b.p b.m X Y) :

@@ -12,7 +12,7 @@ open MeasureTheory
 variable {T p m η τ K : ℝ} {J : ℕ}
 
 private theorem range_bounds (lo : 9/14 ≤ p) (hi : p ≤ 29/42)
-    (ml : 0.4 ≤ m) (mh : m ≤ m₀ p) :
+    (ml : 1/2 - 9*p/56 ≤ m) (mh : m ≤ m₀ p) :
     0 < x p m ∧ x p m ≤ 1 ∧ 0 ≤ max (lam p m) 0 / x p m ∧
       max (lam p m) 0 / x p m ≤ 2 := by
   unfold m₀ θ at mh
@@ -75,7 +75,7 @@ in frequency space, the cubic moment costs v J^q times the stated loss.
 The extra factor for negative λ is outside the mesh loss. -/
 theorem scaled_moment (gm : Moment) (he : 0 < η) :
     ∃ K : ℝ, 1 ≤ K ∧ ∀ {T p m : ℝ}, 1 ≤ T → 9/14 ≤ p → p ≤ 29/42 →
-      0.4 ≤ m → m ≤ m₀ p →
+      1/2 - 9*p/56 ≤ m → m ≤ m₀ p →
       let J := Dual.cubicLength T p m
       ∀ b : Fin J → ℂ, (∀ k, ‖b k‖ ≤ 1) →
         (∫ y in window (radiusConstant*T^(-lam p m)), ‖weyl J b y‖ ^ qStar p m) ≤

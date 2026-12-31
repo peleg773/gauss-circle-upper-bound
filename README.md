@@ -40,7 +40,7 @@ theorem radius_of_sources
     (d10 : Sampling.MomentEstimate .ten) : RadiusBound
 ```
 
-All eleven arguments are open proof obligations. [Branches.lean](GaussCircle/Branches.lean) combines their consequences on the actual harmonic prefixes in the disk reduction. The [table of inputs](#what-is-open) gives their mathematical meaning. A second theorem, [`radius_of_patches`](GaussCircle/Patches.lean), replaces the last input by three more specific hypotheses. It has thirteen arguments in total.
+All eleven arguments are open proof obligations. [Branches.lean](GaussCircle/Branches.lean) combines their consequences on the actual harmonic prefixes in the disk reduction. The [table of inputs](#what-is-open) gives their mathematical meaning. The alternative `radius_of_extended_cubic` uses **ten** inputs. It extends the range of Lemma 8 to cover the blocks where the draft uses Trudgian–Yang. [`radius_of_patches`](GaussCircle/Patches.lean) starts with this variant, replaces Robert–Sargos by an equivalent integer count and replaces the last input by three more specific hypotheses. It has twelve arguments in total.
 
 The reduction starts with the Cartesian lattice count, derives the divisor formula for each circle and splits the resulting hyperbola into the four sawtooth sums. Dyadic Fejér majorants and partial summation give a uniform estimate for all real squared radii $T \ge 4$, including integers. [Prefix.lean](GaussCircle/Prefix.lean) proves that these sums use exactly the phases, integer sites and prefix normalization of (1). The [recovery code](GaussCircle/Recovery/PROVENANCE.md) is adapted from Marcin Bartosiak's Apache-2.0 Lean development.
 
@@ -91,6 +91,14 @@ For nonzero winding, Lean uses the fifth coefficient to restrict the first denom
 
 For the remaining bands, Lean has checked the stationary-point identities (4.14)–(4.15), including the half-open endpoint and the factor $16384/25$. It proves the first count $B_x$ in (4.16) by grouping pairs by their greatest common divisors. For the second count $B_y$, the proof splits at $11V/8$ and reduces both groups to Robert–Sargos for the exponent $-1/8$.
 
+Lean proves an [equivalent integer formulation](GaussCircle/Dual/EighthDistinct.lean) for this instance of Robert–Sargos. For $N\ge 8$, define $a_n$ as the largest nonnegative integer satisfying $n a_n^8\le N^{17}$. The remaining estimate asks for at most $C_\varepsilon N^{2+\varepsilon}$ quadruples satisfying
+
+```math
+N/2 < i < j < k < l \le N,\qquad a_i+a_l=a_j+a_k.
+```
+
+[Rounding](GaussCircle/Dual/EighthLabels.lean) and [counting nearby integer labels](GaussCircle/Dual/IntegerSpacing.lean) give [both directions of the equivalence](GaussCircle/Dual/EighthEnergy.lean) for the full range of real tolerances. [Ordering the pairs](GaussCircle/Dual/EighthOrder.lean) costs at most a factor of eight. The repeated indices contribute at most $2N^2$ before this factor. The strictly ordered count is still open in Lean.
+
 The [double large sieve](GaussCircle/Dual/ScalarSieve.lean) is proved by rounding the two coordinates to a common Fourier grid. Two absolutely convergent exponential series restore the real phases. [Interval separation](GaussCircle/Dual/IntervalSieve.lean) uses binary ranks and averaging over signs. Together these estimates handle the half-open stationary window with its exact weights. [HighTransfer.lean](GaussCircle/Dual/HighTransfer.lean) now requires only the Robert–Sargos spacing estimate for these bands.
 
 The theorem [`row_transform`](GaussCircle/Dual/HighTransform.lean) proves the van der Corput transformation for the ninth-root phase with error $O(H/\sqrt{HrV}+\log(2+rV))$. Sharp Poisson summation gives a finite set of integer modes. The first and second derivative tests control modes outside the slope interval or within one unit of an endpoint slope. At an interior saddle $X$, the substitution $h=Xz^9$ turns the phase difference into $-vXs(z-1)^2P(s,z)$, where $s$ is the ratio of ninth roots at the saddle. The [polynomial identities](GaussCircle/Dual/HighShape.lean) remove the apparent singularity at $z=1$. A change of variable and integration by parts give a uniform error, and [the sum over modes](GaussCircle/Dual/HighRow.lean) retains both endpoint contributions.
@@ -102,6 +110,8 @@ For §6, Lean assigns each pair of distinct indices to the first dyadic scale $r
 For $Jr \ge D^{-1/4}$, the proof shifts the indices in each factor and pads to $\lceil Jr+1 \rceil$. The first four coordinates undergo a triangular change of variables preserving the volume of periodic level sets. Applying Wang's Proposition 2.1 at the padded length gives (40) on every translated box. Summing the two tails against a decaying cutoff, splitting at $z/\sqrt{s/r}$ and using the projected moment bounds at orders 16 and 9 gives (39). For shorter separations, Lean derives (41) from the order-20 interval moments and the square-sum estimate at order 11. [ProjectionTransfer.lean](GaussCircle/Dual/ProjectionTransfer.lean) accounts for all three losses. The second derivative bound handles $4D>1$ separately.
 
 For Wang’s sieve, the sixth coordinate contributes a phase of modulus one in each coefficient. Integrating the five-dimensional estimate over this coordinate and using the smoothing boxes from §6 gives the two terms of the discrete sieve. The fifth interval has length $4D$, and the proof checks $J^{-4} \le 4D \le 1$ before applying the estimate.
+
+The alternative route through §7.3 uses [the same pair count](GaussCircle/CubicLengths.lean) down to $m=1/2-9p/56$, where the diagonal contribution reaches the allowed bound. [The spacing argument](GaussCircle/CubicSpacing.lean) bounds the rounding error directly even when $T^{4p/7-m}>1$. In that case the nonzero frequencies in the discrepancy estimate disappear. Since $h>1/12$ implies $m>13/12-p$ and $p\le 29/42$, [the cubic estimate covers the small-$m$ range](GaussCircle/Branches.lean) assuming the same critical cubic moment. The original route through the Trudgian–Yang exponent pair is retained in `radius_of_sources`.
 
 For Lemma 7, a rational slope preserves all weak comparisons of $h-v_{\rm ph}\ell$, including ties. Both integer interval cuts can then be completed on fixed Fourier grids. Only the horizontal arguments change. Their translations and the shear preserve the two-period integral. The angular interval is the difference of two half-planes whose boundaries avoid every site. The maximal operator estimate for these half-planes is still an input.
 
@@ -151,7 +161,7 @@ lake env lean Audit.lean
 LEAN_NUM_THREADS=1 lake env leanchecker GaussCircle
 ```
 
-[Audit.lean](Audit.lean) prints the inputs, target, theorem type and axiom dependencies. It checks the unconditional classical bound and both conditional radius theorems with the lattice count written out and rejects extra axioms on the principal proof paths. The checked declarations use only standard Lean axioms. A theorem argument such as `RemainingEstimates` will not appear as an axiom. The last command is an additional kernel replay. Limit concurrency on memory-constrained hosts. In PowerShell set `$env:LEAN_NUM_THREADS=1` before running `lake env leanchecker GaussCircle`.
+[Audit.lean](Audit.lean) prints the inputs, target, theorem type and axiom dependencies. It checks the unconditional classical bound and the conditional radius theorems with the lattice count written out and rejects extra axioms on the principal proof paths. The checked declarations use only standard Lean axioms. A theorem argument such as `RemainingEstimates` will not appear as an axiom. The last command is an additional kernel replay. Limit concurrency on memory-constrained hosts. In PowerShell set `$env:LEAN_NUM_THREADS=1` before running `lake env leanchecker GaussCircle`.
 
 ## Related work
 

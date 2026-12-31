@@ -21,7 +21,7 @@ variable {T p m N : ℝ} {H : ℕ}
 /-- Prefix form of the cubic sieve. Its only moment assumption is the
 integral over the expanded window, furnished by scaled_moment. -/
 theorem prefix_of_moment (ht : 1 ≤ T) (lo : 9/14 ≤ p) (hi : p ≤ 29/42)
-    (ml : 0.4 ≤ m) (mh : m ≤ m₀ p) (hh : (H:ℝ) = T^(h p m))
+    (ml : 1/2 - 9*p/56 ≤ m) (mh : m ≤ m₀ p) (hh : (H:ℝ) = T^(h p m))
     (R : Dual.Rectangle T (T^p) (T^(p-m)) H) (ω : ℝ) (hn : 0 < N)
     (moment : let J := Dual.cubicLength T p m
       ∀ b : Fin J → ℂ, (∀ k, ‖b k‖ ≤ 1) →
@@ -72,7 +72,7 @@ def variation : ℝ := 1+2*Real.pi*(100^4*1^4)
 only the bounded variation factor, after cancellation of J. -/
 theorem raw_rows (gm : Moment) {η : ℝ} (he : 0 < η) :
     ∃ K : ℝ, 1 ≤ K ∧ ∀ {T : ℝ} (b : Block T) {H : ℕ} (ω : ℝ), 4 ≤ T →
-      b.H = H → 9/14 ≤ b.p → 0.4 ≤ b.m → b.m ≤ m₀ b.p →
+      b.H = H → 9/14 ≤ b.p → 1/2 - 9*b.p/56 ≤ b.m → b.m ≤ m₀ b.p →
       ∀ (l u : ℕ → ℕ) (a : ℕ → ℂ), (∀ i, ‖a i‖ ≤ 1) →
         (∀ i ∈ Ico H (2*H), Ico (l i) (u i) ⊆ Dual.band (T^(b.p-b.m))) →
         ‖Dual.rowSum T ω H l u a‖ ≤ 2*H*J T b.p b.m +

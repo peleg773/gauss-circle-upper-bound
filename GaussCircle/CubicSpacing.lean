@@ -14,11 +14,13 @@ open Real Finset
 variable {s : Box} {a b : ℤ} {E : ℝ}
 
 /-- E represents T^(-η₁), so E⁷ Z³ = U. Smallness of the rounding
-tolerance here only concerns the numerator, before division by d. -/
+tolerance here only concerns the numerator, before division by d.
+We impose the smallness condition on W²/U directly. This also permits
+E > 1, when the nonzero frequency range v ≤ d/E is empty. -/
 structure Range (s : Box) (E : ℝ) : Prop where
   gap : 62*s.H ≤ s.Z
   rounding : 180*(s.W^2/s.U) ≤ E
-  small : E ≤ 1
+  small : s.W^2/s.U ≤ 1
   large : 1 ≤ s.U*E
   square : 1 ≤ s.Z*E^2
   cutoff : s.U ≤ E^7*s.Z^3
@@ -44,8 +46,10 @@ theorem count_rounded (r : Range s E) (ha : a ∈ s.harmonics) (hb : b ∈ s.har
   have ht : 0 ≤ s.tolerance d := by unfold tolerance d; positivity
   have ht' : s.tolerance d ≤ E/d := div_le_div_of_nonneg_right r.rounding hd.le
   have hb' : 1 ≤ s.Z*E := by
-    have h := mul_le_mul_of_nonneg_left r.small (mul_pos hz he).le
-    linarith [r.square]
+    rcases le_total E 1 with hE | hE
+    · have h := mul_le_mul_of_nonneg_left hE (mul_pos hz he).le
+      linarith [r.square]
+    · exact one_le_mul_of_one_le_of_one_le r.Zge hE
   have hm : d*s.Z ≤ (s.Z*E)^2 := by
     unfold d
     linarith [mul_le_mul_of_nonneg_right hd' hz.le, mul_le_mul_of_nonneg_left r.square hz.le]
@@ -89,7 +93,7 @@ theorem spacing (r : Range s E) :
   have hw := s.Wpos
   have hl := log_nonneg s.Hge
   have hx : s.U*s.X/s.Z ≤ 1 := by
-    have h₁ : s.W^2/s.U ≤ 1 := by linarith [r.rounding, r.small]
+    have h₁ : s.W^2/s.U ≤ 1 := r.small
     calc
       _ ≤ s.U*(s.Z/32*(s.W/s.U)^2)/s.Z := by
         exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left s.quad hu.le) hz.le

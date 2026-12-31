@@ -63,7 +63,7 @@ private theorem lengths_bound {T H U Z L E C X Y : ℝ}
     (hY : Y ≤ 2*C/(⌊L⌋₊:ℝ)^3)
     (h₁ : √(T*H) = Z*(√U)^3) (h₂ : L^4*Z = U^2)
     (h₃ : 10^10*C^2*H*L ≤ U) (h₄ : 62*H ≤ Z)
-    (h₅ : 10^10*C^2*L^2 ≤ E*U) (h₆ : E ≤ 1) (h₇ : 1 ≤ U*E)
+    (h₅ : 10^10*C^2*L^2 ≤ E*U) (h₆ : 10^10*C^2*L^2 ≤ U) (h₇ : 1 ≤ U*E)
     (h₈ : 1 ≤ Z*E^2) (h₉ : U ≤ E^7*Z^3) :
     pairCount T H U X Y ≤
       10^8*H*U*(1+1024*C*L*Z/U) + 10^55*H^2*(1024*C*L)*Z*E*(1+log H) := by
@@ -78,7 +78,10 @@ private theorem lengths_bound {T H U Z L E C X Y : ℝ}
   have hs : 180*((1024*C*L)^2/U) ≤ E := by
     rw [← mul_div_assoc, div_le_iff₀ hU]
     linarith [sq_nonneg (C*L)]
-  exact Box.spacing (s := s) (E := E) ⟨h₄,hs,h₆,h₇,h₈,h₉⟩
+  have hsmall' : (1024*C*L)^2/U ≤ 1 := by
+    rw [div_le_iff₀ hU]
+    linarith [sq_nonneg (C*L)]
+  exact Box.spacing (s := s) (E := E) ⟨h₄,hs,hsmall',h₇,h₈,h₉⟩
 
 private theorem absorb {T H U Z L E C S : ℝ}
     (hh : 1 ≤ H) (hu : 0 < U) (hc : 1 ≤ C) (ht : H ≤ T)
@@ -100,10 +103,11 @@ private theorem absorb {T H U Z L E C S : ℝ}
 
 
 /-- Page 29, normalized pair count for the original lengths of Lemma 8.
-For any fixed tolerance constant C the lower threshold on T is uniform
+The extended lower bound 1/2 − 9p/56 on m ensures H U ≤ S, the
+cost of the diagonal. For any fixed C the lower threshold on T is uniform
 in p and m. X and Y may be smaller than the displayed tolerances. -/
 theorem pair_spacing {T p m C X Y : ℝ} (hT : 1 ≤ T)
-    (lo : 9/14 ≤ p) (hi : p ≤ 29/42) (ml : 0.4 ≤ m) (mh : m ≤ m₀ p)
+    (lo : 9/14 ≤ p) (hi : p ≤ 29/42) (ml : 1/2 - 9*p/56 ≤ m) (mh : m ≤ m₀ p)
     (hC : 1 ≤ C) (large : 10^10*C^2 ≤ T^(1/1000:ℝ))
     (hx : 0 ≤ X) (hX : X ≤ C/(J T p m)^2) (hY : Y ≤ 2*C/(J T p m)^3) :
     let H := T ^ (h p m)
@@ -160,7 +164,14 @@ theorem pair_spacing {T p m C X Y : ℝ} (hT : 1 ≤ T)
     unfold x
     push_cast
     linarith
-  have h₆ : E ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hT (by linarith)
+  have h₆ : 10^10*C^2*L^2 ≤ U := by
+    apply (mul_le_mul_of_nonneg_right large (sq_nonneg L)).trans
+    unfold L U
+    rw [← Real.rpow_mul_natCast ht.le, ← Real.rpow_add ht]
+    apply Real.rpow_le_rpow_of_exponent_le hT
+    unfold x
+    push_cast
+    linarith
   have h₇ : 1 ≤ U*E := by
     unfold U E
     rw [← Real.rpow_add ht]
