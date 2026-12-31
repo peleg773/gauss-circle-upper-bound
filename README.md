@@ -22,12 +22,14 @@ The equivalent exponent in $T$ is $13/42+\varepsilon$. The boundary is included.
 
 ## Lean 4 verification
 
-The main checked result is a **conditional implication** in [Reduction.lean](GaussCircle/Reduction.lean).
+[Reciprocal.lean](GaussCircle/Reciprocal.lean) proves the §1 reduction unconditionally. The radius bound **remains conditional** on estimates for the exponential sums in (1).
 
 ```lean
-theorem radius_of_inputs (red : ReciprocalReduction) (est : AnalyticEstimates) :
-    RadiusBound
+theorem reciprocal_reduction : ReciprocalReduction
+theorem radius_of_estimates (est : AnalyticEstimates) : RadiusBound
 ```
+
+The reduction starts with the Cartesian lattice count, derives the divisor formula for each circle and splits the resulting hyperbola into the four sawtooth sums. Dyadic Fejér majorants and partial summation give a uniform estimate for all real squared radii $T \ge 4$, including integers. [Prefix.lean](GaussCircle/Prefix.lean) proves that these sums use exactly the phases, integer sites and prefix normalization of (1). The [recovery code](GaussCircle/Recovery/PROVENANCE.md) is adapted from Marcin Bartosiak's Apache-2.0 Lean development.
 
 [Disk.lean](GaussCircle/Disk.lean) defines the closed disk, proves its finiteness, proves the equivalence of the two radius normalizations and encodes the four reciprocal phases and all interval cuts in (1). [Parameters.lean](GaussCircle/Parameters.lean), [Bounds.lean](GaussCircle/Bounds.lean) and [Coverage.lean](GaussCircle/Coverage.lean) check the exponents and the case split in §7 over the reals, including the endpoints. For the rational term in Lemma 8 the code uses a direct uniform upper bound of 1/1000.
 
@@ -42,12 +44,7 @@ The following results check further steps of the argument.
 
 The phase identities and the integration result are standalone lemmas. Their use in an end-to-end analytic argument remains open.
 
-Two analytic obligations remain open.
-
-- `ReciprocalReduction` asks for the passage from the disk discrepancy to a common bound for the reciprocal sums in §1.
-- `AnalyticEstimates` asks for the uniform bounds on those sums for the ten cases in [`Branch`](GaussCircle/Coverage.lean). This includes the work of justifying the new tenth moment, the two-interval sieve, the cubic estimate, and the applications of the cited results.
-
-The Lean kernel checks the implication with these hypotheses. An axiom check cannot establish the hypotheses themselves.
+The remaining hypothesis [`AnalyticEstimates`](GaussCircle/Reduction.lean) asks for uniform bounds on the actual sums for the eleven cases in [`Branch`](GaussCircle/Coverage.lean). This includes the local tenth moment, the two-interval sieve, the cubic estimate and the applications of the cited results. The kernel checks the implication. An axiom report cannot establish a theorem argument.
 
 ### Reproduce
 

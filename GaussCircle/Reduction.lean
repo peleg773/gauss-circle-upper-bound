@@ -3,7 +3,7 @@ module
 public import GaussCircle.Coverage
 public import GaussCircle.Disk
 
-/-! Separating the two open analytic obligations from the proved implication.
+/-! Separating the disk reduction from the estimates for the sums.
 Every constant is chosen before the radius, block, and prefix. -/
 @[expose] public noncomputable section
 namespace GaussCircle
@@ -50,7 +50,7 @@ theorem squared_of_inputs (red : ReciprocalReduction) (est : AnalyticEstimates) 
       rw [show θ + ε = ε/2 + (θ + ε/2) by ring, Real.rpow_add ht (ε/2) (θ + ε/2)]
       ring
 
-/-- Conditional version of Proposed Theorem 1. Both inputs are unproved. -/
+/-- Composition lemma. The first input is discharged in Reciprocal.lean. -/
 theorem radius_of_inputs (red : ReciprocalReduction) (est : AnalyticEstimates) :
     RadiusBound :=
   squared_iff_radius.mp (squared_of_inputs red est)

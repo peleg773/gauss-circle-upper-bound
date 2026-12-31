@@ -6,7 +6,12 @@ open GaussCircle
 #print GaussCircle.RadiusBound
 #print GaussCircle.ReciprocalReduction
 #print GaussCircle.AnalyticEstimates
-#check GaussCircle.radius_of_inputs
+#print GaussCircle.Branch
+#check GaussCircle.radius_of_estimates
+#print axioms ShortShift.Revision04.FejerRecovery.fourier_recovery
+#print axioms GaussCircle.Prefix.prefix_eq
+#print axioms GaussCircle.reciprocal_reduction
+#print axioms GaussCircle.radius_of_estimates
 #print axioms GaussCircle.disk_finite
 #print axioms GaussCircle.Block.mem_indices
 #print axioms GaussCircle.Block.mem_harmonics
