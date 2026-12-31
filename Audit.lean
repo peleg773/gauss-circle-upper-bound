@@ -237,6 +237,32 @@ example : Dual.Pair.RobertSargos ↔ Dual.Pair.Eighth.DistinctBound :=
 #print axioms GaussCircle.Sampling.third_remainder
 #print axioms GaussCircle.Sampling.third_of_transformed
 #print axioms GaussCircle.radius_of_transformed
+#check GaussCircle.Arc.Third.Scales.endpoints
+#check GaussCircle.Arc.Third.Scales.poly_eq
+#check GaussCircle.Arc.Third.Scales.reduce
+#print GaussCircle.Arc.Third.plainCoeff
+#print GaussCircle.Arc.Third.StaticMajorant
+#print GaussCircle.Sampling.StaticPatches
+#check GaussCircle.radius_of_static
+#print axioms GaussCircle.Arc.Third.Comparison.counts
+#print axioms GaussCircle.Arc.Third.Scales.weight
+#print axioms GaussCircle.Arc.Third.Scales.endpoints
+#print axioms GaussCircle.Arc.Third.reference_sites
+#print axioms GaussCircle.Arc.Third.dualSites_eq
+#print axioms GaussCircle.Arc.Third.Scales.poly_eq
+#print axioms GaussCircle.Arc.Third.Scales.peak_le
+#print axioms GaussCircle.Arc.Horizontal.Multiplier.exp
+#print axioms GaussCircle.Arc.Horizontal.Coordinate.mono
+#print axioms GaussCircle.Arc.Third.Scales.range
+#print axioms GaussCircle.Arc.Third.Scales.z_order
+#print axioms GaussCircle.Arc.Third.Scales.residual_multiplier
+#print axioms GaussCircle.Arc.Third.Scales.amplitude_multiplier
+#print axioms GaussCircle.Arc.Third.Scales.moving_multiplier
+#print axioms GaussCircle.Arc.Third.plain_on_patch
+#print axioms GaussCircle.Arc.Third.Scales.reduce
+#print axioms GaussCircle.Arc.Third.add_majorant
+#print axioms GaussCircle.Sampling.transformed_of_static
+#print axioms GaussCircle.radius_of_static
 #print GaussCircle.Arc.Horizontal.Plane.Estimate
 #check GaussCircle.Arc.Horizontal.Plane.directional
 #check GaussCircle.Sampling.tenth_of_plane
@@ -498,6 +524,22 @@ example
       Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
   GaussCircle.radius_of_transformed wa levels gm std arcs d12 d8 third direction patches
 
+example
+    (wa : Dual.Wang.EnvelopeInput)
+    (levels : Dual.Longer.ProjectedLevels)
+    (gm : Cubic.Fixed.Estimate)
+    (std : Standard.Estimate)
+    (arcs : Sampling.PointArcs)
+    (d12 : Sampling.UnweightedMoment .twelve)
+    (d8 : Sampling.UnweightedMoment .eight)
+    (third : Sampling.StaticPatches)
+    (direction : ∃ C : ℝ, 0 < C ∧ Arc.Horizontal.Plane.Estimate C)
+    (patches : Sampling.EnvelopeInputs) :
+    ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r →
+    |((Set.ncard {z : ℤ × ℤ | (z.1:ℝ)^2 + (z.2:ℝ)^2 ≤ r^2} : ℕ) : ℝ) -
+      Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
+  GaussCircle.radius_of_static wa levels gm std arcs d12 d8 third direction patches
+
 -- Page 23 divides by the square root of KL after taking the maximum.
 example (q K L t c : ℝ) : Arc.norm q K L t c =
     (Finset.univ.sup' Finset.univ_nonempty (Arc.size q K L t c)) / Real.sqrt (K*L) := rfl
@@ -577,6 +619,25 @@ run_cmd do
       ``GaussCircle.Sampling.third_remainder,
       ``GaussCircle.Sampling.third_of_transformed,
       ``GaussCircle.radius_of_transformed,
+      ``GaussCircle.Arc.Third.Comparison.counts,
+      ``GaussCircle.Arc.Third.Scales.weight,
+      ``GaussCircle.Arc.Third.Scales.endpoints,
+      ``GaussCircle.Arc.Third.reference_sites,
+      ``GaussCircle.Arc.Third.dualSites_eq,
+      ``GaussCircle.Arc.Third.Scales.poly_eq,
+      ``GaussCircle.Arc.Third.Scales.peak_le,
+      ``GaussCircle.Arc.Horizontal.Multiplier.exp,
+      ``GaussCircle.Arc.Horizontal.Coordinate.mono,
+      ``GaussCircle.Arc.Third.Scales.range,
+      ``GaussCircle.Arc.Third.Scales.z_order,
+      ``GaussCircle.Arc.Third.Scales.residual_multiplier,
+      ``GaussCircle.Arc.Third.Scales.amplitude_multiplier,
+      ``GaussCircle.Arc.Third.Scales.moving_multiplier,
+      ``GaussCircle.Arc.Third.plain_on_patch,
+      ``GaussCircle.Arc.Third.Scales.reduce,
+      ``GaussCircle.Arc.Third.add_majorant,
+      ``GaussCircle.Sampling.transformed_of_static,
+      ``GaussCircle.radius_of_static,
       ``GaussCircle.radius_of_localized, ``GaussCircle.radius_of_remaining, ``GaussCircle.radius_of_sources] do
     for ax in ← Lean.collectAxioms name do
       unless permitted.contains ax do

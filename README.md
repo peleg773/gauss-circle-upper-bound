@@ -70,6 +70,8 @@ The intermediate results show which changes remove which hypotheses.
 
 [Transformed.lean](GaussCircle/Transformed.lean) proves the third van der Corput transformation on the original prefixes. The theorem `radius_of_transformed` has the same ten arguments with one change. It asks for the [comparison with a regular patch](#what-is-open) only for the dual sums at large $K$. The transformation error, integration of that error and the bounded-$K$ case are proved in Lean.
 
+[Static.lean](GaussCircle/Static.lean) takes this one step further. In `radius_of_static` the comparison only concerns a maximal sum with coefficient one on the physical side. Lean proves the endpoint replacement and removes the stationary weights by [a variation on the draft's expansion](#removing-the-stationary-weights-in-lemma-7). The comparison with a regular patch remains one of ten hypotheses.
+
 The reduction starts with the Cartesian lattice count, derives the divisor formula for each circle and splits the resulting hyperbola into the four sawtooth sums. Dyadic Fejér majorants and partial summation give a uniform estimate for all real squared radii $T \ge 4$, including integers. [Prefix.lean](GaussCircle/Prefix.lean) proves that these sums use exactly the phases, integer sites and prefix normalization of (1). The [recovery code](GaussCircle/Recovery/PROVENANCE.md) is adapted from Marcin Bartosiak's Apache-2.0 Lean development.
 
 [Disk.lean](GaussCircle/Disk.lean) defines the closed disk, proves its finiteness, proves the equivalence of the two radius normalizations and encodes the four reciprocal phases and all interval cuts in (1). [Parameters.lean](GaussCircle/Parameters.lean), [Bounds.lean](GaussCircle/Bounds.lean) and [Coverage.lean](GaussCircle/Coverage.lean) check the exponents and the case split in §7 over the reals, including the endpoints. For the rational term in Lemma 8 the code uses a direct uniform upper bound of 1/1000.
@@ -108,6 +110,7 @@ This uses a cutoff of $1/3$ in squared radius and the second derivative estimate
 | §7.3, standard lengths | [Choice of length and all six spacing margins](GaussCircle/Standard.lean), [conversion of (5.4) to the target estimate](GaussCircle/StandardBound.lean) |
 | §7.1, Lemma 7 | [Existence and uniqueness of the positive saddle near 1](GaussCircle/ArcSaddle.lean), its exact phase, its displacement and [the number of dual frequencies affected by moving the endpoints](GaussCircle/ArcEndpoints.lean) |
 | §7.1, third transformation | [Quadratic coordinate](GaussCircle/ArcQuadratic.lean), [Fresnel integral](GaussCircle/ArcQuadraticIntegral.lean), [exact response](GaussCircle/ArcRowMain.lean), [row theorem](GaussCircle/ArcRowTransform.lean), [simultaneous cuts](GaussCircle/ArcRowClip.lean), [normalized prefix error](GaussCircle/ArcRowPrefix.lean) and [tenth-power integration](GaussCircle/ArcRowAverage.lean) |
+| §7.1, endpoint replacement | [Real cuts](GaussCircle/ArcClipReal.lean), [integer counts including empty rows](GaussCircle/ArcClipComparison.lean), [uniform slopes](GaussCircle/ArcClipSlope.lean), [weights on both windows](GaussCircle/ArcClipWeight.lean), [normalized cost](GaussCircle/ArcClipTransfer.lean), [unique bin labels](GaussCircle/ArcClipSites.lean) and [the exact cut polynomial](GaussCircle/ArcClipPolynomial.lean) |
 | §7.1, prefix cuts | [Rational ordering](GaussCircle/ArcOrder.lean), [integer labels](GaussCircle/ArcLabels.lean), [Fourier completion](GaussCircle/ArcCompletion.lean), [common weights for all cuts](GaussCircle/ArcMajorant.lean), [the shear of the two periods](GaussCircle/ArcTorus.lean), [the maximal tenth moment](GaussCircle/ArcCutMoment.lean) and [angular intervals as differences of half-planes](GaussCircle/ArcDirections.lean) |
 | §7.1, application of (5) | [The actual polynomial and probability measure](GaussCircle/ArcPatchMoment.lean), [measurability of moving cuts](GaussCircle/ArcMeasurable.lean), [integrability of both patch moments](GaussCircle/ArcPatchIntegral.lean), [bounded scales](GaussCircle/ArcPatchSmall.lean), [uncut moment given the envelope estimates](GaussCircle/TenthEnvelope.lean), [the three logarithmic losses](GaussCircle/ArcLogCost.lean) and [transfer to the maximal prefix norm](GaussCircle/TenthTransfer.lean) |
 | §7.1, sampling | [Maximal prefix norms](GaussCircle/Arc.lean), [coordinate derivatives](GaussCircle/ArcFTC.lean), [local bound for rectangular cells](GaussCircle/ArcRectangle.lean), [Hölder and cell multiplicities](GaussCircle/ArcSampling.lean) |
@@ -207,11 +210,38 @@ For Lemma 7, fix a row $\ell$ and write $d=h/\ell-v_{\rm ph}$, $X=k_*$ and $z=1-
 
 [The scale comparisons](GaussCircle/ArcRowLengths.lean) absorb this error into $O_\eta(T^\eta t)$. For bounded $K$, [counting sites](GaussCircle/ArcRowMajorant.lean) suffices.
 
-For Lemma 7, a rational slope preserves all weak comparisons of $h-v_{\rm ph}\ell$, including ties. Both integer interval cuts can then be completed on fixed Fourier grids. Only the horizontal arguments change. Their translations and the shear preserve the two-period integral. The angular interval is the difference of two half-planes whose boundaries avoid every site. The maximal operator estimate on the plane is still an input.
+### Removing the stationary weights in Lemma 7
+
+For $L\le R K$ and fixed $C,R$, [`Scales.endpoints`](GaussCircle/ArcClipTransfer.lean) proves that changing the cuts to the reference point $k_0=u/d^2$ costs $O(t)$ after normalization. It compares the rounded slope interval with the real image of each cut. Even a real interval with no integer sites can contain a reference point. [The cut identity](GaussCircle/ArcClipCuts.lean) converts the $k_0$ test into an angular interval and the $\ell/\sqrt{k_0}$ test into an interval in $h-v_{\rm ph}\ell$. The phase and amplitude at each retained frequency still use the exact saddle.
+
+The draft expands a smooth symbol in two variables. The following alternative uses the interval maxima already present in Lemma 7. [Abel summation](GaussCircle/ArcMonotone.lean) removes a nonnegative monotone factor in the row number or angle at the cost of its supremum. For fixed $\omega$, [the sign of $\omega$ determines the order of the roots](GaussCircle/ArcSymbolOrder.lean). The amplitude and residual phase split into products of monotone factors,
+
+```math
+\begin{aligned}
+A &= \sqrt{2 k_0/d}\;\ell^{-1/2}\;z\;(1-s)^{-1/2},\\
+E &= (\ell\omega^2)\,(d/k_0)\,(2z-1)\,(4z^4)^{-1}.
+\end{aligned}
+```
+
+[The amplitude](GaussCircle/ArcSymbolAmplitude.lean) costs at most $8C^3t\sqrt{K/L}$. [The real multiplier $E$](GaussCircle/ArcSymbolRemainder.lean) costs at most $8C^8R$. Applying this bound to each power in [the exponential series](GaussCircle/ArcMultipliers.lean) gives a cost at most $\exp(16\pi C^8R)$ for $e(E)$. All these bounds are pointwise and uniform over the cuts.
+
+Let $P_0$ be the three-cut maximum on the reference sites, with phase $\ell(\alpha-\omega v_{\rm ph})+h\omega+\ell u/d$ and coefficient one. [`Scales.reduce`](GaussCircle/ArcSymbol.lean) gives
+
+```math
+\frac{|S_{\rm dual}|}{\sqrt{KL}} \ll_{C,R} t + \frac{t}{L}P_0.
+```
+
+Since $L\asymp Wt$, the remaining comparison uses $P_0/W$. [The tenth-power estimate](GaussCircle/ArcStaticMajorant.lean) integrates this reduction. The reference sites still move with $u,v_{\rm ph}$. Passing from this moving domain to the fixed patches of (4), with the correct measures, remains open.
+
+### Horizontal cuts and sampling
+
+A rational slope preserves all weak comparisons of $h-v_{\rm ph}\ell$, including ties. Both integer interval cuts can then be completed on fixed Fourier grids. Only the horizontal arguments change. Their translations and the shear preserve the two-period integral. The angular interval is the difference of two half-planes whose boundaries avoid every site. The maximal operator estimate on the plane is still an input.
 
 [ArcTransference.lean](GaussCircle/ArcTransference.lean) proves the transfer on page 24 with the same constant. The proof varies the draft’s limiting argument. It puts a [small square](GaussCircle/ArcPacket.lean) around each frequency $(\ell,h)$ so that no square crosses a dividing line. The inverse transform then [factors](GaussCircle/ArcPacketSynth.lean) into the translated polynomial and a common kernel, both before and after projection. The [one-dimensional decay estimate](GaussCircle/ArcPacketLine.lean) gives a finite, strictly positive tenth moment for the kernel. [Averaging over translations](GaussCircle/ArcPacketMean.lean) in both periods puts this same factor on each side of the inequality, where it cancels exactly.
 
 The moment estimates use $W=H/R$ and $Y=HN/R^2$ at the chosen lengths. The two formulas for $H(v)$ in Proposition 2 have different limits at $v=1/2$. To cover rounding across this boundary, Lean tests all three affine expressions against the target exponent, regardless of which expression applies at the ideal lengths. The logarithmic retreat and rounding errors are absorbed in the allowed loss. The second derivative bound covers the bounded range of $T$.
+
+### Reciprocal transformation
 
 For the reciprocal sums on pages 24 and 27, [`transform_rows_sharp`](GaussCircle/Dual/SharpRows.lean) proves, for every disk block with integral $H$,
 
@@ -245,7 +275,7 @@ Within this range `radius_of_sources` uses the following hypotheses. The adjuste
 
 The grid is constructed from the four scaled side lengths. Its cells have equal volume and disjoint interiors, with shared boundaries assigned to exactly one cell. The count is bounded by a constant times $H^4 N^2 Q^2 / R^8$, including the rounding of each subdivision. The Lean proof of the sampling inequality uses a maximum over all three interval cuts inside the integral. The maximum over the sixteen masks is taken after integration. The divisor is $\sqrt{KL}$, as on page 23. For the transformed sums, the outermost surviving labels give a countable description of the moving cuts that preserves ties. This proves measurability of the maximum. Both patch moments are integrable for any finite patch. The [patch formulation](GaussCircle/Patches.lean) derives `d10` from three outstanding inputs.
 
-* [ThirdTransform](GaussCircle/TenthTransfer.lean) compares the original maximal norm with the transformation error and one controlling patch. In `radius_of_transformed`, [TransformedPatches](GaussCircle/Transformed.lean) asks for an integrable tenth-power majorant of the normalized dual sums, common to all interval cuts, controlled by one regular patch. The remaining steps include replacing $k_*$ by $k_0$ in the sums, expanding the smooth coefficients and summing over patches.
+* [ThirdTransform](GaussCircle/TenthTransfer.lean) compares the original maximal norm with the transformation error and one controlling patch. In `radius_of_transformed`, [TransformedPatches](GaussCircle/Transformed.lean) asks for an integrable tenth-power majorant of the normalized dual sums, common to all interval cuts, controlled by one regular patch. In `radius_of_static`, [StaticPatches](GaussCircle/Static.lean) asks for this comparison only for $P_0/W$. It still requires constructing the patches and bounding the aggregate of their integrals.
 * [Directional](GaussCircle/ArcDirectional.lean) is the periodic half-plane estimate at order 10. In `radius_of_localized`, Lean derives it from [Plane.Estimate](GaussCircle/ArcPacket.lean), the half-plane case of [Demeter and Di Plinio, (1.7)](https://arxiv.org/abs/1203.6624v1) for inverse transforms of bounded integrable spectra on the plane.
 * [EnvelopeInputs](GaussCircle/TenthEnvelope.lean) requires the localized tile, terminal cap and discarded-ray estimates on the actual patches of (4). The [envelope argument](GaussCircle/EnvelopeAssembly.lean) combines those inputs to give (5).
 
