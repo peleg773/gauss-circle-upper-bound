@@ -31,6 +31,17 @@ theorem radius_of_inputs (red : ReciprocalReduction) (est : AnalyticEstimates) :
 
 [Disk.lean](GaussCircle/Disk.lean) defines the closed disk, proves its finiteness, proves the equivalence of the two radius normalizations and encodes the four reciprocal phases and all interval cuts in (1). [Parameters.lean](GaussCircle/Parameters.lean), [Bounds.lean](GaussCircle/Bounds.lean) and [Coverage.lean](GaussCircle/Coverage.lean) check the exponents and the case split in §7 over the reals, including the endpoints. For the rational term in Lemma 8 the code uses a direct uniform upper bound of 1/1000.
 
+The following results check further steps of the argument.
+
+| Draft | What Lean verifies |
+| --- | --- |
+| §2.1 and Lemma 7 | [Freezing identity, inverse change of coordinates and exact saddle remainder](GaussCircle/Phases.lean) |
+| §5.5 | [Both sets of grid cutoffs and the exceptional-slope inequalities](GaussCircle/Moment.lean) |
+| §6 | [Integration of three power tails](GaussCircle/LayerCake.lean) and [the three powers in (35) from the squared level bound](GaussCircle/Sieve.lean) |
+| §§7.4–7.6 | [Dependence on the denominator scale and simplification of the three moment powers](GaussCircle/Sampling.lean) |
+
+The phase identities and the integration result are standalone lemmas. Their use in an end-to-end analytic argument remains open.
+
 Two analytic obligations remain open.
 
 - `ReciprocalReduction` asks for the passage from the disk discrepancy to a common bound for the reciprocal sums in §1.
@@ -46,6 +57,7 @@ Use Lean and Mathlib v4.35.0. The toolchain and dependency revisions are pinned.
 lake exe cache get
 lake build
 lake env lean Audit.lean
+lake env leanchecker GaussCircle
 ```
 
 [Audit.lean](Audit.lean) prints the inputs, target, theorem type, and axiom dependencies. The checked declarations use only standard Lean axioms.

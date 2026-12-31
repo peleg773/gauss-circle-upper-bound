@@ -1,4 +1,4 @@
-name = "gauss_circle"
+name = "gaussCircle"
 version = "0.1.0"
 defaultTargets = ["GaussCircle"]
 

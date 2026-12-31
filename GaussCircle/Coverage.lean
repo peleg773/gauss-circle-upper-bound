@@ -1,6 +1,7 @@
 module
 
-public import GaussCircle.Bounds
+public import GaussCircle.Sampling
+public import GaussCircle.Moment
 
 /-! A certificate that the powers from §7 cover every block.
 An inhabitant of Branch records only numeric eligibility. It has no
@@ -31,15 +32,16 @@ inductive Branch (p m : ℝ) : ℝ → Prop
   | q12 {u : ℝ} (a : 1/12 ≤ h p m) (b : 9/14 ≤ p) (c : p ≤ 0.658)
       (d : u = max (z p m) 0) (e : u ≤ edge p) (f : Adjusted p m u)
       (g : 2*w p u < n p m u - rExp p m u) (i : 4*w p u ≤ y p u) :
-      Branch p m (twelve p u)
+      Branch p m (max (transform p m u) (sample 12 p m u 0 + loss12 p u))
   | q8 {u : ℝ} (a : 1/12 ≤ h p m) (b : 0.658 ≤ p) (c : p ≤ 0.6702)
       (d : u = max (z p m) 0) (e : u ≤ edge p) (f : Adjusted p m u)
       (g : 2*w p u < n p m u - rExp p m u)
       (i : (10/3)*w p u < y p u ∧ y p u < (51/10)*w p u) :
-      Branch p m (eight p u)
+      Branch p m (max (transform p m u) (sample 8 p m u 0 + loss8 p u))
   | q10 {u : ℝ} (a : 1/12 ≤ h p m) (b : 0.6702 ≤ p) (c : p + u ≤ 5/7)
       (d : u = max (z p m) 0) (e : u ≤ edge p) (f : Adjusted p m u)
-      (g : 0.434 < v p u ∧ v p u < 0.62) : Branch p m (ten p u)
+      (g : 0.434 < v p u ∧ v p u < 0.62)
+      (i : ∃ a b c, momentBudget (v p u) a b c) : Branch p m (max (transform p m u) (sample 10 p m u 0 + loss10 p u))
 
 theorem standard_le {p c : ℝ} (hi : p ≤ 29/42) (hc : c ≤ θ) : standard p c ≤ θ := by
   unfold standard
@@ -68,14 +70,16 @@ theorem high_coverage {p m : ℝ} (hh : 1/12 ≤ h p m) (lo : 9/14 ≤ p) (hi : 
     unfold θ
     linarith
   rcases le_total p 0.658 with h₁ | h₁
-  · refine ⟨_, .q12 hh lo h₁ rfl he hadj (stronger (by linarith) he) ?_, twelve_le lo h₁ hu⟩
+  · refine ⟨_, .q12 hh lo h₁ rfl he hadj (stronger (by linarith) he) ?_,
+      max_le (transform_le lo he) (by rw [sample12 he]; exact twelve_le lo h₁ hu)⟩
     unfold w y
     linarith
   rcases le_total p 0.6702 with h₂ | h₂
   · exact ⟨_, .q8 hh h₁ h₂ rfl he hadj (stronger h₂ he) (eighth_range h₁ h₂ he),
-      (eight_lt h₁ h₂ hu).le⟩
-  · exact ⟨_, .q10 hh h₂ hp rfl he hadj (tenth_range h₂ hi hu hp).2,
-      (ten_lt h₂ hi hu hp).le⟩
+      max_le (transform_le lo he) (by rw [sample8 he]; exact (eight_lt h₁ h₂ hu).le)⟩
+  · have hv := (tenth_range h₂ hi hu hp).2
+    exact ⟨_, .q10 hh h₂ hp rfl he hadj hv (cutoffs hv.1.le hv.2.le),
+      max_le (transform_le lo he) (by rw [sample10 he]; exact (ten_lt h₂ hi hu hp).le)⟩
 
 /-- The complete exponent selection, with all endpoints included. -/
 theorem coverage {p m : ℝ} (hm : m ≤ 1/2) (hp : p ≤ 29/42) (hh : 0 ≤ h p m) :
