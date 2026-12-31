@@ -179,6 +179,18 @@ example : Dual.Pair.RobertSargos ↔ Dual.Pair.Eighth.DistinctBound :=
 #print axioms GaussCircle.Dual.Low.of_wang
 #print axioms GaussCircle.radius_of_sieves
 #check GaussCircle.radius_of_patches
+#print GaussCircle.Dual.Longer.ProjectedLevels
+#print GaussCircle.Dual.Longer.FifthPairs
+#print GaussCircle.Dual.Longer.ξL
+#check GaussCircle.radius_of_adjusted
+#check GaussCircle.radius_of_adjusted_patches
+#print axioms GaussCircle.Dual.Pair.High.plain_y
+#print axioms GaussCircle.Dual.Pair.High.plain_band
+#print axioms GaussCircle.Dual.Longer.dyads
+#print axioms GaussCircle.Dual.Longer.arithmetic_pairs
+#print axioms GaussCircle.radius_of_adjusted
+#print axioms GaussCircle.radius_of_adjusted_patches
+example : Dual.Longer.FifthPairs := Dual.Longer.arithmetic_pairs
 #print GaussCircle.Sampling.ThirdTransform
 #print GaussCircle.Arc.Horizontal.Directional
 #print GaussCircle.Arc.Horizontal.Patch.Regular
@@ -292,6 +304,36 @@ example
       Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
   GaussCircle.radius_of_patches wa levels rs gm std arcs d12 d8 third direction patches
 
+example
+    (wa : Dual.Wang.Proposition21)
+    (levels : Dual.Longer.ProjectedLevels)
+    (gm : Cubic.Moment)
+    (std : Standard.Estimate)
+    (arcs : Sampling.PointArcs)
+    (d12 : Sampling.MomentEstimate .twelve)
+    (d8 : Sampling.MomentEstimate .eight)
+    (d10 : Sampling.MomentEstimate .ten) :
+    ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r →
+    |((Set.ncard {z : ℤ × ℤ | (z.1:ℝ)^2 + (z.2:ℝ)^2 ≤ r^2} : ℕ) : ℝ) -
+      Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
+  GaussCircle.radius_of_adjusted wa levels gm std arcs d12 d8 d10
+
+example
+    (wa : Dual.Wang.Proposition21)
+    (levels : Dual.Longer.ProjectedLevels)
+    (gm : Cubic.Moment)
+    (std : Standard.Estimate)
+    (arcs : Sampling.PointArcs)
+    (d12 : Sampling.MomentEstimate .twelve)
+    (d8 : Sampling.MomentEstimate .eight)
+    (third : Sampling.ThirdTransform)
+    (direction : ∃ C : ℝ, 0 < C ∧ Arc.Horizontal.Directional C)
+    (patches : Sampling.EnvelopeInputs) :
+    ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r →
+    |((Set.ncard {z : ℤ × ℤ | (z.1:ℝ)^2 + (z.2:ℝ)^2 ≤ r^2} : ℕ) : ℝ) -
+      Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
+  GaussCircle.radius_of_adjusted_patches wa levels gm std arcs d12 d8 third direction patches
+
 -- Page 23 divides by the square root of KL after taking the maximum.
 example (q K L t c : ℝ) : Arc.norm q K L t c =
     (Finset.univ.sup' Finset.univ_nonempty (Arc.size q K L t c)) / Real.sqrt (K*L) := rfl
@@ -322,6 +364,9 @@ run_cmd do
       ``GaussCircle.small_m_of_cubic, ``GaussCircle.radius_of_extended_cubic,
       ``GaussCircle.Dual.Low.prefix_bound, ``GaussCircle.Dual.Low.count,
       ``GaussCircle.Dual.Low.of_wang, ``GaussCircle.radius_of_sieves,
+      ``GaussCircle.Dual.Pair.High.plain_y, ``GaussCircle.Dual.Pair.High.plain_band,
+      ``GaussCircle.Dual.Longer.dyads, ``GaussCircle.Dual.Longer.arithmetic_pairs,
+      ``GaussCircle.radius_of_adjusted, ``GaussCircle.radius_of_adjusted_patches,
       ``GaussCircle.radius_of_remaining, ``GaussCircle.radius_of_sources] do
     for ax in ← Lean.collectAxioms name do
       unless permitted.contains ax do

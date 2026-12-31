@@ -40,12 +40,27 @@ theorem radius_of_sources
     (d10 : Sampling.MomentEstimate .ten) : RadiusBound
 ```
 
-All eleven arguments are open proof obligations. [Branches.lean](GaussCircle/Branches.lean) combines their consequences on the actual harmonic prefixes in the disk reduction. The [table of inputs](#what-is-open) gives their mathematical meaning. Two variations reuse analytic inputs across more of the parameter range.
+All eleven arguments are open proof obligations. [Branches.lean](GaussCircle/Branches.lean) combines their consequences on the actual harmonic prefixes in the disk reduction. The [table of inputs](#what-is-open) gives their mathematical meaning. The shortest current route, [`radius_of_adjusted`](GaussCircle/Adjusted.lean), has **eight open inputs**. It proves the same implication with three changes to the argument, described below. The projection estimate in this version is needed at a different shift length.
+
+```lean
+theorem radius_of_adjusted
+    (wa : Dual.Wang.Proposition21)
+    (levels : Dual.Longer.ProjectedLevels)
+    (gm : Cubic.Moment)
+    (std : Standard.Estimate)
+    (arcs : Sampling.PointArcs)
+    (d12 : Sampling.MomentEstimate .twelve)
+    (d8 : Sampling.MomentEstimate .eight)
+    (d10 : Sampling.MomentEstimate .ten) : RadiusBound
+```
+
+The intermediate results show which changes remove which hypotheses.
 
 * `radius_of_extended_cubic` uses ten inputs. It extends Lemma 8 to cover the blocks where the draft uses Trudgian–Yang.
 * `radius_of_sieves` uses **nine** inputs. It also applies Wang's estimate at a different length to cover the blocks where the draft uses Heath-Brown. The remaining hypotheses are `wa`, `levels`, `rs`, `gm`, `std`, `arcs`, `d12`, `d8` and `d10`.
+* `radius_of_adjusted` increases the shift length in the two middle sieves. The [arithmetic pair count](GaussCircle/Dual/LongCount.lean) at that length is unconditional, so this variant also avoids Robert–Sargos.
 
-[`radius_of_patches`](GaussCircle/Patches.lean) starts with the nine-input variant, replaces Robert–Sargos by an equivalent integer count and replaces the last input by three more specific hypotheses. It has eleven arguments in total.
+[`radius_of_patches`](GaussCircle/Patches.lean) starts with the nine-input variant, replaces Robert–Sargos by an equivalent integer count and replaces the last input by three more specific hypotheses. It has eleven arguments in total. `radius_of_adjusted_patches` uses the longer shift and derives the tenth moment from the same three inputs, leaving ten arguments.
 
 The reduction starts with the Cartesian lattice count, derives the divisor formula for each circle and splits the resulting hyperbola into the four sawtooth sums. Dyadic Fejér majorants and partial summation give a uniform estimate for all real squared radii $T \ge 4$, including integers. [Prefix.lean](GaussCircle/Prefix.lean) proves that these sums use exactly the phases, integer sites and prefix normalization of (1). The [recovery code](GaussCircle/Recovery/PROVENANCE.md) is adapted from Marcin Bartosiak's Apache-2.0 Lean development.
 
@@ -108,6 +123,20 @@ The [double large sieve](GaussCircle/Dual/ScalarSieve.lean) is proved by roundin
 
 The theorem [`row_transform`](GaussCircle/Dual/HighTransform.lean) proves the van der Corput transformation for the ninth-root phase with error $O(H/\sqrt{HrV}+\log(2+rV))$. Sharp Poisson summation gives a finite set of integer modes. The first and second derivative tests control modes outside the slope interval or within one unit of an endpoint slope. At an interior saddle $X$, the substitution $h=Xz^9$ turns the phase difference into $-vXs(z-1)^2P(s,z)$, where $s$ is the ratio of ninth roots at the saddle. The [polynomial identities](GaussCircle/Dual/HighShape.lean) remove the apparent singularity at $z=1$. A change of variable and integration by parts give a uniform error, and [the sum over modes](GaussCircle/Dual/HighRow.lean) retains both endpoint contributions.
 
+### Longer shifts in §7.2
+
+For the eight-input variant, [LongLength.lean](GaussCircle/Dual/LongLength.lean) takes
+
+```math
+\xi_L=\frac{11p+1}{15}+\frac{9}{5000},\qquad J=\lceil T^{\xi_L-m}\rceil,\qquad 0.6255\le p\le 9/14.
+```
+
+The new length decreases the tolerances in the pair count. For a fixed shift, [monotonicity](GaussCircle/Dual/PlainOrdinate.lean) bounds the number of admissible frequencies in the second pair. This gives $B_y\ll r^2 V^3$. The [two new comparisons](GaussCircle/Dual/LongSavings.lean) are $r^2 V^3\ll ZK$ and $r^2 V^2\ll Hr$. Substitution into the [high-band estimate](GaussCircle/Dual/PlainBand.lean) gives a uniform bound, and [summing the bands](GaussCircle/Dual/LongSum.lean) costs a logarithm. If the Fourier cutoff is less than two, a [direct count of integers](GaussCircle/Dual/TinyCutoff.lean) replaces the Fourier expansion. Lean combines both cases on [each displacement scale](GaussCircle/Dual/LongDyad.lean).
+
+The longer length increases the sixth-coordinate width factor. [LongPrices.lean](GaussCircle/Dual/LongPrices.lean) verifies the resulting powers. The leading term in the two-interval bound stays unchanged. [LongProjection.lean](GaussCircle/Dual/LongProjection.lean) states the projection input at the new lengths and [LongTransfer.lean](GaussCircle/Dual/LongTransfer.lean) applies the two sieves there. This argument leaves the original Robert–Sargos theorem open in Lean.
+
+### Other analytic steps
+
 The [Poisson, derivative and Fresnel proofs](GaussCircle/Dual/Poisson/PROVENANCE.md) include Apache-2.0 adaptations from [AnalyticNumberTheory-Lean](https://github.com/lixiang90/AnalyticNumberTheory-Lean). The local proof verifies the ninth-root phase and its exact half-open cut.
 
 For §6, Lean assigns each pair of distinct indices to the first dyadic scale $r$ where their cells are no longer neighbors. Their parent cells are adjacent, so the distance between the indices lies in $(Jr,4Jr]$. Within a block of width $s$ there are at most $32J^2rs$ such ordered pairs. The construction omits the last grid point temporarily as on page 20. The level estimate restores it. The expansion has at most $4s/r$ occupied ordered rectangles.
@@ -134,7 +163,7 @@ The Lean transformation uses an error of order $T^{13/42}$, which suffices for T
 p > 13/21, \qquad p+3m > 13/7, \qquad h > 1/12.
 ```
 
-Within this range the conditional theorem uses the following hypotheses. An entry for a cited result means its required specialization still needs a Lean proof. Several hypotheses also include work specific to this manuscript.
+Within this range `radius_of_sources` uses the following hypotheses. The adjusted route omits `hb`, `ty` and `rs` and takes `levels` at the longer length. An entry for a cited result means its required specialization still needs a Lean proof. Several hypotheses also include work specific to this manuscript.
 
 | Open input | Mathematical content |
 | --- | --- |

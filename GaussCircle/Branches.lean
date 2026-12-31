@@ -84,20 +84,22 @@ theorem low_of_pair (hb : Dual.RootPair (1/100) (14/15)) : LowEstimate := by
   intro T hT b H hH hr hl
   exact hA b hT hH (Dual.length_le b hT hr.2.1.le) (Dual.low_pair hl (b.parameters hT).1)
 
-theorem retained_of_ranges
+def RangeEstimate (P : ℝ → ℝ → Prop) : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ T : ℝ, 4 ≤ T →
+    ∀ (b : Block T) (H : ℕ), b.H = H → P b.p b.m → b.S ≤ C*T^(θ+ε)
+
+theorem retained_of_sieves
     (low : LowEstimate)
-    (wa : Dual.Wang.Lemma22)
-    (levels : Dual.LocalizedLevels)
-    (nz : Dual.Pair.NonzeroDyads)
+    (wang : RangeEstimate Dual.Wang.Range)
+    (middle : RangeEstimate Dual.middleRange)
     (high : SmallMEstimate)
     (gm : Cubic.Moment)
     (std : Standard.Estimate)
     (sampled : SampleEstimate) : Prefix.RetainedEstimate θ := by
   intro ε hε
-  have count := arithmetic_of_nonzero nz
   obtain ⟨A,ha,hA⟩ := low ε hε
-  obtain ⟨B,hb',hB⟩ := Dual.Wang.of_sources wa count ε hε
-  obtain ⟨C,hc,hC⟩ := Dual.middle_of_sources levels (middle_count count) ε hε
+  obtain ⟨B,hb',hB⟩ := wang ε hε
+  obtain ⟨C,hc,hC⟩ := middle ε hε
   obtain ⟨D,hd,hD⟩ := high ε hε
   obtain ⟨E,he,hE⟩ := cubic_of_moment gm ε hε
   obtain ⟨F,hf,hF⟩ := Standard.bound std ε hε
@@ -135,6 +137,19 @@ theorem retained_of_ranges
       (hG T hT b d.H hH ⟨lo,hi,ml,mh,hr.2.2,h₀,hs.1,hs.2⟩)
   · exact (outside_remaining b hT hr).trans (mul_le_mul (by unfold K; linarith)
       (Real.rpow_le_rpow_of_exponent_le ht (by linarith)) (by positivity) hk.le)
+
+theorem retained_of_ranges
+    (low : LowEstimate)
+    (wa : Dual.Wang.Lemma22)
+    (levels : Dual.LocalizedLevels)
+    (nz : Dual.Pair.NonzeroDyads)
+    (high : SmallMEstimate)
+    (gm : Cubic.Moment)
+    (std : Standard.Estimate)
+    (sampled : SampleEstimate) : Prefix.RetainedEstimate θ := by
+  have count := arithmetic_of_nonzero nz
+  exact retained_of_sieves low (Dual.Wang.of_sources wa count)
+    (Dual.middle_of_sources levels (middle_count count)) high gm std sampled
 
 theorem retained_of_small_m
     (hb : Dual.RootPair (1/100) (14/15))
