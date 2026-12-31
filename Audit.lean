@@ -96,6 +96,13 @@ open GaussCircle
 #print axioms GaussCircle.Sampling.arcs_of_points
 #print GaussCircle.Sampling.Arcs
 #print GaussCircle.Sampling.Piece
+#print GaussCircle.Sampling.MomentEstimate
+#print GaussCircle.Sampling.Order.factor
+#print GaussCircle.Sampling.Order.valid
+#print GaussCircle.Sampling.Order.power
+#print axioms GaussCircle.Sampling.log_scales
+#print axioms GaussCircle.Sampling.valid_range
+#print axioms GaussCircle.Sampling.norms_of_moment
 #print GaussCircle.Sampling.Norms
 #print GaussCircle.Arc.norm
 #check GaussCircle.radius_of_sources
@@ -137,9 +144,9 @@ example
     (gm : Cubic.Moment)
     (std : Standard.Estimate)
     (arcs : Sampling.PointArcs)
-    (d12 : Sampling.Norms .twelve)
-    (d8 : Sampling.Norms .eight)
-    (d10 : Sampling.Norms .ten) :
+    (d12 : Sampling.MomentEstimate .twelve)
+    (d8 : Sampling.MomentEstimate .eight)
+    (d10 : Sampling.MomentEstimate .ten) :
     ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r →
     |((Set.ncard {z : ℤ × ℤ | (z.1:ℝ)^2 + (z.2:ℝ)^2 ≤ r^2} : ℕ) : ℝ) -
       Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
@@ -157,7 +164,7 @@ run_cmd do
       ``GaussCircle.Dual.Pair.nonzero_of_bands, ``GaussCircle.Dual.Wang.lemma22_of_prop21, ``GaussCircle.Dual.root_of_exponent,
        ``GaussCircle.Dual.transform_rows, ``GaussCircle.Sieve.lemma6_uniform, ``GaussCircle.Dual.middle_of_sources,
       ``GaussCircle.Cubic.spacing_all, ``GaussCircle.Cubic.dual_spacing,
-      ``GaussCircle.Sampling.arcs_of_points, ``GaussCircle.Arc.sampling, ``GaussCircle.Arc.local_of_rectangular, ``GaussCircle.Dual.Pair.zero_count, ``GaussCircle.Cubic.rows46,
+      ``GaussCircle.Sampling.norms_of_moment, ``GaussCircle.Sampling.arcs_of_points, ``GaussCircle.Arc.sampling, ``GaussCircle.Arc.local_of_rectangular, ``GaussCircle.Dual.Pair.zero_count, ``GaussCircle.Cubic.rows46,
       ``GaussCircle.radius_of_remaining, ``GaussCircle.radius_of_sources] do
     for ax in ← Lean.collectAxioms name do
       unless permitted.contains ax do

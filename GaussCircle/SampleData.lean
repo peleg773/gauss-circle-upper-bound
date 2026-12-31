@@ -51,7 +51,8 @@ def Arcs : Prop :=
 at the adjusted lengths. These include the third transformation when
 using Lemma 7. There is no lattice count in this input. -/
 def Norms (o : Order) : Prop :=
-  ∀ W c : ℝ, 2 ≤ W → 2 ≤ c → ∀ η : ℝ, 0 < η → ∃ A : ℝ, 0 < A ∧ ∀ T : ℝ, 4 ≤ T →
+  ∀ W c : ℝ, 2 ≤ W → 2 ≤ c → ∀ η : ℝ, 0 < η → ∃ A T₀ : ℝ, 0 < A ∧ 1 ≤ T₀ ∧
+    ∀ T : ℝ, 4 ≤ T → T₀ ≤ T →
     ∀ p m : ℝ, SampleRegion p m → select p = o →
       let u := max (z p m) 0
       Adjusted p m u → o.allowed p m u →

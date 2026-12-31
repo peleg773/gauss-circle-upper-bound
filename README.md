@@ -35,9 +35,9 @@ theorem radius_of_sources
     (gm : Cubic.Moment)
     (std : Standard.Estimate)
     (arcs : Sampling.PointArcs)
-    (d12 : Sampling.Norms .twelve)
-    (d8 : Sampling.Norms .eight)
-    (d10 : Sampling.Norms .ten) : RadiusBound
+    (d12 : Sampling.MomentEstimate .twelve)
+    (d8 : Sampling.MomentEstimate .eight)
+    (d10 : Sampling.MomentEstimate .ten) : RadiusBound
 ```
 
 All eleven arguments are open proof obligations. [Branches.lean](GaussCircle/Branches.lean) combines their consequences on the actual harmonic prefixes in the disk reduction. The [table of inputs](#what-is-open) gives their mathematical meaning.
@@ -74,13 +74,15 @@ This uses a cutoff of $1/3$ in squared radius and the second derivative estimate
 | §7.3, standard lengths | [Choice of length and all six spacing margins](GaussCircle/Standard.lean), [conversion of (5.4) to the target estimate](GaussCircle/StandardBound.lean) |
 | §7.1, sampling | [Maximal prefix norms](GaussCircle/Arc.lean), [coordinate derivatives](GaussCircle/ArcFTC.lean), [local bound for rectangular cells](GaussCircle/ArcRectangle.lean), [Hölder and cell multiplicities](GaussCircle/ArcSampling.lean) |
 | §§7.1 and 7.4, cells | [Partition of each coordinate](GaussCircle/ArcPartition.lean), [grid construction](GaussCircle/ArcGrid.lean), [same-cell spacing](GaussCircle/ArcPopulation.lean), [population at the adjusted lengths](GaussCircle/SampleGrid.lean) and [assignment of the sampled points](GaussCircle/SamplePoints.lean) |
-| §§7.4–7.6 | [Logarithmic length adjustment](GaussCircle/SampleScales.lean), [the five factors in (42)](GaussCircle/SamplePowers.lean), [choice of moment order](GaussCircle/SampleOrder.lean) and [summation over denominator blocks](GaussCircle/SampleTotal.lean) given the arc and norm estimates |
+| §§7.4–7.6 | [Logarithmic length adjustment](GaussCircle/SampleScales.lean), [the five factors in (42)](GaussCircle/SamplePowers.lean), [choice of moment order](GaussCircle/SampleOrder.lean), [actual moment factors](GaussCircle/SampleMoment.lean), [rounded parameters](GaussCircle/SampleLogs.lean) and [summation over denominator blocks](GaussCircle/SampleTotal.lean) given the arc and norm estimates |
 
 [DyadPair.lean](GaussCircle/Dual/DyadPair.lean) checks the application of the two exponent pairs to the shifted square-root phases. The first derivative contains the constant shift, and the higher derivatives agree exactly with the model. Allowing a small loss on both powers costs at most $T^\varepsilon$ since $MU=T^p$ and $p\le 1$.
 
 For nonzero winding, Lean uses the fifth coefficient to restrict the first denominator and the fourth coefficient to identify a positive winding number. After the linear terms cancel, the remaining quadratic error gives the short interval for the harmonic shift in [C, (4.8)]. The integer counts, Fourier majorant and dyadic summation reduce this part of the argument to (4.17). The van der Corput transformation and spacing estimates inside (4.17) remain open.
 
 For Wang’s sieve, the sixth coordinate contributes a phase of modulus one in each coefficient. Integrating the five-dimensional estimate over this coordinate and using the smoothing boxes from §6 gives the two terms of the discrete sieve. The fifth interval has length $4D$, and the proof checks $J^{-4} \le 4D \le 1$ before applying the estimate.
+
+The moment estimates use $W=H/R$ and $Y=HN/R^2$ at the chosen lengths. The two formulas for $H(v)$ in Proposition 2 have different limits at $v=1/2$. To cover rounding across this boundary, Lean tests all three affine expressions against the target exponent, regardless of which expression applies at the ideal lengths. The logarithmic retreat and rounding errors are absorbed in the allowed loss. The second derivative bound covers the bounded range of $T$.
 
 The Lean transformation uses an error of order $T^{13/42}$, which suffices for Theorem 1. It does not establish the sharper intermediate error on pages 24 and 27. For the normalized width of the saddle window the proof takes the smaller of $M/\sqrt{\rho}$ and $U^{1/4}$. This controls the nonstationary tails and gives bounded Taylor error per frequency. The weight removal chooses a maximizing interval in each row and aligns the complex phases.
 
@@ -103,7 +105,7 @@ Within this range the conditional theorem uses the following hypotheses. An entr
 | [`gm`](GaussCircle/CubicSieveMoment.lean) | The critical cubic moment [GM, Theorem 2] for each fixed short-interval exponent |
 | [`std`](GaussCircle/StandardBound.lean) | The estimate [C, (5.4)] in the required range of the three standard lengths |
 | [`arcs`](GaussCircle/SamplePoints.lean) | Reduction to Farey-arc sampling points, including estimates for their number and the number of ordered pairs passing the four spacing tests |
-| [`d12`, `d8` and `d10`](GaussCircle/SampleData.lean) | Bounds on the actual normalized maximal prefix norms. The tenth moment includes the application of Proposition 2 and the third transformation in Lemma 7 |
+| [`d12`, `d8` and `d10`](GaussCircle/SampleTransfer.lean) | [H, (II.9.1)–(II.9.2)] and Lemma 7 for the actual normalized maximal prefix norms. The tenth moment includes the application of Proposition 2 and the third transformation in Lemma 7 |
 
 The grid is constructed from the four scaled side lengths. Its cells have equal volume and disjoint interiors, with shared boundaries assigned to exactly one cell. The count is bounded by a constant times $H^4 N^2 Q^2 / R^8$, including the rounding of each subdivision. The Lean proof of the sampling inequality uses a maximum over all three interval cuts inside the integral. The maximum over the sixteen masks is taken after integration. The divisor is $\sqrt{KL}$, as on page 23. The tenth-moment argument in [EnvelopeAssembly.lean](GaussCircle/EnvelopeAssembly.lean) still needs its local estimates and the passage to these norms.
 

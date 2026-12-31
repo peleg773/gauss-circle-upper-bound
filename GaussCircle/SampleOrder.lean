@@ -15,10 +15,14 @@ def Order.q : Order → ℝ
   | .eight => 8
   | .ten => 10
 
-def Order.loss : Order → ℝ → ℝ → ℝ
-  | .twelve => loss12
-  | .eight => loss8
-  | .ten => loss10
+/-- Check all three linear expressions in the tenth-moment bound.
+This avoids any continuity assumption at v = 1/2 after rounding. -/
+def Order.power : Order → ℝ → ℝ → ℝ
+  | .twelve, a, b => max (2*a-b/3) 0 / 4
+  | .eight, a, b => max (2*a-b/2) 0 / 4 + max (2*a-9*b/16) 0 / 8
+  | .ten, a, b => max (2.464*a-b/2) (max (6*a/5-4*b/45) (26*a/15-7*b/30)) / 10
+
+def Order.loss (o : Order) (p u : ℝ) := o.power (w p u) (y p u)
 
 theorem Order.ge (o : Order) : 8 ≤ o.q := by cases o <;> norm_num [Order.q]
 
@@ -64,8 +68,9 @@ theorem choice {p m : ℝ} (hr : SampleRegion p m) :
       change sample 8 p m u 0 + loss8 p u ≤ θ
       rw [sample8 he]
       exact (eight_lt (by linarith) h₂ hu).le
-    · change sample 10 p m u 0 + loss10 p u ≤ θ
-      rw [sample10 he]
-      exact (ten_lt (by linarith) hi hu hp.le).le
+    · change sample 10 p m u 0 + Order.ten.power (w p u) (y p u) ≤ θ
+      rw [sample_zero he]
+      simp only [Order.power,transform,h,n,gap,w,y,θ,max_def]
+      split_ifs <;> linarith
 
 end GaussCircle.Sampling
