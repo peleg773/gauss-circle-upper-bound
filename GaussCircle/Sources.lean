@@ -1,6 +1,7 @@
 module
 
 public import GaussCircle.SampleTotal
+public import GaussCircle.Dual.WangDiscrete
 
 /-! Theorem 1 conditional on the remaining exponential sum, sieve,
 spacing and moment estimates. The input list is deliberately explicit.
@@ -10,7 +11,7 @@ namespace GaussCircle
 
 theorem retained_of_sources
     (hb : Dual.ExponentPair (1/100) (14/15))
-    (wa : Dual.Wang.Lemma22)
+    (wa : Dual.Wang.Proposition21)
     (levels : Dual.LocalizedLevels)
     (nz : Dual.Pair.NonzeroDyads)
     (ty : Dual.ExponentPair (18/199) (593/796))
@@ -20,7 +21,8 @@ theorem retained_of_sources
     (d12 : Sampling.Norms .twelve)
     (d8 : Sampling.Norms .eight)
     (d10 : Sampling.Norms .ten) : Prefix.RetainedEstimate θ :=
-  retained_of_branches (Dual.root_of_exponent hb (by norm_num) (by norm_num)) wa levels nz
+  retained_of_branches (Dual.root_of_exponent hb (by norm_num) (by norm_num))
+    (Dual.Wang.lemma22_of_prop21 wa) levels nz
     (Dual.root_of_exponent ty (by norm_num) (by norm_num)) gm std
     (Sampling.sample_of_inputs arcs d12 d8 d10)
 
@@ -28,7 +30,7 @@ theorem retained_of_sources
 from the literature that are not yet formalized in this development. -/
 theorem radius_of_sources
     (hb : Dual.ExponentPair (1/100) (14/15))
-    (wa : Dual.Wang.Lemma22)
+    (wa : Dual.Wang.Proposition21)
     (levels : Dual.LocalizedLevels)
     (nz : Dual.Pair.NonzeroDyads)
     (ty : Dual.ExponentPair (18/199) (593/796))

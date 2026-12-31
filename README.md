@@ -28,7 +28,7 @@ The equivalent exponent in $T$ is $13/42+\varepsilon$. The boundary is included.
 theorem reciprocal_reduction : ReciprocalReduction
 theorem radius_of_sources
     (hb : Dual.ExponentPair (1/100) (14/15))
-    (wa : Dual.Wang.Lemma22)
+    (wa : Dual.Wang.Proposition21)
     (levels : Dual.LocalizedLevels)
     (nz : Dual.Pair.NonzeroDyads)
     (ty : Dual.ExponentPair (18/199) (593/796))
@@ -66,6 +66,7 @@ This uses a cutoff of $1/3$ in squared radius and the second derivative estimate
 | §7.2, small harmonics | [Unconditional exponent pair bound](GaussCircle/SmallHBound.lean) from [central windows](GaussCircle/SmallHCore.lean) and [the nonstationary complement](GaussCircle/Outside.lean), valid for the original sums and every prefix |
 | §§7.2–7.3, van der Corput transformation | [Stationary phase on every prefix](GaussCircle/Dual/Stationary.lean), [Abel summation and amplitude removal](GaussCircle/Dual/Amplitude.lean) and [the unconditional transfer to clipped square-root sums](GaussCircle/Dual/Transform.lean) |
 | §7.2, arithmetic | [Zero-winding count](GaussCircle/Dual/PairZero.lean), [occupied displacement intervals](GaussCircle/Dual/PairOccupied.lean), [the Fourier cutoff](GaussCircle/Dual/PairCutoff.lean) and [the full count given the large-cutoff estimate](GaussCircle/Dual/PairBound.lean) |
+| §7.2, Wang’s sieve | [Slicing the sixth coordinate](GaussCircle/Dual/WangSlice.lean), [integrating both tails](GaussCircle/Dual/WangLayer.lean) and [deriving Lemma 2.2 from Proposition 2.1](GaussCircle/Dual/WangDiscrete.lean) for degree five |
 | §7.2, sieve applications | [Integer lengths](GaussCircle/Dual/Lengths.lean), [site counts and widths](GaussCircle/Dual/Population.lean), [Wang’s width conditions including bounded T](GaussCircle/Dual/Wang.lean), [Wang application](GaussCircle/Dual/WangTransfer.lean) and [two-interval application](GaussCircle/Dual/Transfer.lean) given their source estimates |
 | §§7.2–7.3 | [All derivative orders](GaussCircle/Dual/Monomial.lean), [the dyadic intervals](GaussCircle/Dual/DyadSplit.lean), [both exponent-pair transfers](GaussCircle/Dual/RootPair.lean), [cubic and degree-six Taylor remainders](GaussCircle/Dual/Taylor.lean), [shift averaging and common prefixes](GaussCircle/Dual/Rows.lean), [centering and projecting the pair tests](GaussCircle/Dual/Coefficients.lean) |
 | §7.3, Lemma 8 | [Cubic ordered-pair count](GaussCircle/CubicDual.lean), [uniformity in the interval exponent](GaussCircle/CubicSieveMoment.lean), [sieve and row form of (46)](GaussCircle/CubicSieve.lean) and the target estimate on the original blocks given the critical cubic moment |
@@ -74,6 +75,8 @@ This uses a cutoff of $1/3$ in squared radius and the second derivative estimate
 | §§7.4–7.6 | [Logarithmic length adjustment](GaussCircle/SampleScales.lean), [the five factors in (42)](GaussCircle/SamplePowers.lean), [choice of moment order](GaussCircle/SampleOrder.lean) and [summation over denominator blocks](GaussCircle/SampleTotal.lean) given the arc and norm estimates |
 
 [DyadPair.lean](GaussCircle/Dual/DyadPair.lean) checks the application of the two exponent pairs to the shifted square-root phases. The first derivative contains the constant shift, and the higher derivatives agree exactly with the model. Allowing a small loss on both powers costs at most $T^\varepsilon$ since $MU=T^p$ and $p\le 1$.
+
+For Wang’s sieve, the sixth coordinate contributes a phase of modulus one in each coefficient. Integrating the five-dimensional estimate over this coordinate and using the smoothing boxes from §6 gives the two terms of the discrete sieve. The fifth interval has length $4D$, and the proof checks $J^{-4} \le 4D \le 1$ before applying the estimate.
 
 The Lean transformation uses an error of order $T^{13/42}$, which suffices for Theorem 1. It does not establish the sharper intermediate error on pages 24 and 27. For the normalized width of the saddle window the proof takes the smaller of $M/\sqrt{\rho}$ and $U^{1/4}$. This controls the nonstationary tails and gives bounded Taylor error per frequency. The weight removal chooses a maximizing interval in each row and aligns the complex phases.
 
@@ -90,7 +93,7 @@ Within this range the conditional theorem uses the following hypotheses. An entr
 | Open input | Mathematical content |
 | --- | --- |
 | [`hb` and `ty`](GaussCircle/Dual/Monomial.lean) | Heath-Brown’s and Trudgian–Yang’s exponent pairs for smooth phases whose derivatives satisfy the monomial comparison with $\sigma=1/2$ |
-| [`wa`](GaussCircle/Dual/Wang.lean) | Wang’s discrete sieve, Lemma 2.2 in dimension five |
+| [`wa`](GaussCircle/Dual/WangSlice.lean) | Wang’s Proposition 2.1 on the volume of level sets of a degree-five Weyl sum over four periods and a short fifth interval |
 | [`levels`](GaussCircle/Dual/Transfer.lean) | The localized outer estimate (37) including the Whitney assignment, counts and separation estimates (39) and (41) |
 | [`nz`](GaussCircle/Dual/PairBound.lean) | The large-cutoff Fourier estimate on occupied nonzero-winding intervals in [C, (4.10)–(4.18)], shared by the two sieves |
 | [`gm`](GaussCircle/CubicSieveMoment.lean) | The critical cubic moment [GM, Theorem 2] for each fixed short-interval exponent |

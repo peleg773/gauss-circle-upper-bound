@@ -103,18 +103,20 @@ private theorem cover {y : Point} (hy : y ∈ window J D Δ 1) :
 intervals, and the sixteen translates of the periodic domain. -/
 def smoothingLoss (K : ℝ) : ℝ := 256 * 24^6 * K
 
-theorem extended_level (hJ : 0 < J) (hD : 0 < D) (hΔ : 0 < Δ)
-    (hl : LevelEstimate J D Δ K) {b : Fin J → ℂ} (hb : ∀ k, ‖b k‖ ≤ 1)
+theorem extend_level_bound {A : ℝ → ℝ} (hJ : 0 < J) (hD : 0 < D) (hΔ : 0 < Δ)
+    (hl : ∀ b : Fin J → ℂ, (∀ k, ‖b k‖ ≤ 1) → ∀ t : ℝ, 0 < t →
+      volume.real ({y | t < ‖weyl J b y‖} ∩ window J D Δ (1/2)) /
+        volume.real (window J D Δ (1/2)) ≤ K * A t) {b : Fin J → ℂ} (hb : ∀ k, ‖b k‖ ≤ 1)
     (t : ℝ) (ht : 0 < t) :
     (volume.restrict (window J D Δ 1)).real {y | t < ‖weyl J b y‖} ≤
-      boxVol J * (smoothingLoss K * (J : ℝ)^15 * D * Δ) * levelTerms J D Δ t := by
+      boxVol J * (smoothingLoss K * (J : ℝ)^15 * D * Δ) * A t := by
   let W := window J D Δ (1/2)
-  let A (s : Fin 4 → Bool) := {y | t < ‖weyl J (modulate J b (offset s)) y‖} ∩ W
-  let T (s : Fin 4 → Bool) := (fun y => -offset s + y) ⁻¹' (A s)
-  have hT (s) : volume (T s) = volume (A s) := measure_preimage_add volume _ _
+  let patch (s : Fin 4 → Bool) := {y | t < ‖weyl J (modulate J b (offset s)) y‖} ∩ W
+  let T (s : Fin 4 → Bool) := (fun y => -offset s + y) ⁻¹' (patch s)
+  have hT (s) : volume (T s) = volume (patch s) := measure_preimage_add volume _ _
   have hf (s) : volume (T s) ≠ ∞ := by
     rw [hT]
-    exact measure_ne_top_of_subset (show A s ⊆ W from inter_subset_right)
+    exact measure_ne_top_of_subset (show patch s ⊆ W from inter_subset_right)
       isCompact_Icc.measure_ne_top
   have hs : {y | t < ‖weyl J b y‖} ∩ window J D Δ 1 ⊆ ⋃ s ∈ Finset.univ, T s := by
     rintro y ⟨hy, hy'⟩
@@ -132,7 +134,7 @@ theorem extended_level (hJ : 0 < J) (hD : 0 < D) (hΔ : 0 < Δ)
     _ ≤ ∑ s, volume.real (T s) :=
       (measureReal_mono hs (measure_biUnion_ne_top (Finset.finite_toSet _)
         (fun s _ => hf s))).trans (measureReal_biUnion_finset_le _ _)
-    _ ≤ ∑ _ : Fin 4 → Bool, K * levelTerms J D Δ t * volume.real W := by
+    _ ≤ ∑ _ : Fin 4 → Bool, K * A t * volume.real W := by
       refine Finset.sum_le_sum fun s _ => ?_
       rw [measureReal_def, hT]
       apply (div_le_iff₀ hW).mp
@@ -144,6 +146,13 @@ theorem extended_level (hJ : 0 < J) (hD : 0 < D) (hΔ : 0 < Δ)
       norm_num [Fintype.card_fun]
       field_simp
       ring
+
+theorem extended_level (hJ : 0 < J) (hD : 0 < D) (hΔ : 0 < Δ)
+    (hl : LevelEstimate J D Δ K) {b : Fin J → ℂ} (hb : ∀ k, ‖b k‖ ≤ 1)
+    (t : ℝ) (ht : 0 < t) :
+    (volume.restrict (window J D Δ 1)).real {y | t < ‖weyl J b y‖} ≤
+      boxVol J * (smoothingLoss K * (J : ℝ)^15 * D * Δ) * levelTerms J D Δ t := by
+  exact extend_level_bound (A := levelTerms J D Δ) hJ hD hΔ hl hb t ht
 
 variable {ι : Type*} [Fintype ι]
 
@@ -215,7 +224,7 @@ theorem width_le_of_lower (hJ : 0 < J) (hΔ : 1 ≤ Δ) {c : ℝ}
       le_mul_of_one_le_right (by positivity) (Real.one_le_rpow hΔ (by norm_num))
     _ ≤ D := hd
 
-private theorem root_mul_le {C X q : ℝ} (hC : 1 ≤ C) (hX : 0 ≤ X)
+theorem root_mul_le {C X q : ℝ} (hC : 1 ≤ C) (hX : 0 ≤ X)
     (hq : (2*q)⁻¹ ≤ 1) (L : ℝ) : root q (C*X) L ≤ C * root q X L := by
   unfold root
   rw [mul_div_assoc, Real.mul_rpow (by linarith : 0 ≤ C) (by positivity)]

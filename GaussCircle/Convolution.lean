@@ -120,21 +120,19 @@ theorem density_sq (hE : ∀ i, MeasurableSet (E i)) (hv : 0 < v)
 def levelTerms (J D Δ t : ℝ) : ℝ :=
   J^15 / (Δ*t^30) + Δ^(-(1/6 : ℝ))*J^7 / (D*t^22) + J^21 / t^42
 
-/-- Average (36) against a sum of uniform probability densities. The
-factor `v * J^15` in the level hypothesis converts box volume to the
-ambient scale `J^(-6)`; the constant `K` includes fixed volume factors. -/
-theorem average_of_levels [Nonempty ι] (hE : ∀ i, MeasurableSet (E i)) (hv : 0 < v)
+/-- Reduce any level estimate to a squared bound against the smoothed
+density. The remaining integration depends on the powers in the estimate. -/
+theorem average_transfer (hE : ∀ i, MeasurableSet (E i)) (hv : 0 < v)
     (hV : ∀ i, μ.real (E i) = v) {P : ι → ι → Prop}
-    (hP : ∀ i j, (E i ∩ E j).Nonempty → P i j) (hr : ∀ i, P i i)
+    (hP : ∀ i j, (E i ∩ E j).Nonempty → P i j)
     {f : α → ℝ} (hf : Integrable f μ) (hm : Measurable f) (hn : ∀ x, 0 ≤ f x)
-    {J D Δ K : ℝ} (hJ : 0 < J) (hD : 0 < D) (hΔ : 0 < Δ) (hK : 0 < K)
-    (levels : ∀ t : ℝ, 0 < t → μ.real {x | t < f x} ≤
-        v * (K * J^15 * D * Δ) * levelTerms J D Δ t) :
-    let L : ℝ := Fintype.card ι
-    let B : ℝ := pairCount P
-    ∑ i, v⁻¹ * ∫ x in E i, f x ∂μ ≤ 2*J*L *
-      (root 15 (K*D*B) L + root 11 (K*Δ^(5/6 : ℝ)*B) L +
-        root 21 (K*D*Δ*B/J^6) L) := by
+    {A : ℝ → ℝ} {X : ℝ}
+    (levels : ∀ t : ℝ, 0 < t → μ.real {x | t < f x} ≤ v * A t)
+    (bound : ∀ ν : Measure α, Integrable f ν → (0 ≤ᵐ[ν] f) →
+      (∀ t : ℝ, 0 < t → ν.real {x | t < f x} ≤ (Fintype.card ι : ℝ)) →
+      (∀ t : ℝ, 0 < t → (ν.real {x | t < f x})^2 ≤ A t * pairCount P) →
+      ∫ x, f x ∂ν ≤ X) :
+    ∑ i, v⁻¹ * ∫ x in E i, f x ∂μ ≤ X := by
   let g := density E v
   let w := fun x => ENNReal.ofReal (g x)
   let ν := μ.withDensity w
@@ -158,10 +156,8 @@ theorem average_of_levels [Nonempty ι] (hE : ∀ i, MeasurableSet (E i)) (hv : 
     rw [integral_withDensity_eq_integral_toReal_smul hw ht]
     simp only [hwg, smul_eq_mul]
     exact integral_density_mul hE v hf
-  dsimp only
   rw [← ef]
-  apply integrated fi (Filter.Eventually.of_forall hn) hJ
-    (Nat.cast_pos.mpr Fintype.card_pos) hD hΔ (pairCount_pos hr) hK
+  apply bound ν fi (Filter.Eventually.of_forall hn)
   · intro t _
     rw [νs _ (measurableSet_lt measurable_const hm)]
     exact (setIntegral_le_integral gi (Filter.Eventually.of_forall hg)).trans_eq
@@ -169,11 +165,33 @@ theorem average_of_levels [Nonempty ι] (hE : ∀ i, MeasurableSet (E i)) (hv : 
   · intro t htp
     rw [νs _ (measurableSet_lt measurable_const hm)]
     refine (setIntegral_sq_le gi gi₂ _).trans ?_
+    have hp := measureReal_nonneg.trans (levels t htp)
     refine (mul_le_mul (levels t htp)
       ((setIntegral_le_integral gi₂ (Filter.Eventually.of_forall fun _ => sq_nonneg _)).trans
-        (density_sq hE hv hV hP)) (integral_nonneg fun _ => sq_nonneg _)
-      (by unfold levelTerms; positivity)).trans_eq ?_
-    unfold levelTerms
+        (density_sq hE hv hV hP)) (integral_nonneg fun _ => sq_nonneg _) hp).trans_eq ?_
     field_simp
+
+/-- Average (36) against a sum of uniform probability densities. The
+factor `v * J^15` in the level hypothesis converts box volume to the
+ambient scale `J^(-6)`; the constant `K` includes fixed volume factors. -/
+theorem average_of_levels [Nonempty ι] (hE : ∀ i, MeasurableSet (E i)) (hv : 0 < v)
+    (hV : ∀ i, μ.real (E i) = v) {P : ι → ι → Prop}
+    (hP : ∀ i j, (E i ∩ E j).Nonempty → P i j) (hr : ∀ i, P i i)
+    {f : α → ℝ} (hf : Integrable f μ) (hm : Measurable f) (hn : ∀ x, 0 ≤ f x)
+    {J D Δ K : ℝ} (hJ : 0 < J) (hD : 0 < D) (hΔ : 0 < Δ) (hK : 0 < K)
+    (levels : ∀ t : ℝ, 0 < t → μ.real {x | t < f x} ≤
+        v * (K * J^15 * D * Δ) * levelTerms J D Δ t) :
+    let L : ℝ := Fintype.card ι
+    let B : ℝ := pairCount P
+    ∑ i, v⁻¹ * ∫ x in E i, f x ∂μ ≤ 2*J*L *
+      (root 15 (K*D*B) L + root 11 (K*Δ^(5/6 : ℝ)*B) L +
+        root 21 (K*D*Δ*B/J^6) L) := by
+  apply average_transfer (A := fun t => K * J^15 * D * Δ * levelTerms J D Δ t)
+    hE hv hV hP hf hm hn (fun t ht => by rw [← mul_assoc]; exact levels t ht)
+  intro ν fi hn' mass sq
+  apply integrated fi hn' hJ (Nat.cast_pos.mpr Fintype.card_pos) hD hΔ
+    (pairCount_pos hr) hK mass
+  intro t ht
+  exact (sq t ht).trans_eq (by unfold levelTerms; ring)
 
 end GaussCircle.Sieve
