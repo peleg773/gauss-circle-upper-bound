@@ -203,6 +203,17 @@ example : Dual.Pair.RobertSargos ↔ Dual.Pair.Eighth.DistinctBound :=
 #print GaussCircle.Dual.Wang.CapsAt
 #print GaussCircle.Dual.Wang.CapMoments
 #check GaussCircle.radius_of_localized
+#print GaussCircle.Arc.Horizontal.Plane.Estimate
+#check GaussCircle.Arc.Horizontal.Plane.directional
+#check GaussCircle.Sampling.tenth_of_plane
+#print axioms GaussCircle.Arc.Horizontal.Plane.choose_width
+#print axioms GaussCircle.Arc.Horizontal.Plane.project_spectrum
+#print axioms GaussCircle.Arc.Horizontal.Plane.line_integrable
+#print axioms GaussCircle.Arc.Horizontal.Plane.line_mass
+#print axioms GaussCircle.Arc.Horizontal.Plane.synth_spectrum
+#print axioms GaussCircle.Arc.Horizontal.Plane.average
+#print axioms GaussCircle.Arc.Horizontal.Plane.directional
+#print axioms GaussCircle.Sampling.tenth_of_plane
 #print axioms GaussCircle.Dual.Wang.CapMoments.bound
 #print axioms GaussCircle.Dual.Wang.CapsAt.levels
 #print axioms GaussCircle.Dual.Wang.five_of_high
@@ -430,7 +441,7 @@ example
     (d12 : Sampling.UnweightedMoment .twelve)
     (d8 : Sampling.UnweightedMoment .eight)
     (third : Sampling.UnweightedThird)
-    (direction : ∃ C : ℝ, 0 < C ∧ Arc.Horizontal.Directional C)
+    (direction : ∃ C : ℝ, 0 < C ∧ Arc.Horizontal.Plane.Estimate C)
     (patches : Sampling.EnvelopeInputs) :
     ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r →
     |((Set.ncard {z : ℤ × ℤ | (z.1:ℝ)^2 + (z.2:ℝ)^2 ≤ r^2} : ℕ) : ℝ) -
@@ -481,6 +492,14 @@ run_cmd do
       ``GaussCircle.Dual.Wang.CapMoments.bound, ``GaussCircle.Dual.Wang.CapsAt.levels,
       ``GaussCircle.Dual.Wang.five_of_high, ``GaussCircle.Dual.Wang.prop21_of_fixed,
       ``GaussCircle.Dual.Wang.fixed_of_envelope, ``GaussCircle.Dual.Wang.prop21_of_envelope,
+      ``GaussCircle.Arc.Horizontal.Plane.choose_width,
+      ``GaussCircle.Arc.Horizontal.Plane.project_spectrum,
+      ``GaussCircle.Arc.Horizontal.Plane.line_integrable,
+      ``GaussCircle.Arc.Horizontal.Plane.line_mass,
+      ``GaussCircle.Arc.Horizontal.Plane.synth_spectrum,
+      ``GaussCircle.Arc.Horizontal.Plane.average,
+      ``GaussCircle.Arc.Horizontal.Plane.directional,
+      ``GaussCircle.Sampling.tenth_of_plane,
       ``GaussCircle.radius_of_localized, ``GaussCircle.radius_of_remaining, ``GaussCircle.radius_of_sources] do
     for ax in ← Lean.collectAxioms name do
       unless permitted.contains ax do
