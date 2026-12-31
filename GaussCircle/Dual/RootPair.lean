@@ -1,9 +1,11 @@
 module
 
 public import GaussCircle.Dual.Transform
+public import GaussCircle.Dual.DyadPair
 
 /-! The two exponent pairs used on opposite sides of the transition.
-The inputs are estimates for single unweighted square-root sums. -/
+The inputs use the derivative comparison in the two cited works.
+The extra loss on both powers contributes at most T^ε since MU = T^p. -/
 set_option maxHeartbeats 900000
 @[expose] public noncomputable section
 namespace GaussCircle.Dual
@@ -13,9 +15,12 @@ open Finset
 number of dyads. X is the product of T and one harmonic index. -/
 def RootPair (κ ℓ : ℝ) : Prop :=
   ∀ η : ℝ, 0 < η → ∃ A : ℝ, 0 < A ∧ ∀ M U X ω : ℝ,
-    1 ≤ M → 1 ≤ U → M^2*U ≤ X → X ≤ 2*(M^2*U) → |ω| ≤ 1/4 →
+    1 ≤ M → 1 ≤ U → U ≤ M^2 → M^2*U ≤ X → X ≤ 2*(M^2*U) → |ω| ≤ 1/4 →
     ∀ l u : ℕ, Ico l u ⊆ band U →
-      ‖∑ q ∈ Ico l u, e (Real.sqrt (X*q)-ω*q)‖ ≤ A*M^κ*U^(ℓ+η)
+      ‖∑ q ∈ Ico l u, e (Real.sqrt (X*q)-ω*q)‖ ≤ A*M^(κ+η)*U^(ℓ+η)
+
+theorem root_of_exponent {κ ℓ : ℝ} (ep : ExponentPair κ ℓ) (hk : 0 ≤ κ) (hl : 0 ≤ ℓ) :
+    RootPair κ ℓ := fun _ he => dyad_pair ep hk hl he
 
 /-- The power after multiplication by M/√ρ. -/
 def pairExponent (κ ℓ p m : ℝ) := m-p/2 + m*κ + (p-m)*ℓ
@@ -34,6 +39,11 @@ theorem rows_of_pair {κ ℓ ε : ℝ} (est : RootPair κ ℓ) (he : 0 < ε) :
   let U := T^(b.p-b.m)
   have hU : 1 ≤ U := Real.one_le_rpow ht' (by linarith)
   have hM := SmallH.M_ge b hT
+  have hle : U ≤ b.M^2 := by
+    rw [SmallH.M_eq b hT,← Real.rpow_mul_natCast ht.le]
+    apply Real.rpow_le_rpow_of_exponent_le ht'
+    push_cast
+    linarith
   have hX : b.M^2*U = T*H := by
     unfold U
     rw [← hh,mul_comm T,SmallH.HT_eq b hT,SmallH.M_eq b hT,
@@ -42,7 +52,7 @@ theorem rows_of_pair {κ ℓ ε : ℝ} (est : RootPair κ ℓ) (he : 0 < ε) :
     push_cast
     ring
   have hrow (i : ℕ) (h : i ∈ Ico H (2*H)) :
-      ‖a i * ∑ q ∈ Ico (l i) (u i), row T ω i q‖ ≤ A*b.M^κ*U^(ℓ+ε) := by
+      ‖a i * ∑ q ∈ Ico (l i) (u i), row T ω i q‖ ≤ A*b.M^(κ+ε)*U^(ℓ+ε) := by
     have lo : (H:ℝ) ≤ i := by exact_mod_cast (mem_Ico.mp h).1
     have hi' : (i:ℝ) ≤ 2*H := by exact_mod_cast (mem_Ico.mp h).2.le
     have h₁ := mul_le_mul_of_nonneg_left lo ht.le
@@ -50,13 +60,13 @@ theorem rows_of_pair {κ ℓ ε : ℝ} (est : RootPair κ ℓ) (he : 0 < ε) :
     rw [norm_mul]
     apply (mul_le_of_le_one_left (norm_nonneg _) (hw i)).trans
     simp only [row,osc_eq_e]
-    exact hs _ _ _ ω hM hU (by rwa [hX]) (by rw [hX]; linarith) hω _ _ (hi i h)
+    exact hs _ _ _ ω hM hU hle (by rwa [hX]) (by rw [hX]; linarith) hω _ _ (hi i h)
   have hr := norm_sum_le_of_le _ hrow
   rw [sum_const,nsmul_eq_mul,Nat.card_Ico,show 2*H-H = H by omega,← hh] at hr
   rw [prefactor b hT]
   apply (mul_le_mul_of_nonneg_left hr (by positivity : 0 ≤ T^(b.m-b.p/2)/b.H)).trans
   calc
-    _ = A*T^(b.m-b.p/2 + b.m*κ + (b.p-b.m)*(ℓ+ε)) := by
+    _ = A*T^(b.m-b.p/2 + b.m*(κ+ε) + (b.p-b.m)*(ℓ+ε)) := by
       unfold U
       rw [SmallH.M_eq b hT,← Real.rpow_mul ht.le,← Real.rpow_mul ht.le,
         Real.rpow_add ht,Real.rpow_add ht]

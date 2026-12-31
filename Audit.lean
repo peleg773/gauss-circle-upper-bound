@@ -63,7 +63,11 @@ open GaussCircle
 #print axioms GaussCircle.Dual.transform_rows
 #print GaussCircle.Dual.LocalizedLevels
 #print GaussCircle.Sieve.Separation.OuterEstimate
-#print GaussCircle.Dual.RootPair
+#print GaussCircle.Dual.CloseToPower
+#print GaussCircle.Dual.ExponentPair
+#print axioms GaussCircle.Dual.close_shifted
+#print axioms GaussCircle.Dual.band_split
+#print axioms GaussCircle.Dual.root_of_exponent
 #print GaussCircle.Dual.Wang.Lemma22
 #print GaussCircle.Dual.Wang.Discrete
 #print GaussCircle.Dual.Pair.NonzeroDyads
@@ -105,11 +109,11 @@ example : ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r �
   GaussCircle.classical_radius
 
 example
-    (hb : Dual.RootPair (1/100) (14/15))
+    (hb : Dual.ExponentPair (1/100) (14/15))
     (wa : Dual.Wang.Lemma22)
     (levels : Dual.LocalizedLevels)
     (nz : Dual.Pair.NonzeroDyads)
-    (ty : Dual.RootPair (18/199) (593/796))
+    (ty : Dual.ExponentPair (18/199) (593/796))
     (gm : Cubic.Moment)
     (std : Standard.Estimate)
     (arcs : Sampling.Arcs)
@@ -130,7 +134,7 @@ run_cmd do
   let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
   for name in #[``GaussCircle.reciprocal_reduction, ``GaussCircle.classical_radius,
       ``GaussCircle.SmallH.full_pair, ``GaussCircle.Envelope.Spatial.proposition_two,
-      ``GaussCircle.Dual.transform_rows, ``GaussCircle.Sieve.lemma6_uniform, ``GaussCircle.Dual.middle_of_sources,
+      ``GaussCircle.Dual.root_of_exponent, ``GaussCircle.Dual.transform_rows, ``GaussCircle.Sieve.lemma6_uniform, ``GaussCircle.Dual.middle_of_sources,
       ``GaussCircle.Cubic.spacing_all, ``GaussCircle.Cubic.dual_spacing,
       ``GaussCircle.Arc.sampling, ``GaussCircle.Arc.local_of_rectangular, ``GaussCircle.Dual.Pair.zero_count, ``GaussCircle.Cubic.rows46,
       ``GaussCircle.radius_of_remaining, ``GaussCircle.radius_of_sources] do

@@ -4,32 +4,34 @@ public import GaussCircle.SampleTotal
 
 /-! Theorem 1 conditional on the remaining exponential sum, sieve,
 spacing and moment estimates. The input list is deliberately explicit.
-The two occurrences of RootPair use different exponent pairs. -/
+The two occurrences of ExponentPair use different exponent pairs. -/
 @[expose] public noncomputable section
 namespace GaussCircle
 
 theorem retained_of_sources
-    (hb : Dual.RootPair (1/100) (14/15))
+    (hb : Dual.ExponentPair (1/100) (14/15))
     (wa : Dual.Wang.Lemma22)
     (levels : Dual.LocalizedLevels)
     (nz : Dual.Pair.NonzeroDyads)
-    (ty : Dual.RootPair (18/199) (593/796))
+    (ty : Dual.ExponentPair (18/199) (593/796))
     (gm : Cubic.Moment)
     (std : Standard.Estimate)
     (arcs : Sampling.Arcs)
     (d12 : Sampling.Norms .twelve)
     (d8 : Sampling.Norms .eight)
     (d10 : Sampling.Norms .ten) : Prefix.RetainedEstimate θ :=
-  retained_of_branches hb wa levels nz ty gm std (Sampling.sample_of_inputs arcs d12 d8 d10)
+  retained_of_branches (Dual.root_of_exponent hb (by norm_num) (by norm_num)) wa levels nz
+    (Dual.root_of_exponent ty (by norm_num) (by norm_num)) gm std
+    (Sampling.sample_of_inputs arcs d12 d8 d10)
 
 /-- Every outstanding hypothesis is an argument, including estimates
 from the literature that are not yet formalized in this development. -/
 theorem radius_of_sources
-    (hb : Dual.RootPair (1/100) (14/15))
+    (hb : Dual.ExponentPair (1/100) (14/15))
     (wa : Dual.Wang.Lemma22)
     (levels : Dual.LocalizedLevels)
     (nz : Dual.Pair.NonzeroDyads)
-    (ty : Dual.RootPair (18/199) (593/796))
+    (ty : Dual.ExponentPair (18/199) (593/796))
     (gm : Cubic.Moment)
     (std : Standard.Estimate)
     (arcs : Sampling.Arcs)
