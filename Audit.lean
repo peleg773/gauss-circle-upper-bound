@@ -154,6 +154,23 @@ open GaussCircle
 #print GaussCircle.Sampling.Norms
 #print GaussCircle.Arc.norm
 #check GaussCircle.radius_of_sources
+#check GaussCircle.radius_of_patches
+#print GaussCircle.Sampling.ThirdTransform
+#print GaussCircle.Arc.Horizontal.Directional
+#print GaussCircle.Arc.Horizontal.Patch.Regular
+#print GaussCircle.Sampling.PatchInputs
+#print GaussCircle.Sampling.EnvelopeInputs
+#print axioms GaussCircle.Arc.thirdPhase_saddle
+#print axioms GaussCircle.Arc.endpoint_count_of_saddle
+#print axioms GaussCircle.Arc.interval_endpoint_count
+#print axioms GaussCircle.Arc.rational_order
+#print axioms GaussCircle.Arc.complete_interval
+#print axioms GaussCircle.Arc.Horizontal.cut_moment
+#print axioms GaussCircle.Arc.Horizontal.directions
+#print axioms GaussCircle.Arc.Horizontal.Patch.of_envelope
+#print axioms GaussCircle.Sampling.local_of_envelope
+#print axioms GaussCircle.Sampling.tenth_of_patches
+#print axioms GaussCircle.radius_of_patches
 #print axioms GaussCircle.SmallH.dualSum_bound
 #print axioms GaussCircle.SmallH.Middle.core_bound
 #print axioms GaussCircle.SmallH.Middle.outside_bound
@@ -201,6 +218,26 @@ example
       Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
   GaussCircle.radius_of_sources hb wa levels tr rs ty gm std arcs d12 d8 d10
 
+example
+    (hb : Dual.ExponentPair (1/100) (14/15))
+    (wa : Dual.Wang.Proposition21)
+    (levels : Dual.ProjectedLevels)
+    (tr : Dual.Pair.High.RowTransform)
+    (rs : Dual.Pair.RobertSargos)
+    (ty : Dual.ExponentPair (18/199) (593/796))
+    (gm : Cubic.Moment)
+    (std : Standard.Estimate)
+    (arcs : Sampling.PointArcs)
+    (d12 : Sampling.MomentEstimate .twelve)
+    (d8 : Sampling.MomentEstimate .eight)
+    (third : Sampling.ThirdTransform)
+    (direction : ∃ C : ℝ, 0 < C ∧ Arc.Horizontal.Directional C)
+    (patches : Sampling.EnvelopeInputs) :
+    ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r →
+    |((Set.ncard {z : ℤ × ℤ | (z.1:ℝ)^2 + (z.2:ℝ)^2 ≤ r^2} : ℕ) : ℝ) -
+      Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
+  GaussCircle.radius_of_patches hb wa levels tr rs ty gm std arcs d12 d8 third direction patches
+
 -- Page 23 divides by the square root of KL after taking the maximum.
 example (q K L t c : ℝ) : Arc.norm q K L t c =
     (Finset.univ.sup' Finset.univ_nonempty (Arc.size q K L t c)) / Real.sqrt (K*L) := rfl
@@ -221,6 +258,9 @@ run_cmd do
        ``GaussCircle.Dual.transform_rows, ``GaussCircle.Sieve.lemma6_uniform, ``GaussCircle.Dual.middle_of_sources,
       ``GaussCircle.Cubic.spacing_all, ``GaussCircle.Cubic.dual_spacing,
       ``GaussCircle.Sampling.norms_of_moment, ``GaussCircle.Sampling.arcs_of_points, ``GaussCircle.Arc.sampling, ``GaussCircle.Arc.local_of_rectangular, ``GaussCircle.Dual.Pair.zero_count, ``GaussCircle.Cubic.rows46,
+      ``GaussCircle.Arc.thirdPhase_saddle, ``GaussCircle.Arc.interval_endpoint_count,
+      ``GaussCircle.Arc.Horizontal.Patch.of_envelope, ``GaussCircle.Arc.Horizontal.cut_moment,
+      ``GaussCircle.Sampling.tenth_of_patches, ``GaussCircle.radius_of_patches,
       ``GaussCircle.radius_of_remaining, ``GaussCircle.radius_of_sources] do
     for ax in ← Lean.collectAxioms name do
       unless permitted.contains ax do
