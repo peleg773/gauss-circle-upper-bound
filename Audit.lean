@@ -167,6 +167,9 @@ open GaussCircle
 #print axioms GaussCircle.Arc.complete_interval
 #print axioms GaussCircle.Arc.Horizontal.cut_moment
 #print axioms GaussCircle.Arc.Horizontal.directions
+#print axioms GaussCircle.Arc.Horizontal.measurable_maximal
+#print axioms GaussCircle.Arc.Horizontal.Patch.plain_integrable
+#print axioms GaussCircle.Arc.Horizontal.Patch.maximal_integrable
 #print axioms GaussCircle.Arc.Horizontal.Patch.of_envelope
 #print axioms GaussCircle.Sampling.local_of_envelope
 #print axioms GaussCircle.Sampling.tenth_of_patches
@@ -259,6 +262,7 @@ run_cmd do
       ``GaussCircle.Cubic.spacing_all, ``GaussCircle.Cubic.dual_spacing,
       ``GaussCircle.Sampling.norms_of_moment, ``GaussCircle.Sampling.arcs_of_points, ``GaussCircle.Arc.sampling, ``GaussCircle.Arc.local_of_rectangular, ``GaussCircle.Dual.Pair.zero_count, ``GaussCircle.Cubic.rows46,
       ``GaussCircle.Arc.thirdPhase_saddle, ``GaussCircle.Arc.interval_endpoint_count,
+      ``GaussCircle.Arc.Horizontal.Patch.plain_integrable, ``GaussCircle.Arc.Horizontal.Patch.maximal_integrable,
       ``GaussCircle.Arc.Horizontal.Patch.of_envelope, ``GaussCircle.Arc.Horizontal.cut_moment,
       ``GaussCircle.Sampling.tenth_of_patches, ``GaussCircle.radius_of_patches,
       ``GaussCircle.radius_of_remaining, ``GaussCircle.radius_of_sources] do

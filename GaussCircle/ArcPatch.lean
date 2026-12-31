@@ -77,8 +77,6 @@ structure Regular (T W Y t B : ℝ) : Prop where
   bounds : bounded P.S P.height
   hmax : (P.height:ℝ) ≤ B*T^2
   count : (P.S.card:ℝ) ≤ B*T^4
-  integrable : IntegrableOn P.plain P.Q
-  cutIntegrable : IntegrableOn P.maximal P.Q
 
 theorem plain_nonneg (W : ℝ) (hw : 0 < W) : 0 ≤ P.size W P.plain :=
   div_nonneg (Real.rpow_nonneg (div_nonneg
@@ -91,30 +89,6 @@ theorem cutLoss_nonneg {C : ℝ} (cp : 0 < C) :
     linarith [Nat.cast_nonneg (α:=ℝ) P.S.card])
   unfold cutLoss
   positivity
-
-/-- The maximal norm is controlled by the uncut norm of exactly
-the same patch and symbol. -/
-theorem remove_cuts {C T W Y t B : ℝ} (cp : 0 < C) (dir : Directional C)
-    (hw : 0 < W) (g : P.Regular T W Y t B) :
-    P.size W P.maximal ≤ cutLoss C P.height P.S.card * P.size W P.plain := by
-  let A := cutLoss C P.height P.S.card
-  have ap : 0 ≤ A := P.cutLoss_nonneg cp
-  have h (y : ℝ × ℝ) (hy : y ∈ P.Q) : P.maximal y ≤ A^10 * P.plain y :=
-    all_cuts cp dir g.hpos (g.vertical y hy).2.2.1 (g.vertical y hy).2.2.2
-      g.bounds (fun p hp => ((g.sites p).mp hp).1) (P.amplitude y)
-  have int := setIntegral_mono_on g.cutIntegrable (g.integrable.const_mul (A^10))
-    measurableSet_Icc h
-  rw [integral_const_mul] at int
-  have nn : 0 ≤ ∫ y in P.Q, P.maximal y := by
-    unfold maximal mean
-    exact integral_nonneg fun _ => integral_nonneg fun _ => integral_nonneg fun _ => by positivity
-  have nn' : 0 ≤ ∫ y in P.Q, P.plain y := integral_nonneg fun _ => whole_nonneg ..
-  refine (div_le_div_of_nonneg_right (Real.rpow_le_rpow (div_nonneg nn measureReal_nonneg)
-    (div_le_div_of_nonneg_right int measureReal_nonneg) (by norm_num : (0:ℝ) ≤ 1/10)) hw.le).trans_eq ?_
-  rw [mul_div_assoc,Real.mul_rpow (by positivity) (div_nonneg nn' measureReal_nonneg),
-    ← Real.rpow_natCast_mul ap,show (↑(10:ℕ):ℝ)*(1/10) = 1 by norm_num,
-    Real.rpow_one,mul_div_assoc]
-  rfl
 
 end Patch
 end GaussCircle.Arc.Horizontal

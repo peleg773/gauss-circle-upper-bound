@@ -1,6 +1,6 @@
 module
 
-public import GaussCircle.ArcPatch
+public import GaussCircle.ArcPatchIntegral
 public import GaussCircle.ArcLogCost
 public import GaussCircle.SampleTransfer
 
