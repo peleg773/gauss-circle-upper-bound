@@ -29,7 +29,7 @@ theorem reciprocal_reduction : ReciprocalReduction
 theorem radius_of_sources
     (hb : Dual.ExponentPair (1/100) (14/15))
     (wa : Dual.Wang.Proposition21)
-    (levels : Dual.LocalizedCaps)
+    (levels : Dual.ProjectedLevels)
     (tr : Dual.Pair.High.RowTransform)
     (rs : Dual.Pair.RobertSargos)
     (ty : Dual.ExponentPair (18/199) (593/796))
@@ -63,6 +63,8 @@ This uses a cutoff of $1/3$ in squared radius and the second derivative estimate
 | §§2–5 | [Terminal moment inequalities](GaussCircle/Envelope.lean), [exceptional sets and iteration](GaussCircle/DescentIteration.lean), [restoring discarded rays](GaussCircle/DescentRays.lean) and [Proposition 2 conditional on the localized, terminal and ray estimates](GaussCircle/EnvelopeAssembly.lean) |
 | §5.5 | [Both sets of grid cutoffs and the exceptional-slope inequalities](GaussCircle/Moment.lean) |
 | §6, dyadic intervals | [Half-open cells](GaussCircle/WhitneyCells.lean), [first separation](GaussCircle/WhitneyTag.lean), [ordered-pair count](GaussCircle/WhitneyCount.lean), [geometry at each scale](GaussCircle/WhitneyGeometry.lean), [cap construction](GaussCircle/WhitneyGrid.lean) and [transfer of the three analytic estimates](GaussCircle/WhitneyFamily.lean) |
+| §6, (38)–(40) | [Product expansion](GaussCircle/WhitneyRectangles.lean), [number of rectangles](GaussCircle/WhitneyPacking.lean), [cone coefficients](GaussCircle/WhitneyCone.lean), [index translation](GaussCircle/Dual/WangTranslate.lean), [preservation of volume](GaussCircle/Dual/WangShear.lean), [single factors](GaussCircle/Dual/WangFactor.lean) and [the individual product bound from Wang's proposition](GaussCircle/Dual/WangProduct.lean) |
+| §6, (39) and (41) | [Localization over translates](GaussCircle/WhitneyLocalization.lean), [long scales](GaussCircle/WhitneyLong.lean), [short scales](GaussCircle/WhitneyShort.lean) and [the two cases combined](GaussCircle/WhitneyProjection.lean) given the outer, projection and moment inputs |
 | §6, (37)–(41) | [Truncated moments](GaussCircle/SeparationMoment.lean), [products](GaussCircle/SeparationProducts.lean), [Whitney expansion](GaussCircle/SeparationWhitney.lean) and [the level estimate (36) conditional on the outer and separation bounds](GaussCircle/Separation.lean) |
 | §6 | [Box smoothing](GaussCircle/ConvolutionBox.lean), [ordered-pair overlaps and Cauchy–Schwarz](GaussCircle/Convolution.lean), [layer integration](GaussCircle/LayerCake.lean) and [the uniform implication (36) ⇒ (35)](GaussCircle/DiscreteSieve.lean) |
 | §7.2, small harmonics | [Unconditional exponent pair bound](GaussCircle/SmallHBound.lean) from [central windows](GaussCircle/SmallHCore.lean) and [the nonstationary complement](GaussCircle/Outside.lean), valid for the original sums and every prefix |
@@ -88,7 +90,9 @@ For the remaining bands, Lean has checked the stationary-point identities (4.14)
 
 The [double large sieve](GaussCircle/Dual/ScalarSieve.lean) is proved by rounding the two coordinates to a common Fourier grid. Two absolutely convergent exponential series restore the real phases. [Interval separation](GaussCircle/Dual/IntervalSieve.lean) uses binary ranks and averaging over signs. Together these estimates handle the half-open stationary window with its exact weights. [HighTransfer.lean](GaussCircle/Dual/HighTransfer.lean) derives the remaining Fourier bands from two explicit inputs, the one-row transformation error and Robert–Sargos. Both still need proofs.
 
-For §6, Lean assigns each pair of distinct indices to the first dyadic scale $r$ where their cells are no longer neighbors. Their parent cells are adjacent, so the distance between the indices lies in $(Jr,4Jr]$. Within a block of width $s$ there are at most $32J^2rs$ such ordered pairs. The construction omits the last grid point temporarily as on page 20. The level estimate restores it. The localized inequalities for these particular sums remain open.
+For §6, Lean assigns each pair of distinct indices to the first dyadic scale $r$ where their cells are no longer neighbors. Their parent cells are adjacent, so the distance between the indices lies in $(Jr,4Jr]$. Within a block of width $s$ there are at most $32J^2rs$ such ordered pairs. The construction omits the last grid point temporarily as on page 20. The level estimate restores it. The expansion has at most $4s/r$ occupied ordered rectangles.
+
+For $Jr \ge D^{-1/4}$, the proof shifts the indices in each factor and pads to $\lceil Jr+1 \rceil$. The first four coordinates undergo a triangular change of variables preserving the volume of periodic level sets. Applying Wang's Proposition 2.1 at the padded length gives (40) on every translated box. Summing the two tails against a decaying cutoff, splitting at $z/\sqrt{s/r}$ and using the projected moment bounds at orders 16 and 9 gives (39). For shorter separations, Lean derives (41) from the order-20 interval moments and the square-sum estimate at order 11. [ProjectionTransfer.lean](GaussCircle/Dual/ProjectionTransfer.lean) accounts for all three losses. The second derivative bound handles $4D>1$ separately.
 
 For Wang’s sieve, the sixth coordinate contributes a phase of modulus one in each coefficient. Integrating the five-dimensional estimate over this coordinate and using the smoothing boxes from §6 gives the two terms of the discrete sieve. The fifth interval has length $4D$, and the proof checks $J^{-4} \le 4D \le 1$ before applying the estimate.
 
@@ -110,7 +114,7 @@ Within this range the conditional theorem uses the following hypotheses. An entr
 | --- | --- |
 | [`hb` and `ty`](GaussCircle/Dual/Monomial.lean) | Heath-Brown’s and Trudgian–Yang’s exponent pairs for smooth phases whose derivatives satisfy the monomial comparison with $\sigma=1/2$ |
 | [`wa`](GaussCircle/Dual/WangSlice.lean) | Wang’s Proposition 2.1 on the volume of level sets of a degree-five Weyl sum over four periods and a short fifth interval |
-| [`levels`](GaussCircle/Dual/CapTransfer.lean) | The localized outer inequality (37) and the applicable estimate (39) or (41) for the occupied scales of the explicit partition, all on the same measure |
+| [`levels`](GaussCircle/WhitneyProjection.lean) | The outer inequality (37), the [localized projection and decoupling bounds at 16 and 9](GaussCircle/WhitneyLong.lean), and the [interval moments at 20 and decoupling at 11](GaussCircle/WhitneyShort.lean) for the short scales |
 | [`tr`](GaussCircle/Dual/HighWindow.lean) | The van der Corput transformation on one harmonic interval of the ninth-root phase with error $O(H/\sqrt{HrV}+\log(2+rV))$ in the bands where $Vr>1$ and $V^3r>H$ |
 | [`rs`](GaussCircle/Dual/OrdinateSpacingSargos.lean) | Robert–Sargos [C, ref. 48, Theorem 2] on the number of close sums of two reciprocal eighth roots |
 | [`gm`](GaussCircle/CubicSieveMoment.lean) | The critical cubic moment [GM, Theorem 2] for each fixed short-interval exponent |

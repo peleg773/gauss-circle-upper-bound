@@ -41,7 +41,7 @@ the loss constant cover all grid sizes, including the initial bounded range. -/
 def LocalizedCaps : Prop :=
   ∀ η : ℝ, 0 < η → ∃ K : ℝ, 10000+2/η ≤ K ∧ minConstant ≤ K ∧
     ∀ T : ℝ, 4 ≤ T → ∀ b : Block T, middleRange b.p b.m →
-      let J := sixthLength T b.p b.m
+      4*D T b.p b.m ≤ 1 → let J := sixthLength T b.p b.m
       AnalyticCaps J (D T b.p b.m) (delta T b.p b.m) (K*(J:ℝ)^η)
 
 theorem levels_of_caps (src : LocalizedCaps) : LocalizedLevels := by
@@ -49,7 +49,7 @@ theorem levels_of_caps (src : LocalizedCaps) : LocalizedLevels := by
   obtain ⟨K,hk,km,est⟩ := src η ep
   have k : 10000 ≤ K := by linarith only [hk,show 0 < 2/η by positivity]
   refine ⟨K,by linarith,km,?_⟩
-  intro T ht b hr J
+  intro T ht b hr hw J
   have tp : 0 < T := by linarith
   have hb : 1 ≤ T := by linarith
   have hm := (b.parameters ht).1
@@ -59,6 +59,6 @@ theorem levels_of_caps (src : LocalizedCaps) : LocalizedLevels := by
     (le_mul_of_one_le_right (by linarith) (Real.one_le_rpow j1 ep.le))
   have dp : 0 < delta T b.p b.m := by unfold delta D'; positivity
   exact Whitney.outer (room jp dp ep (by linarith only [hk])) (cap_room hb hr hm ks)
-    (by unfold D; positivity) (est T ht b hr)
+    (by unfold D; positivity) (est T ht b hr hw)
 
 end GaussCircle.Dual

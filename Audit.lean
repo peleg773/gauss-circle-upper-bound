@@ -61,6 +61,22 @@ open GaussCircle
 #print axioms GaussCircle.Dual.stationary
 #print axioms GaussCircle.Dual.dualSum_rows
 #print axioms GaussCircle.Dual.transform_rows
+#print GaussCircle.Dual.ProjectedLevels
+#print GaussCircle.Sieve.Separation.Whitney.Projected
+#print GaussCircle.Sieve.Separation.Whitney.LongInput
+#print GaussCircle.Sieve.Separation.Whitney.ShortInput
+#print GaussCircle.Sieve.Separation.Whitney.Tiling
+#print GaussCircle.Sieve.Separation.SplitBound
+#print axioms GaussCircle.Sieve.Separation.Whitney.expand
+#print axioms GaussCircle.Sieve.Separation.Whitney.rect_count
+#print axioms GaussCircle.Sieve.Separation.Whitney.cone_plate
+#print axioms GaussCircle.Dual.Wang.shear_volume
+#print axioms GaussCircle.Dual.Wang.translate_factor
+#print axioms GaussCircle.Dual.Wang.product_levels
+#print axioms GaussCircle.Sieve.Separation.Whitney.Tiling.localized
+#print axioms GaussCircle.Sieve.Separation.Whitney.long_estimate
+#print axioms GaussCircle.Sieve.Separation.Whitney.short_estimate
+#print axioms GaussCircle.Dual.caps_of_projections
 #print GaussCircle.Dual.LocalizedCaps
 #print GaussCircle.Sieve.Separation.Whitney.AnalyticCaps
 #print GaussCircle.Sieve.Separation.Whitney.Separated
@@ -170,7 +186,7 @@ example : ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r �
 example
     (hb : Dual.ExponentPair (1/100) (14/15))
     (wa : Dual.Wang.Proposition21)
-    (levels : Dual.LocalizedCaps)
+    (levels : Dual.ProjectedLevels)
     (tr : Dual.Pair.High.RowTransform)
     (rs : Dual.Pair.RobertSargos)
     (ty : Dual.ExponentPair (18/199) (593/796))
@@ -196,7 +212,9 @@ run_cmd do
       ``GaussCircle.SmallH.full_pair, ``GaussCircle.Envelope.Spatial.proposition_two,
       ``GaussCircle.Dual.Pair.stationary_legendre, ``GaussCircle.Dual.Pair.stationaryPoint_phase_normalized,
       ``GaussCircle.Dual.MonomialSpacing.Bx_eps, ``GaussCircle.Dual.Pair.second_band, ``GaussCircle.Dual.Pair.shortExtra_sum,
-      ``GaussCircle.Sieve.Separation.Whitney.assigned, ``GaussCircle.Sieve.Separation.Whitney.partners,
+      ``GaussCircle.Sieve.Separation.Whitney.rect_count, ``GaussCircle.Sieve.Separation.Whitney.cone_plate,
+       ``GaussCircle.Dual.Wang.product_levels, ``GaussCircle.Dual.caps_of_projections,
+       ``GaussCircle.Sieve.Separation.Whitney.assigned, ``GaussCircle.Sieve.Separation.Whitney.partners,
       ``GaussCircle.Dual.levels_of_caps, ``GaussCircle.Dual.Pair.clipped_sieve, ``GaussCircle.Dual.Pair.By_eps,
       ``GaussCircle.Dual.Pair.High.main_sieve, ``GaussCircle.Dual.Pair.High.return_rows,
       ``GaussCircle.Dual.Pair.High.frequency_bands, ``GaussCircle.Dual.Pair.nonzero_of_bands, ``GaussCircle.Dual.Wang.lemma22_of_prop21, ``GaussCircle.Dual.root_of_exponent,

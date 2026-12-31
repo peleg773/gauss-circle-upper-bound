@@ -1,6 +1,6 @@
 module
 
-public import GaussCircle.Dual.Transform
+public import GaussCircle.Dual.Wang
 public import GaussCircle.Separation
 
 /-! The two-interval branch on the original reciprocal sums, conditional
@@ -19,7 +19,7 @@ bounds in §6, only at the scales of the application. -/
 def LocalizedLevels : Prop :=
   ∀ η : ℝ, 0 < η → ∃ K : ℝ, 1 ≤ K ∧ minConstant ≤ K ∧
     ∀ T : ℝ, 4 ≤ T → ∀ b : Block T, middleRange b.p b.m →
-      let J := sixthLength T b.p b.m
+      4*D T b.p b.m ≤ 1 → let J := sixthLength T b.p b.m
       OuterEstimate J (D T b.p b.m) (delta T b.p b.m) (K*(J:ℝ)^η)
 
 /-- Three-coordinate ordered-pair bound B ≼ HU on p. 25. -/
@@ -66,15 +66,23 @@ theorem middle_of_sources (levels : LocalizedLevels) (count : ArithmeticPairs) :
     exact one_le_mul_of_one_le_of_one_le
       (one_le_mul_of_one_le_of_one_le (by norm_num) (one_le_pow₀ hk)) (by norm_num)
   obtain ⟨C,hc,hd⟩ := middle hloss ha he.le
-  refine ⟨52428800000+1568*C, by positivity, ?_⟩
+  let F := 800000 * (4*fifthConstant)^20
+  have fp : 0 < F := by unfold F fifthConstant; positivity
+  refine ⟨max F (52428800000+1568*C),lt_of_lt_of_le fp (le_max_left _ _),?_⟩
   intro T hT b H hh hr
   have ht : 1 ≤ T := by linarith
   have hm := (b.parameters hT).1
+  by_cases hw : 4*D T b.p b.m ≤ 1
+  case neg =>
+    exact (Wang.wide b hT (by linarith only [hr.1]) (by linarith)).trans
+      (mul_le_mul (le_max_left _ _) (Real.rpow_le_rpow_of_exponent_le ht (by linarith))
+        (by positivity) (fp.le.trans (le_max_left _ _)))
+  apply le_trans _ (mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity))
   apply block_of_rows b hT hh (by unfold θ; linarith [hr.2.1,hr.2.2]) hε.le
-  intro ω hω l u a hw hi
-  have hlev := level_input ht hr hm he hk hk' (hl T hT b hr)
+  intro ω hω l u a ha' hi
+  have hlev := level_input ht hr hm he hk hk' (hl T hT b hr hw)
   have hr' := hd b ω hT hh hr.1 hr.2.1 hr.2.2 hlev
-    (hcount T hT b H hh hr ω hω) l u a hw hi
+    (hcount T hT b H hh hr ω hω) l u a ha' hi
   have hθ := sieve_le hr.2.1 hm
   exact hr'.trans (mul_le_mul_of_nonneg_left
     (Real.rpow_le_rpow_of_exponent_le ht (by unfold η; linarith)) hc.le)
