@@ -60,17 +60,24 @@ The intermediate results show which changes remove which hypotheses.
 * `radius_of_sieves` uses **nine** inputs. It also applies Wang's estimate at a different length to cover the blocks where the draft uses Heath-Brown. The remaining hypotheses are `wa`, `levels`, `rs`, `gm`, `std`, `arcs`, `d12`, `d8` and `d10`.
 * `radius_of_adjusted` increases the shift length in the two middle sieves. The [arithmetic pair count](GaussCircle/Dual/LongCount.lean) at that length is unconditional, so this variant also avoids Robert–Sargos.
 
-[`radius_of_patches`](GaussCircle/Patches.lean) starts with the nine-input variant, replaces Robert–Sargos by an equivalent integer count and replaces the last input by three more specific hypotheses. It has eleven arguments in total. `radius_of_adjusted_patches` uses the longer shift and derives the tenth moment from the same three inputs, leaving ten arguments.
+[Unweighted.lean](GaussCircle/Unweighted.lean) gives an equivalent version of the last three inputs at the physical scale $W$. In `radius_of_unweighted` each requires only the sum with all coefficients equal to one. [Fixed.lean](GaussCircle/Fixed.lean) then replaces the family of cubic moments by [one unweighted estimate](#a-single-cubic-moment-in-73) using the slack in Lemma 8. The resulting theorem `radius_of_fixed` has eight open inputs.
 
-[Unweighted.lean](GaussCircle/Unweighted.lean) gives an equivalent version of the last three inputs at the physical scale $W$. In `radius_of_unweighted` each requires only the sum with all coefficients equal to one. [UnweightedPatch.lean](GaussCircle/UnweightedPatch.lean) proves the same equivalence for the third transformation, with the same controlling patch and symbol. The number of open estimates is unchanged.
+**The third transformation in Lemma 7 is proved.** [Charts.lean](GaussCircle/Charts.lean) establishes the following two results.
 
-[Fixed.lean](GaussCircle/Fixed.lean) gives a further simplification of the eight-input version. `radius_of_fixed` uses the three unweighted maximal moments above and replaces the family of cubic moments by [one unweighted estimate](#a-single-cubic-moment-in-73). This last step uses the slack in Lemma 8.
+```lean
+theorem Sampling.third_transform : Sampling.ThirdTransform
 
-[Localized.lean](GaussCircle/Localized.lean) derives Wang’s estimate from localized square function estimates in dimension five. For the tenth moment, `radius_of_localized` uses the unweighted third transformation, a maximal inequality on the plane and the patch envelope estimates. Lean proves the transfer from the plane to the torus. Ten hypotheses remain, including the fixed cubic estimate.
+theorem Sampling.lemma7_of_plane_and_envelope
+    (direction : ∃ C : ℝ, 0 < C ∧ Arc.Horizontal.Plane.Estimate C)
+    (patches : Sampling.EnvelopeInputs) : Sampling.MomentEstimate .ten
+```
 
-[Transformed.lean](GaussCircle/Transformed.lean) proves the third van der Corput transformation on the original prefixes. The theorem `radius_of_transformed` has the same ten arguments with one change. It asks for the [comparison with a regular patch](#what-is-open) only for the dual sums at large $K$. The transformation error, integration of that error and the bounded-$K$ case are proved in Lean.
+The first theorem bounds the original maximal norm by the transformation error and one regular patch. It includes every interval cut and all sixteen derivative masks. The second uses two [open analytic estimates](#what-is-open) to finish Lemma 7. The original [patch formulation](GaussCircle/Patches.lean) took the third transformation as an additional argument. The proof now supplies it.
 
-[Static.lean](GaussCircle/Static.lean) takes this one step further. In `radius_of_static` the comparison only concerns a maximal sum with coefficient one on the physical side. Lean proves the endpoint replacement and removes the stationary weights by [a variation on the draft's expansion](#removing-the-stationary-weights-in-lemma-7). The comparison with a regular patch remains one of ten hypotheses.
+* `radius_of_source_charts` keeps the first ten inputs of `radius_of_sources` and replaces `d10` by `direction` and `patches`. It uses the draft's shift lengths and exponent pairs.
+* `radius_of_charts` takes **nine open inputs**. It starts with the fixed cubic version, uses the [localized estimates](GaussCircle/Localized.lean) behind Wang's bound and replaces `d10` by the same two arguments.
+
+[Transformed.lean](GaussCircle/Transformed.lean) reduces the original prefixes to the dual sums at large $K$. [Static.lean](GaussCircle/Static.lean) removes their stationary weights by [a variation on the draft's expansion](#removing-the-stationary-weights-in-lemma-7). [Charts.lean](GaussCircle/Charts.lean) proves the resulting comparison with a regular patch. The [unweighted equivalence](GaussCircle/UnweightedPatch.lean) restores the masks.
 
 The reduction starts with the Cartesian lattice count, derives the divisor formula for each circle and splits the resulting hyperbola into the four sawtooth sums. Dyadic Fejér majorants and partial summation give a uniform estimate for all real squared radii $T \ge 4$, including integers. [Prefix.lean](GaussCircle/Prefix.lean) proves that these sums use exactly the phases, integer sites and prefix normalization of (1). The [recovery code](GaussCircle/Recovery/PROVENANCE.md) is adapted from Marcin Bartosiak's Apache-2.0 Lean development.
 
@@ -112,6 +119,7 @@ This uses a cutoff of $1/3$ in squared radius and the second derivative estimate
 | §7.1, third transformation | [Quadratic coordinate](GaussCircle/ArcQuadratic.lean), [Fresnel integral](GaussCircle/ArcQuadraticIntegral.lean), [exact response](GaussCircle/ArcRowMain.lean), [row theorem](GaussCircle/ArcRowTransform.lean), [simultaneous cuts](GaussCircle/ArcRowClip.lean), [normalized prefix error](GaussCircle/ArcRowPrefix.lean) and [tenth-power integration](GaussCircle/ArcRowAverage.lean) |
 | §7.1, endpoint replacement | [Real cuts](GaussCircle/ArcClipReal.lean), [integer counts including empty rows](GaussCircle/ArcClipComparison.lean), [uniform slopes](GaussCircle/ArcClipSlope.lean), [weights on both windows](GaussCircle/ArcClipWeight.lean), [normalized cost](GaussCircle/ArcClipTransfer.lean), [unique bin labels](GaussCircle/ArcClipSites.lean) and [the exact cut polynomial](GaussCircle/ArcClipPolynomial.lean) |
 | §7.1, prefix cuts | [Rational ordering](GaussCircle/ArcOrder.lean), [integer labels](GaussCircle/ArcLabels.lean), [Fourier completion](GaussCircle/ArcCompletion.lean), [common weights for all cuts](GaussCircle/ArcMajorant.lean), [the shear of the two periods](GaussCircle/ArcTorus.lean), [the maximal tenth moment](GaussCircle/ArcCutMoment.lean) and [angular intervals as differences of half-planes](GaussCircle/ArcDirections.lean) |
+| §7.1, patch comparison | [Constant-symbol patches](GaussCircle/ArcChartBuild.lean), [angular cuts](GaussCircle/ArcChartSites.lean), [coverage](GaussCircle/ArcChartCover.lean), [Jacobian](GaussCircle/ArcChartIntegral.lean), [horizontal periods](GaussCircle/ArcChartMean.lean), [volume bound](GaussCircle/ArcChartVolume.lean) and [summation before taking the root](GaussCircle/ArcChartAggregate.lean) |
 | §7.1, application of (5) | [The actual polynomial and probability measure](GaussCircle/ArcPatchMoment.lean), [measurability of moving cuts](GaussCircle/ArcMeasurable.lean), [integrability of both patch moments](GaussCircle/ArcPatchIntegral.lean), [bounded scales](GaussCircle/ArcPatchSmall.lean), [uncut moment given the envelope estimates](GaussCircle/TenthEnvelope.lean), [the three logarithmic losses](GaussCircle/ArcLogCost.lean) and [transfer to the maximal prefix norm](GaussCircle/TenthTransfer.lean) |
 | §7.1, sampling | [Maximal prefix norms](GaussCircle/Arc.lean), [coordinate derivatives](GaussCircle/ArcFTC.lean), [local bound for rectangular cells](GaussCircle/ArcRectangle.lean), [Hölder and cell multiplicities](GaussCircle/ArcSampling.lean) |
 | §§7.1 and 7.4, cells | [Partition of each coordinate](GaussCircle/ArcPartition.lean), [grid construction](GaussCircle/ArcGrid.lean), [same-cell spacing](GaussCircle/ArcPopulation.lean), [population at the adjusted lengths](GaussCircle/SampleGrid.lean) and [assignment of the sampled points](GaussCircle/SamplePoints.lean) |
@@ -231,7 +239,20 @@ Let $P_0$ be the three-cut maximum on the reference sites, with phase $\ell(\alp
 \frac{|S_{\rm dual}|}{\sqrt{KL}} \ll_{C,R} t + \frac{t}{L}P_0.
 ```
 
-Since $L\asymp Wt$, the remaining comparison uses $P_0/W$. [The tenth-power estimate](GaussCircle/ArcStaticMajorant.lean) integrates this reduction. The reference sites still move with $u,v_{\rm ph}$. Passing from this moving domain to the fixed patches of (4), with the correct measures, remains open.
+Since $L\asymp Wt$, [the integrated comparison](GaussCircle/ArcStaticMajorant.lean) uses $P_0/W$. The reference sites still move with $u,v_{\rm ph}$.
+
+### From moving sites to fixed patches
+
+[The subdivision](GaussCircle/ArcChartMesh.lean) uses $n=\lceil 4C^2 t^2\rceil$ intervals in the first period. Write $\delta=t^{-2}$, $b=t^2/n$ and $a=j/n$ for $0\le j<n$. On each interval the [change of variables](GaussCircle/ArcChartIntegral.lean) is
+
+```math
+v_{\rm ph}=a+\delta V,\qquad u=U\delta/L,\qquad
+x=(v_{\rm ph},\alpha,2\sqrt{u},\omega\sqrt{u}),\qquad 0\le V\le b .
+```
+
+The absolute Jacobian is $\delta^2/L$. The [fixed patch](GaussCircle/ArcChartBuild.lean) uses radial interval $[1/C,C]$, slope interval $[1/(2C^2),2C^2]$ and constant symbol one. [The site identity](GaussCircle/ArcChartSites.lean) expresses the moving reference set as a single angular cut of this patch, preserving ties. The other two cuts and every original angular restriction remain available.
+
+[Integration in $\alpha$](GaussCircle/ArcChartMean.lean) removes the shear, after which the integrand is periodic in $\omega$. The interval $[-2C^2,2C^2]$ costs at most $4C^2+2$ periods. The identity $nb=t^2$ gives a [uniform total volume bound](GaussCircle/ArcChartVolume.lean) including rounding. [The proof](GaussCircle/ArcChartAggregate.lean) adds the nonnegative tenth powers before taking a root. A patch with largest maximal norm controls the average. This proves the regular patch comparison unconditionally.
 
 ### Horizontal cuts and sampling
 
@@ -273,10 +294,9 @@ Within this range `radius_of_sources` uses the following hypotheses. The adjuste
 | [`arcs`](GaussCircle/SamplePoints.lean) | Reduction to Farey-arc sampling points, including estimates for their number and the number of ordered pairs passing the four spacing tests |
 | [`d12`, `d8` and `d10`](GaussCircle/SampleTransfer.lean) | [H, (II.9.1)–(II.9.2)] and Lemma 7 for the actual normalized maximal prefix norms. The tenth moment includes the application of Proposition 2 and the third transformation in Lemma 7 |
 
-The grid is constructed from the four scaled side lengths. Its cells have equal volume and disjoint interiors, with shared boundaries assigned to exactly one cell. The count is bounded by a constant times $H^4 N^2 Q^2 / R^8$, including the rounding of each subdivision. The Lean proof of the sampling inequality uses a maximum over all three interval cuts inside the integral. The maximum over the sixteen masks is taken after integration. The divisor is $\sqrt{KL}$, as on page 23. For the transformed sums, the outermost surviving labels give a countable description of the moving cuts that preserves ties. This proves measurability of the maximum. Both patch moments are integrable for any finite patch. The [patch formulation](GaussCircle/Patches.lean) derives `d10` from three outstanding inputs.
+The grid is constructed from the four scaled side lengths. Its cells have equal volume and disjoint interiors, with shared boundaries assigned to exactly one cell. The count is bounded by a constant times $H^4 N^2 Q^2 / R^8$, including the rounding of each subdivision. The Lean proof of the sampling inequality uses a maximum over all three interval cuts inside the integral. The maximum over the sixteen masks is taken after integration. The divisor is $\sqrt{KL}$, as on page 23. For the transformed sums, the outermost surviving labels give a countable description of the moving cuts that preserves ties. This proves measurability of the maximum. Both patch moments are integrable for any finite patch. [Charts.lean](GaussCircle/Charts.lean) proves the transformation and derives `d10` from two outstanding inputs.
 
-* [ThirdTransform](GaussCircle/TenthTransfer.lean) compares the original maximal norm with the transformation error and one controlling patch. In `radius_of_transformed`, [TransformedPatches](GaussCircle/Transformed.lean) asks for an integrable tenth-power majorant of the normalized dual sums, common to all interval cuts, controlled by one regular patch. In `radius_of_static`, [StaticPatches](GaussCircle/Static.lean) asks for this comparison only for $P_0/W$. It still requires constructing the patches and bounding the aggregate of their integrals.
-* [Directional](GaussCircle/ArcDirectional.lean) is the periodic half-plane estimate at order 10. In `radius_of_localized`, Lean derives it from [Plane.Estimate](GaussCircle/ArcPacket.lean), the half-plane case of [Demeter and Di Plinio, (1.7)](https://arxiv.org/abs/1203.6624v1) for inverse transforms of bounded integrable spectra on the plane.
+* [Plane.Estimate](GaussCircle/ArcPacket.lean) is the half-plane case of [Demeter and Di Plinio, (1.7)](https://arxiv.org/abs/1203.6624v1) for inverse transforms of bounded integrable spectra on the plane. Lean proves the [periodic consequence](GaussCircle/ArcDirectional.lean) from this input.
 * [EnvelopeInputs](GaussCircle/TenthEnvelope.lean) requires the localized tile, terminal cap and discarded-ray estimates on the actual patches of (4). The [envelope argument](GaussCircle/EnvelopeAssembly.lean) combines those inputs to give (5).
 
 The shorter implication `radius_of_remaining` uses the corresponding sum bounds directly. The [original formulation](GaussCircle/Reduction.lean) asks for all eleven [branch estimates](GaussCircle/Coverage.lean). Neither implication proves the proposed exponent unconditionally.

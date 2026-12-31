@@ -263,6 +263,26 @@ example : Dual.Pair.RobertSargos ↔ Dual.Pair.Eighth.DistinctBound :=
 #print axioms GaussCircle.Arc.Third.add_majorant
 #print axioms GaussCircle.Sampling.transformed_of_static
 #print axioms GaussCircle.radius_of_static
+#check GaussCircle.Arc.Horizontal.Patch.chart_integral
+#check GaussCircle.Sampling.third_transform
+#check GaussCircle.Sampling.lemma7_of_plane_and_envelope
+#check GaussCircle.radius_of_source_charts
+#check GaussCircle.radius_of_charts
+#print axioms GaussCircle.Arc.Horizontal.cover_period
+#print axioms GaussCircle.Arc.Horizontal.Patch.make_regular
+#print axioms GaussCircle.Arc.Horizontal.Patch.chart_integral
+#print axioms GaussCircle.Arc.Horizontal.Patch.wide_integral
+#print axioms GaussCircle.Arc.Horizontal.Patch.Frame.sites_eq
+#print axioms GaussCircle.Arc.Horizontal.Patch.Frame.dominates
+#print axioms GaussCircle.Arc.Horizontal.Patch.Frame.mass
+#print axioms GaussCircle.Arc.Horizontal.Patch.Frame.average
+#print axioms GaussCircle.Arc.Horizontal.aggregate
+#print axioms GaussCircle.Sampling.static_patches
+#print axioms GaussCircle.Sampling.transformed_patches
+#print axioms GaussCircle.Sampling.third_transform
+#print axioms GaussCircle.Sampling.lemma7_of_plane_and_envelope
+#print axioms GaussCircle.radius_of_source_charts
+#print axioms GaussCircle.radius_of_charts
 #print GaussCircle.Arc.Horizontal.Plane.Estimate
 #check GaussCircle.Arc.Horizontal.Plane.directional
 #check GaussCircle.Sampling.tenth_of_plane
@@ -540,6 +560,41 @@ example
       Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
   GaussCircle.radius_of_static wa levels gm std arcs d12 d8 third direction patches
 
+example : Sampling.ThirdTransform := Sampling.third_transform
+
+example
+    (wa : Dual.Wang.EnvelopeInput)
+    (levels : Dual.Longer.ProjectedLevels)
+    (gm : Cubic.Fixed.Estimate)
+    (std : Standard.Estimate)
+    (arcs : Sampling.PointArcs)
+    (d12 : Sampling.UnweightedMoment .twelve)
+    (d8 : Sampling.UnweightedMoment .eight)
+    (direction : ∃ C : ℝ, 0 < C ∧ Arc.Horizontal.Plane.Estimate C)
+    (patches : Sampling.EnvelopeInputs) :
+    ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r →
+    |((Set.ncard {z : ℤ × ℤ | (z.1:ℝ)^2 + (z.2:ℝ)^2 ≤ r^2} : ℕ) : ℝ) -
+      Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
+  GaussCircle.radius_of_charts wa levels gm std arcs d12 d8 direction patches
+
+example
+    (hb : Dual.ExponentPair (1/100) (14/15))
+    (wa : Dual.Wang.Proposition21)
+    (levels : Dual.ProjectedLevels)
+    (rs : Dual.Pair.RobertSargos)
+    (ty : Dual.ExponentPair (18/199) (593/796))
+    (gm : Cubic.Moment)
+    (std : Standard.Estimate)
+    (arcs : Sampling.PointArcs)
+    (d12 : Sampling.MomentEstimate .twelve)
+    (d8 : Sampling.MomentEstimate .eight)
+    (direction : ∃ C : ℝ, 0 < C ∧ Arc.Horizontal.Plane.Estimate C)
+    (patches : Sampling.EnvelopeInputs) :
+    ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r →
+    |((Set.ncard {z : ℤ × ℤ | (z.1:ℝ)^2 + (z.2:ℝ)^2 ≤ r^2} : ℕ) : ℝ) -
+      Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
+  GaussCircle.radius_of_source_charts hb wa levels rs ty gm std arcs d12 d8 direction patches
+
 -- Page 23 divides by the square root of KL after taking the maximum.
 example (q K L t c : ℝ) : Arc.norm q K L t c =
     (Finset.univ.sup' Finset.univ_nonempty (Arc.size q K L t c)) / Real.sqrt (K*L) := rfl
@@ -638,6 +693,21 @@ run_cmd do
       ``GaussCircle.Arc.Third.add_majorant,
       ``GaussCircle.Sampling.transformed_of_static,
       ``GaussCircle.radius_of_static,
+      ``GaussCircle.Arc.Horizontal.cover_period,
+      ``GaussCircle.Arc.Horizontal.Patch.make_regular,
+      ``GaussCircle.Arc.Horizontal.Patch.chart_integral,
+      ``GaussCircle.Arc.Horizontal.Patch.wide_integral,
+      ``GaussCircle.Arc.Horizontal.Patch.Frame.sites_eq,
+      ``GaussCircle.Arc.Horizontal.Patch.Frame.dominates,
+      ``GaussCircle.Arc.Horizontal.Patch.Frame.mass,
+      ``GaussCircle.Arc.Horizontal.Patch.Frame.average,
+      ``GaussCircle.Arc.Horizontal.aggregate,
+      ``GaussCircle.Sampling.static_patches,
+      ``GaussCircle.Sampling.transformed_patches,
+      ``GaussCircle.Sampling.third_transform,
+      ``GaussCircle.Sampling.lemma7_of_plane_and_envelope,
+      ``GaussCircle.radius_of_source_charts,
+      ``GaussCircle.radius_of_charts,
       ``GaussCircle.radius_of_localized, ``GaussCircle.radius_of_remaining, ``GaussCircle.radius_of_sources] do
     for ax in ← Lean.collectAxioms name do
       unless permitted.contains ax do

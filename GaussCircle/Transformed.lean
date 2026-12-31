@@ -5,10 +5,9 @@ public import GaussCircle.ArcRowMajorant
 public import GaussCircle.ArcRowLengths
 public import GaussCircle.ArcRowAverage
 
-/-! Lemma 7 after the third van der Corput transformation. It remains
-to pass from the dual sums, with their exact saddles, to the regular
-patches of (4). This formulation does not require a moment estimate
-on any original sum as part of the patch comparison. -/
+/-! Lemma 7 after the third van der Corput transformation. The estimate
+here passes from the dual sums with their exact saddles to the regular
+patches of (4). GaussCircle.Charts proves this comparison. -/
 set_option maxHeartbeats 1500000
 @[expose] public noncomputable section
 namespace GaussCircle

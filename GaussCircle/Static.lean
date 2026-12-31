@@ -5,7 +5,7 @@ public import GaussCircle.ArcStaticMajorant
 
 /-! A version of Lemma 7 with only the constant symbol on the
 physical side of the comparison. The site set still varies with u,v.
-Constructing the regular patches and comparing measures remains open. -/
+GaussCircle.Charts constructs the patches and proves this comparison. -/
 set_option maxHeartbeats 1500000
 @[expose] public noncomputable section
 namespace GaussCircle
