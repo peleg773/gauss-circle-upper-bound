@@ -34,7 +34,7 @@ theorem radius_of_sources
     (ty : Dual.ExponentPair (18/199) (593/796))
     (gm : Cubic.Moment)
     (std : Standard.Estimate)
-    (arcs : Sampling.Arcs)
+    (arcs : Sampling.PointArcs)
     (d12 : Sampling.Norms .twelve)
     (d8 : Sampling.Norms .eight)
     (d10 : Sampling.Norms .ten) : RadiusBound
@@ -73,6 +73,7 @@ This uses a cutoff of $1/3$ in squared radius and the second derivative estimate
 | §7.3, Lemma 8 | [Cubic ordered-pair count](GaussCircle/CubicDual.lean), [uniformity in the interval exponent](GaussCircle/CubicSieveMoment.lean), [sieve and row form of (46)](GaussCircle/CubicSieve.lean) and the target estimate on the original blocks given the critical cubic moment |
 | §7.3, standard lengths | [Choice of length and all six spacing margins](GaussCircle/Standard.lean), [conversion of (5.4) to the target estimate](GaussCircle/StandardBound.lean) |
 | §7.1, sampling | [Maximal prefix norms](GaussCircle/Arc.lean), [coordinate derivatives](GaussCircle/ArcFTC.lean), [local bound for rectangular cells](GaussCircle/ArcRectangle.lean), [Hölder and cell multiplicities](GaussCircle/ArcSampling.lean) |
+| §§7.1 and 7.4, cells | [Partition of each coordinate](GaussCircle/ArcPartition.lean), [grid construction](GaussCircle/ArcGrid.lean), [same-cell spacing](GaussCircle/ArcPopulation.lean), [population at the adjusted lengths](GaussCircle/SampleGrid.lean) and [assignment of the sampled points](GaussCircle/SamplePoints.lean) |
 | §§7.4–7.6 | [Logarithmic length adjustment](GaussCircle/SampleScales.lean), [the five factors in (42)](GaussCircle/SamplePowers.lean), [choice of moment order](GaussCircle/SampleOrder.lean) and [summation over denominator blocks](GaussCircle/SampleTotal.lean) given the arc and norm estimates |
 
 [DyadPair.lean](GaussCircle/Dual/DyadPair.lean) checks the application of the two exponent pairs to the shifted square-root phases. The first derivative contains the constant shift, and the higher derivatives agree exactly with the model. Allowing a small loss on both powers costs at most $T^\varepsilon$ since $MU=T^p$ and $p\le 1$.
@@ -101,10 +102,10 @@ Within this range the conditional theorem uses the following hypotheses. An entr
 | [`nz`](GaussCircle/Dual/PairBands.lean) | [C, (4.17)] for the sums of the explicit ninth-root phase on each truncated dyadic frequency interval, shared by the two sieves |
 | [`gm`](GaussCircle/CubicSieveMoment.lean) | The critical cubic moment [GM, Theorem 2] for each fixed short-interval exponent |
 | [`std`](GaussCircle/StandardBound.lean) | The estimate [C, (5.4)] in the required range of the three standard lengths |
-| [`arcs`](GaussCircle/SampleData.lean) | Reduction to Farey arcs with the specified rectangular cells and bounds on the number of arcs and same-cell pairs |
+| [`arcs`](GaussCircle/SamplePoints.lean) | Reduction to Farey-arc sampling points, including estimates for their number and the number of ordered pairs passing the four spacing tests |
 | [`d12`, `d8` and `d10`](GaussCircle/SampleData.lean) | Bounds on the actual normalized maximal prefix norms. The tenth moment includes the application of Proposition 2 and the third transformation in Lemma 7 |
 
-The Lean proof of the sampling inequality uses a maximum over all three interval cuts inside the integral. The maximum over the sixteen masks is taken after integration. The divisor is $\sqrt{KL}$, as on page 23. The tenth-moment argument in [EnvelopeAssembly.lean](GaussCircle/EnvelopeAssembly.lean) still needs its local estimates and the passage to these norms.
+The grid is constructed from the four scaled side lengths. Its cells have equal volume and disjoint interiors, with shared boundaries assigned to exactly one cell. The count is bounded by a constant times $H^4 N^2 Q^2 / R^8$, including the rounding of each subdivision. The Lean proof of the sampling inequality uses a maximum over all three interval cuts inside the integral. The maximum over the sixteen masks is taken after integration. The divisor is $\sqrt{KL}$, as on page 23. The tenth-moment argument in [EnvelopeAssembly.lean](GaussCircle/EnvelopeAssembly.lean) still needs its local estimates and the passage to these norms.
 
 The shorter implication `radius_of_remaining` uses the corresponding sum bounds directly. The [original formulation](GaussCircle/Reduction.lean) asks for all eleven [branch estimates](GaussCircle/Coverage.lean). Neither implication proves the proposed exponent unconditionally.
 

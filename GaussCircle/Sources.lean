@@ -1,6 +1,7 @@
 module
 
 public import GaussCircle.SampleTotal
+public import GaussCircle.SamplePoints
 public import GaussCircle.Dual.WangDiscrete
 public import GaussCircle.Dual.PairBands
 
@@ -18,14 +19,14 @@ theorem retained_of_sources
     (ty : Dual.ExponentPair (18/199) (593/796))
     (gm : Cubic.Moment)
     (std : Standard.Estimate)
-    (arcs : Sampling.Arcs)
+    (arcs : Sampling.PointArcs)
     (d12 : Sampling.Norms .twelve)
     (d8 : Sampling.Norms .eight)
     (d10 : Sampling.Norms .ten) : Prefix.RetainedEstimate θ :=
   retained_of_branches (Dual.root_of_exponent hb (by norm_num) (by norm_num))
     (Dual.Wang.lemma22_of_prop21 wa) levels (Dual.Pair.nonzero_of_bands nz)
     (Dual.root_of_exponent ty (by norm_num) (by norm_num)) gm std
-    (Sampling.sample_of_inputs arcs d12 d8 d10)
+    (Sampling.sample_of_inputs (Sampling.arcs_of_points arcs) d12 d8 d10)
 
 /-- Every outstanding hypothesis is an argument, including estimates
 from the literature that are not yet formalized in this development. -/
@@ -37,7 +38,7 @@ theorem radius_of_sources
     (ty : Dual.ExponentPair (18/199) (593/796))
     (gm : Cubic.Moment)
     (std : Standard.Estimate)
-    (arcs : Sampling.Arcs)
+    (arcs : Sampling.PointArcs)
     (d12 : Sampling.Norms .twelve)
     (d8 : Sampling.Norms .eight)
     (d10 : Sampling.Norms .ten) : RadiusBound :=

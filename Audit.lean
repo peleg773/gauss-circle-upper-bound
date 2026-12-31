@@ -88,6 +88,12 @@ open GaussCircle
 #print GaussCircle.Cubic.Moment
 #print GaussCircle.Cubic.MomentAt
 #print GaussCircle.Standard.Estimate
+#print GaussCircle.Sampling.PointArcs
+#print GaussCircle.Sampling.Points
+#print GaussCircle.Arc.Close
+#print axioms GaussCircle.Arc.Grid.exists_grid
+#print axioms GaussCircle.Sampling.obtain_cells
+#print axioms GaussCircle.Sampling.arcs_of_points
 #print GaussCircle.Sampling.Arcs
 #print GaussCircle.Sampling.Piece
 #print GaussCircle.Sampling.Norms
@@ -130,7 +136,7 @@ example
     (ty : Dual.ExponentPair (18/199) (593/796))
     (gm : Cubic.Moment)
     (std : Standard.Estimate)
-    (arcs : Sampling.Arcs)
+    (arcs : Sampling.PointArcs)
     (d12 : Sampling.Norms .twelve)
     (d8 : Sampling.Norms .eight)
     (d10 : Sampling.Norms .ten) :
@@ -151,7 +157,7 @@ run_cmd do
       ``GaussCircle.Dual.Pair.nonzero_of_bands, ``GaussCircle.Dual.Wang.lemma22_of_prop21, ``GaussCircle.Dual.root_of_exponent,
        ``GaussCircle.Dual.transform_rows, ``GaussCircle.Sieve.lemma6_uniform, ``GaussCircle.Dual.middle_of_sources,
       ``GaussCircle.Cubic.spacing_all, ``GaussCircle.Cubic.dual_spacing,
-      ``GaussCircle.Arc.sampling, ``GaussCircle.Arc.local_of_rectangular, ``GaussCircle.Dual.Pair.zero_count, ``GaussCircle.Cubic.rows46,
+      ``GaussCircle.Sampling.arcs_of_points, ``GaussCircle.Arc.sampling, ``GaussCircle.Arc.local_of_rectangular, ``GaussCircle.Dual.Pair.zero_count, ``GaussCircle.Cubic.rows46,
       ``GaussCircle.radius_of_remaining, ``GaussCircle.radius_of_sources] do
     for ax in ← Lean.collectAxioms name do
       unless permitted.contains ax do
