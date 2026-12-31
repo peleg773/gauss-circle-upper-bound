@@ -75,6 +75,15 @@ open GaussCircle
 #print axioms GaussCircle.Dual.Wang.lemma22_of_prop21
 #print GaussCircle.Dual.Wang.Lemma22
 #print GaussCircle.Dual.Wang.Discrete
+#print GaussCircle.Dual.Pair.FrequencyBands
+#print GaussCircle.Dual.Pair.BandBound
+#print GaussCircle.Dual.Pair.column
+#print GaussCircle.Dual.Pair.windowBox
+#print GaussCircle.Dual.Pair.predictedShift
+#print axioms GaussCircle.Dual.Pair.Oriented.harmonic
+#print axioms GaussCircle.Dual.Pair.dyad_rectangle
+#print axioms GaussCircle.Dual.Pair.dyad_columns
+#print axioms GaussCircle.Dual.Pair.nonzero_of_bands
 #print GaussCircle.Dual.Pair.NonzeroDyads
 #print GaussCircle.Cubic.Moment
 #print GaussCircle.Cubic.MomentAt
@@ -117,7 +126,7 @@ example
     (hb : Dual.ExponentPair (1/100) (14/15))
     (wa : Dual.Wang.Proposition21)
     (levels : Dual.LocalizedLevels)
-    (nz : Dual.Pair.NonzeroDyads)
+    (nz : Dual.Pair.FrequencyBands)
     (ty : Dual.ExponentPair (18/199) (593/796))
     (gm : Cubic.Moment)
     (std : Standard.Estimate)
@@ -139,7 +148,7 @@ run_cmd do
   let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
   for name in #[``GaussCircle.reciprocal_reduction, ``GaussCircle.classical_radius,
       ``GaussCircle.SmallH.full_pair, ``GaussCircle.Envelope.Spatial.proposition_two,
-      ``GaussCircle.Dual.Wang.lemma22_of_prop21, ``GaussCircle.Dual.root_of_exponent,
+      ``GaussCircle.Dual.Pair.nonzero_of_bands, ``GaussCircle.Dual.Wang.lemma22_of_prop21, ``GaussCircle.Dual.root_of_exponent,
        ``GaussCircle.Dual.transform_rows, ``GaussCircle.Sieve.lemma6_uniform, ``GaussCircle.Dual.middle_of_sources,
       ``GaussCircle.Cubic.spacing_all, ``GaussCircle.Cubic.dual_spacing,
       ``GaussCircle.Arc.sampling, ``GaussCircle.Arc.local_of_rectangular, ``GaussCircle.Dual.Pair.zero_count, ``GaussCircle.Cubic.rows46,

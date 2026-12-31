@@ -13,9 +13,16 @@ adaptations use local namespaces, imports and definitions.
 | PairCounting | R04CGZZDivisorFiber, R04CGZZIntegerBoxes, R04CGZZZeroPopulation, R04CGZZZeroCount | Converted the local subtype count into a filtered product. Counted arbitrary fibers and bounded each product by twice the rectangle area. |
 | PairZero | R04CGZZZeroLocalization, R04CGZZZeroMargins, R04CGZZOriginalZeroCount | Used the local scale inequalities, proved a uniform bound including bounded T and handled both axes. |
 | PairDyads | R04CGZZDisplacementDyads, R04CGZZOriginalDyadCover | Covered absolute displacements, including both orientations. Derived the positive lower cutoff from the literal fourth and fifth coefficients. |
+| PairEliminate | DiskModel, R04CGZZPairDifferences, R04CGZZNineHalves, R04CGZZFifthRootRatio, R04CGZZEliminatedPhase | Related the fractional powers to the local Taylor coefficients and retained the quadratic error term. |
+| PairInversion | R04CGZZNinthRoot, R04CGZZEliminationPrice, R04CGZZPredictedShift, R04CGZZInverseWindow | Used the first denominator and the inverse harmonic windows at the local scales. |
+| PairFourier | R04CGZZWindowMajorant, R04CGZZFejerColumns, R04CGZZFejerPrice, R04CGZZFourierDyads | Used the existing integer interval count and Fejér kernel modules, with frequencies indexed from zero. |
 
-The final reduction in PairBound follows the dyadic organization of
-R04CGZZOriginalPairSteps. The proof of the large-cutoff condition uses
-the uniform lower bound on U b in PairOccupied. The only residual
-hypothesis is the estimate on occupied nonzero dyads in NonzeroDyads.
-No upstream analytical hypotheses are imported.
+PairBound follows the dyadic organization of R04CGZZOriginalPairSteps.
+PairOccupied proves the large-cutoff condition using a uniform lower bound on U b.
+PairWinding, PairWindow, PairRectangle, PairCover, PairColumns and PairBands
+follow [C, §4] and the approach of the corresponding R04CGZZOriginal modules.
+The proofs use the local shifted band, a direct bound for the root error
+from the fifth coefficient ratio, explicit constants and a cover by images
+of finite sets including both orientations. The remaining input for this
+count in Sources is FrequencyBands, equation (4.17). No upstream analytical
+hypotheses are imported.

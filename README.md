@@ -30,7 +30,7 @@ theorem radius_of_sources
     (hb : Dual.ExponentPair (1/100) (14/15))
     (wa : Dual.Wang.Proposition21)
     (levels : Dual.LocalizedLevels)
-    (nz : Dual.Pair.NonzeroDyads)
+    (nz : Dual.Pair.FrequencyBands)
     (ty : Dual.ExponentPair (18/199) (593/796))
     (gm : Cubic.Moment)
     (std : Standard.Estimate)
@@ -65,7 +65,8 @@ This uses a cutoff of $1/3$ in squared radius and the second derivative estimate
 | §6 | [Box smoothing](GaussCircle/ConvolutionBox.lean), [ordered-pair overlaps and Cauchy–Schwarz](GaussCircle/Convolution.lean), [layer integration](GaussCircle/LayerCake.lean) and [the uniform implication (36) ⇒ (35)](GaussCircle/DiscreteSieve.lean) |
 | §7.2, small harmonics | [Unconditional exponent pair bound](GaussCircle/SmallHBound.lean) from [central windows](GaussCircle/SmallHCore.lean) and [the nonstationary complement](GaussCircle/Outside.lean), valid for the original sums and every prefix |
 | §§7.2–7.3, van der Corput transformation | [Stationary phase on every prefix](GaussCircle/Dual/Stationary.lean), [Abel summation and amplitude removal](GaussCircle/Dual/Amplitude.lean) and [the unconditional transfer to clipped square-root sums](GaussCircle/Dual/Transform.lean) |
-| §7.2, arithmetic | [Zero-winding count](GaussCircle/Dual/PairZero.lean), [occupied displacement intervals](GaussCircle/Dual/PairOccupied.lean), [the Fourier cutoff](GaussCircle/Dual/PairCutoff.lean) and [the full count given the large-cutoff estimate](GaussCircle/Dual/PairBound.lean) |
+| §7.2, arithmetic | [Zero-winding count](GaussCircle/Dual/PairZero.lean), [occupied displacement intervals](GaussCircle/Dual/PairOccupied.lean), [the Fourier cutoff](GaussCircle/Dual/PairCutoff.lean) and [aggregation over displacements](GaussCircle/Dual/PairBound.lean) |
+| §7.2, nonzero winding | [Cancellation in (4.7)](GaussCircle/Dual/PairEliminate.lean), [winding range](GaussCircle/Dual/PairWinding.lean), [both integer windows](GaussCircle/Dual/PairWindow.lean), [counting both orientations](GaussCircle/Dual/PairCover.lean), [Fejér majorant](GaussCircle/Dual/PairColumns.lean) and [summation of (4.17)](GaussCircle/Dual/PairBands.lean) |
 | §7.2, Wang’s sieve | [Slicing the sixth coordinate](GaussCircle/Dual/WangSlice.lean), [integrating both tails](GaussCircle/Dual/WangLayer.lean) and [deriving Lemma 2.2 from Proposition 2.1](GaussCircle/Dual/WangDiscrete.lean) for degree five |
 | §7.2, sieve applications | [Integer lengths](GaussCircle/Dual/Lengths.lean), [site counts and widths](GaussCircle/Dual/Population.lean), [Wang’s width conditions including bounded T](GaussCircle/Dual/Wang.lean), [Wang application](GaussCircle/Dual/WangTransfer.lean) and [two-interval application](GaussCircle/Dual/Transfer.lean) given their source estimates |
 | §§7.2–7.3 | [All derivative orders](GaussCircle/Dual/Monomial.lean), [the dyadic intervals](GaussCircle/Dual/DyadSplit.lean), [both exponent-pair transfers](GaussCircle/Dual/RootPair.lean), [cubic and degree-six Taylor remainders](GaussCircle/Dual/Taylor.lean), [shift averaging and common prefixes](GaussCircle/Dual/Rows.lean), [centering and projecting the pair tests](GaussCircle/Dual/Coefficients.lean) |
@@ -75,6 +76,8 @@ This uses a cutoff of $1/3$ in squared radius and the second derivative estimate
 | §§7.4–7.6 | [Logarithmic length adjustment](GaussCircle/SampleScales.lean), [the five factors in (42)](GaussCircle/SamplePowers.lean), [choice of moment order](GaussCircle/SampleOrder.lean) and [summation over denominator blocks](GaussCircle/SampleTotal.lean) given the arc and norm estimates |
 
 [DyadPair.lean](GaussCircle/Dual/DyadPair.lean) checks the application of the two exponent pairs to the shifted square-root phases. The first derivative contains the constant shift, and the higher derivatives agree exactly with the model. Allowing a small loss on both powers costs at most $T^\varepsilon$ since $MU=T^p$ and $p\le 1$.
+
+For nonzero winding, Lean uses the fifth coefficient to restrict the first denominator and the fourth coefficient to identify a positive winding number. After the linear terms cancel, the remaining quadratic error gives the short interval for the harmonic shift in [C, (4.8)]. The integer counts, Fourier majorant and dyadic summation reduce this part of the argument to (4.17). The van der Corput transformation and spacing estimates inside (4.17) remain open.
 
 For Wang’s sieve, the sixth coordinate contributes a phase of modulus one in each coefficient. Integrating the five-dimensional estimate over this coordinate and using the smoothing boxes from §6 gives the two terms of the discrete sieve. The fifth interval has length $4D$, and the proof checks $J^{-4} \le 4D \le 1$ before applying the estimate.
 
@@ -95,7 +98,7 @@ Within this range the conditional theorem uses the following hypotheses. An entr
 | [`hb` and `ty`](GaussCircle/Dual/Monomial.lean) | Heath-Brown’s and Trudgian–Yang’s exponent pairs for smooth phases whose derivatives satisfy the monomial comparison with $\sigma=1/2$ |
 | [`wa`](GaussCircle/Dual/WangSlice.lean) | Wang’s Proposition 2.1 on the volume of level sets of a degree-five Weyl sum over four periods and a short fifth interval |
 | [`levels`](GaussCircle/Dual/Transfer.lean) | The localized outer estimate (37) including the Whitney assignment, counts and separation estimates (39) and (41) |
-| [`nz`](GaussCircle/Dual/PairBound.lean) | The large-cutoff Fourier estimate on occupied nonzero-winding intervals in [C, (4.10)–(4.18)], shared by the two sieves |
+| [`nz`](GaussCircle/Dual/PairBands.lean) | [C, (4.17)] for the sums of the explicit ninth-root phase on each truncated dyadic frequency interval, shared by the two sieves |
 | [`gm`](GaussCircle/CubicSieveMoment.lean) | The critical cubic moment [GM, Theorem 2] for each fixed short-interval exponent |
 | [`std`](GaussCircle/StandardBound.lean) | The estimate [C, (5.4)] in the required range of the three standard lengths |
 | [`arcs`](GaussCircle/SampleData.lean) | Reduction to Farey arcs with the specified rectangular cells and bounds on the number of arcs and same-cell pairs |
