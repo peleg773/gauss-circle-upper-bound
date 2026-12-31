@@ -72,8 +72,20 @@ theorem small_m_of_cubic (gm : Cubic.Moment) : SmallMEstimate := by
   unfold h at large
   exact hD T ht b H hh lo (by linarith) (by unfold m₀ θ; linarith)
 
-theorem retained_of_small_m
-    (hb : Dual.RootPair (1/100) (14/15))
+def LowEstimate : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ T : ℝ, 4 ≤ T →
+    ∀ (b : Block T) (H : ℕ), b.H = H → Remaining b.p b.m →
+      b.p ≤ 0.6255 → b.S ≤ C*T^(θ+ε)
+
+theorem low_of_pair (hb : Dual.RootPair (1/100) (14/15)) : LowEstimate := by
+  intro ε hε
+  obtain ⟨A,ha,hA⟩ := Dual.block_of_pair hb ε hε
+  refine ⟨A,ha,?_⟩
+  intro T hT b H hH hr hl
+  exact hA b hT hH (Dual.length_le b hT hr.2.1.le) (Dual.low_pair hl (b.parameters hT).1)
+
+theorem retained_of_ranges
+    (low : LowEstimate)
     (wa : Dual.Wang.Lemma22)
     (levels : Dual.LocalizedLevels)
     (nz : Dual.Pair.NonzeroDyads)
@@ -83,7 +95,7 @@ theorem retained_of_small_m
     (sampled : SampleEstimate) : Prefix.RetainedEstimate θ := by
   intro ε hε
   have count := arithmetic_of_nonzero nz
-  obtain ⟨A,ha,hA⟩ := Dual.block_of_pair hb ε hε
+  obtain ⟨A,ha,hA⟩ := low ε hε
   obtain ⟨B,hb',hB⟩ := Dual.Wang.of_sources wa count ε hε
   obtain ⟨C,hc,hC⟩ := Dual.middle_of_sources levels (middle_count count) ε hε
   obtain ⟨D,hd,hD⟩ := high ε hε
@@ -105,10 +117,9 @@ theorem retained_of_small_m
   by_cases hr : Remaining b.p b.m
   · obtain ⟨mh,hi,_⟩ := b.parameters hT
     have hh := hr.2.2.le
-    have hn := Dual.length_le b hT hr.2.1.le
     rcases le_or_gt b.p (9/14) with hu | lo
     · rcases le_total b.p 0.6255 with hl | hl
-      · exact lift (by unfold K; linarith) (hA b hT hH hn (Dual.low_pair hl mh))
+      · exact lift (by unfold K; linarith) (hA T hT b d.H hH hr hl)
       by_cases hw : b.m ≤ 0.4946 ∨ b.p ≤ 0.639
       · exact lift (by unfold K; linarith) (hB T hT b d.H hH ⟨hl,hu,hh,hw⟩)
       push Not at hw
@@ -124,6 +135,17 @@ theorem retained_of_small_m
       (hG T hT b d.H hH ⟨lo,hi,ml,mh,hr.2.2,h₀,hs.1,hs.2⟩)
   · exact (outside_remaining b hT hr).trans (mul_le_mul (by unfold K; linarith)
       (Real.rpow_le_rpow_of_exponent_le ht (by linarith)) (by positivity) hk.le)
+
+theorem retained_of_small_m
+    (hb : Dual.RootPair (1/100) (14/15))
+    (wa : Dual.Wang.Lemma22)
+    (levels : Dual.LocalizedLevels)
+    (nz : Dual.Pair.NonzeroDyads)
+    (high : SmallMEstimate)
+    (gm : Cubic.Moment)
+    (std : Standard.Estimate)
+    (sampled : SampleEstimate) : Prefix.RetainedEstimate θ :=
+  retained_of_ranges (low_of_pair hb) wa levels nz high gm std sampled
 
 theorem retained_of_branches
     (hb : Dual.RootPair (1/100) (14/15))

@@ -173,6 +173,11 @@ example : Dual.Pair.RobertSargos ↔ Dual.Pair.Eighth.DistinctBound :=
 #check GaussCircle.radius_of_extended_cubic
 #print axioms GaussCircle.small_m_of_cubic
 #print axioms GaussCircle.radius_of_extended_cubic
+#check GaussCircle.radius_of_sieves
+#print axioms GaussCircle.Dual.Low.count
+#print axioms GaussCircle.Dual.Low.prefix_bound
+#print axioms GaussCircle.Dual.Low.of_wang
+#print axioms GaussCircle.radius_of_sieves
 #check GaussCircle.radius_of_patches
 #print GaussCircle.Sampling.ThirdTransform
 #print GaussCircle.Arc.Horizontal.Directional
@@ -256,7 +261,21 @@ example
   GaussCircle.radius_of_extended_cubic hb wa levels rs gm std arcs d12 d8 d10
 
 example
-    (hb : Dual.ExponentPair (1/100) (14/15))
+    (wa : Dual.Wang.Proposition21)
+    (levels : Dual.ProjectedLevels)
+    (rs : Dual.Pair.RobertSargos)
+    (gm : Cubic.Moment)
+    (std : Standard.Estimate)
+    (arcs : Sampling.PointArcs)
+    (d12 : Sampling.MomentEstimate .twelve)
+    (d8 : Sampling.MomentEstimate .eight)
+    (d10 : Sampling.MomentEstimate .ten) :
+    ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r →
+    |((Set.ncard {z : ℤ × ℤ | (z.1:ℝ)^2 + (z.2:ℝ)^2 ≤ r^2} : ℕ) : ℝ) -
+      Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
+  GaussCircle.radius_of_sieves wa levels rs gm std arcs d12 d8 d10
+
+example
     (wa : Dual.Wang.Proposition21)
     (levels : Dual.ProjectedLevels)
     (rs : Dual.Pair.Eighth.DistinctBound)
@@ -271,7 +290,7 @@ example
     ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r →
     |((Set.ncard {z : ℤ × ℤ | (z.1:ℝ)^2 + (z.2:ℝ)^2 ≤ r^2} : ℕ) : ℝ) -
       Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
-  GaussCircle.radius_of_patches hb wa levels rs gm std arcs d12 d8 third direction patches
+  GaussCircle.radius_of_patches wa levels rs gm std arcs d12 d8 third direction patches
 
 -- Page 23 divides by the square root of KL after taking the maximum.
 example (q K L t c : ℝ) : Arc.norm q K L t c =
@@ -301,6 +320,8 @@ run_cmd do
       ``GaussCircle.Arc.Horizontal.Patch.of_envelope, ``GaussCircle.Arc.Horizontal.cut_moment,
       ``GaussCircle.Sampling.tenth_of_patches, ``GaussCircle.radius_of_patches,
       ``GaussCircle.small_m_of_cubic, ``GaussCircle.radius_of_extended_cubic,
+      ``GaussCircle.Dual.Low.prefix_bound, ``GaussCircle.Dual.Low.count,
+      ``GaussCircle.Dual.Low.of_wang, ``GaussCircle.radius_of_sieves,
       ``GaussCircle.radius_of_remaining, ``GaussCircle.radius_of_sources] do
     for ax in ← Lean.collectAxioms name do
       unless permitted.contains ax do

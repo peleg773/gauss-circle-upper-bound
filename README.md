@@ -40,7 +40,12 @@ theorem radius_of_sources
     (d10 : Sampling.MomentEstimate .ten) : RadiusBound
 ```
 
-All eleven arguments are open proof obligations. [Branches.lean](GaussCircle/Branches.lean) combines their consequences on the actual harmonic prefixes in the disk reduction. The [table of inputs](#what-is-open) gives their mathematical meaning. The alternative `radius_of_extended_cubic` uses **ten** inputs. It extends the range of Lemma 8 to cover the blocks where the draft uses Trudgian–Yang. [`radius_of_patches`](GaussCircle/Patches.lean) starts with this variant, replaces Robert–Sargos by an equivalent integer count and replaces the last input by three more specific hypotheses. It has twelve arguments in total.
+All eleven arguments are open proof obligations. [Branches.lean](GaussCircle/Branches.lean) combines their consequences on the actual harmonic prefixes in the disk reduction. The [table of inputs](#what-is-open) gives their mathematical meaning. Two variations reuse analytic inputs across more of the parameter range.
+
+* `radius_of_extended_cubic` uses ten inputs. It extends Lemma 8 to cover the blocks where the draft uses Trudgian–Yang.
+* `radius_of_sieves` uses **nine** inputs. It also applies Wang's estimate at a different length to cover the blocks where the draft uses Heath-Brown. The remaining hypotheses are `wa`, `levels`, `rs`, `gm`, `std`, `arcs`, `d12`, `d8` and `d10`.
+
+[`radius_of_patches`](GaussCircle/Patches.lean) starts with the nine-input variant, replaces Robert–Sargos by an equivalent integer count and replaces the last input by three more specific hypotheses. It has eleven arguments in total.
 
 The reduction starts with the Cartesian lattice count, derives the divisor formula for each circle and splits the resulting hyperbola into the four sawtooth sums. Dyadic Fejér majorants and partial summation give a uniform estimate for all real squared radii $T \ge 4$, including integers. [Prefix.lean](GaussCircle/Prefix.lean) proves that these sums use exactly the phases, integer sites and prefix normalization of (1). The [recovery code](GaussCircle/Recovery/PROVENANCE.md) is adapted from Marcin Bartosiak's Apache-2.0 Lean development.
 
@@ -112,6 +117,8 @@ For $Jr \ge D^{-1/4}$, the proof shifts the indices in each factor and pads to $
 For Wang’s sieve, the sixth coordinate contributes a phase of modulus one in each coefficient. Integrating the five-dimensional estimate over this coordinate and using the smoothing boxes from §6 gives the two terms of the discrete sieve. The fifth interval has length $4D$, and the proof checks $J^{-4} \le 4D \le 1$ before applying the estimate.
 
 The alternative route through §7.3 uses [the same pair count](GaussCircle/CubicLengths.lean) down to $m=1/2-9p/56$, where the diagonal contribution reaches the allowed bound. [The spacing argument](GaussCircle/CubicSpacing.lean) bounds the rounding error directly even when $T^{4p/7-m}>1$. In that case the nonzero frequencies in the discrepancy estimate disappear. Since $h>1/12$ implies $m>13/12-p$ and $p\le 29/42$, [the cubic estimate covers the small-$m$ range](GaussCircle/Branches.lean) assuming the same critical cubic moment. The original route through the Trudgian–Yang exponent pair is retained in `radius_of_sources`.
+
+The alternative for $13/21<p\le 0.6255$ uses the [length](GaussCircle/Dual/LowScales.lean) $J=\lceil T^{5p/6-m}\rceil+1$. The sixth coordinate then costs a constant. [Folding the fifth coordinate](GaussCircle/Dual/LowFold.lean) into $[-1/4,1/4]$ uses two common twists, one for each parity of its half-period label. For a fixed row and label, the [frequency gap](GaussCircle/Dual/LowGap.lean) between two neighbors of a site is $O(J)$. The [resulting count](GaussCircle/Dual/LowCount.lean) gives a fraction of close pairs bounded by a constant times $T^{\max(0,5m-4p)-p/6}$. Lean checks [both powers in Wang's inequality](GaussCircle/Dual/LowCost.lean) and [the transfer to the original blocks](GaussCircle/Dual/LowTransfer.lean). Wang's Proposition 2.1 remains an assumption.
 
 For Lemma 7, a rational slope preserves all weak comparisons of $h-v_{\rm ph}\ell$, including ties. Both integer interval cuts can then be completed on fixed Fourier grids. Only the horizontal arguments change. Their translations and the shear preserve the two-period integral. The angular interval is the difference of two half-planes whose boundaries avoid every site. The maximal operator estimate for these half-planes is still an input.
 
