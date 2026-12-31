@@ -57,7 +57,10 @@ open GaussCircle
 #print axioms GaussCircle.Cubic.spacing_all
 #print axioms GaussCircle.Cubic.dual_spacing
 #print axioms GaussCircle.Cubic.lemma8_of_46
-#print GaussCircle.Dual.MiddleTransform
+#check GaussCircle.Dual.transform_rows
+#print axioms GaussCircle.Dual.stationary
+#print axioms GaussCircle.Dual.dualSum_rows
+#print axioms GaussCircle.Dual.transform_rows
 #print GaussCircle.Dual.LocalizedLevels
 #print GaussCircle.Sieve.Separation.OuterEstimate
 #print GaussCircle.Dual.ArithmeticPairs
@@ -81,19 +84,19 @@ example : ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r �
       Real.pi * r^2| ≤ C * r^(2/3 + ε) :=
   GaussCircle.classical_radius
 
-example (transform : Dual.MiddleTransform) (levels : Dual.LocalizedLevels)
+example (levels : Dual.LocalizedLevels)
     (pairs : Dual.ArithmeticPairs) (cubic : CubicReduction) (rest : OtherBranches) :
     ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r →
     |((Set.ncard {z : ℤ × ℤ | (z.1:ℝ)^2 + (z.2:ℝ)^2 ≤ r^2} : ℕ) : ℝ) -
       Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
-  GaussCircle.radius_of_sources transform levels pairs cubic rest
+  GaussCircle.radius_of_sources levels pairs cubic rest
 
 -- Fail the audit on added axioms or holes in the main proof paths.
 run_cmd do
   let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
   for name in #[``GaussCircle.reciprocal_reduction, ``GaussCircle.classical_radius,
       ``GaussCircle.SmallH.full_pair, ``GaussCircle.Envelope.Spatial.proposition_two,
-      ``GaussCircle.Sieve.lemma6_uniform, ``GaussCircle.Dual.middle_of_sources,
+      ``GaussCircle.Dual.transform_rows, ``GaussCircle.Sieve.lemma6_uniform, ``GaussCircle.Dual.middle_of_sources,
       ``GaussCircle.Cubic.spacing_all, ``GaussCircle.Cubic.dual_spacing,
       ``GaussCircle.radius_of_remaining, ``GaussCircle.radius_of_sources] do
     for ax in ← Lean.collectAxioms name do

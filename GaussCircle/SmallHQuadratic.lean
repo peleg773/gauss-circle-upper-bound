@@ -68,22 +68,26 @@ private theorem local_error {X c V M : ℝ} (hX : 0 < X) {q i : ℤ}
     _ ≤ 8 * (2 * (V * saddleWeight X q)^3 / ((saddleWeight X q)^2 * M)) := by gcongr
     _ = _ := by field_simp; norm_num
 
-/-- V is the normalised width of the saddle window. -/
-def window (T p m : ℝ) := T ^ ((3*p-4*m)/14)
+/-- Normalized saddle width. The width is at most the Hessian scale,
+and its fourth power is at most the number scale of dual frequencies.
+These two restrictions ensure disjointness and bounded Taylor error. -/
+def windowPower (p m : ℝ) := min (m-p/2) ((p-m)/4)
 
-private theorem window_budget {T p m : ℝ} (ht : 1 ≤ T) (h₁ : 4*m ≤ 3*p) (h₂ : 5*p ≤ 9*m) :
+def window (T p m : ℝ) := T ^ windowPower p m
+
+private theorem window_budget {T p m : ℝ} (ht : 1 ≤ T) :
     window T p m ^ 4 * (T ^ (m-p/2))^2 ≤ T ^ m := by
   have h : 0 < T := by linarith
   unfold window
   rw [← rpow_mul_natCast h.le, ← rpow_mul_natCast h.le, ← rpow_add h]
   apply rpow_le_rpow_of_exponent_le ht
   push_cast
-  linarith
+  linarith [show windowPower p m ≤ (p-m)/4 from min_le_right _ _]
 
 /-- On a full or partial window of width V times the stationary-phase
 weight, the entire Taylor error in one frequency is O(1). -/
 theorem local_quadratic {T : ℝ} (b : Block T) (hT : 4 ≤ T)
-    (h₁ : 4*b.m ≤ 3*b.p) (h₂ : 5*b.p ≤ 9*b.m)
+    (h₁ : b.m ≤ b.p) (h₂ : b.p ≤ 2*b.m)
     {X c : ℝ} (hx : b.H*T ≤ X) (hX : X ≤ 2*(b.H*T)) (hc : |c| ≤ 1)
     {q : ℤ} (hq : q ∈ frequencies b X c) {s : Finset ℤ} (hs : s ⊆ b.indices)
     (hw : ∀ i ∈ s, |(i : ℝ)-saddlePoint X c q| ≤ window T b.p b.m * saddleWeight X q) :
@@ -95,7 +99,7 @@ theorem local_quadratic {T : ℝ} (b : Block T) (hT : 4 ≤ T)
   have hp : 0 < T := by linarith
   have hh : 0 < b.H := by linarith [b.Hge]
   have hxp : 0 < X := (by positivity : 0 < b.H*T).trans_le hx
-  have hv : 1 ≤ V := Real.one_le_rpow ht (by linarith)
+  have hv : 1 ≤ V := Real.one_le_rpow ht (le_min (by linarith) (by linarith))
   have hd : 1 ≤ D := Real.one_le_rpow ht (by linarith)
   have hv' : 0 < V := by linarith
   have hd' : 0 < D := by linarith
@@ -115,7 +119,7 @@ theorem local_quadratic {T : ℝ} (b : Block T) (hT : 4 ≤ T)
   refine (norm_sum_le_of_le s (fun i hi => local_error hxp hqr hm hv' ?_ (hw i hi))).trans ?_
   · linarith [(indices_inside b i (hs hi)).1, (abs_le.mp hc).1, M_ge b hT]
   rw [sum_const, nsmul_eq_mul]
-  have he : V^4 * D^2 ≤ b.M := by rw [M_eq b hT]; exact window_budget ht h₁ h₂
+  have he : V^4 * D^2 ≤ b.M := by rw [M_eq b hT]; exact window_budget ht
   calc
     _ ≤ 65*V*D * (16*V^3*(32*D)/b.M) := by gcongr
     _ = 33280 * (V^4 * D^2)/b.M := by ring

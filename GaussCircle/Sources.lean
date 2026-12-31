@@ -47,13 +47,12 @@ def OtherBranches : Prop :=
       ∀ a, Branch b.p b.m a → a ≤ θ → b.S ≤ C * T^(a+η)
 
 theorem retained_of_sources
-    (transform : Dual.MiddleTransform)
     (levels : Dual.LocalizedLevels)
     (pairs : Dual.ArithmeticPairs)
     (cubic : CubicReduction)
     (rest : OtherBranches) : Prefix.RetainedEstimate θ := by
   intro ε hε
-  obtain ⟨B,hB,hmiddle⟩ := Dual.middle_of_sources levels pairs transform ε hε
+  obtain ⟨B,hB,hmiddle⟩ := Dual.middle_of_sources levels pairs ε hε
   obtain ⟨C,hC,hcubic⟩ := cubic_of_reduction cubic ε hε
   obtain ⟨D,hD,hrest⟩ := rest ε hε
   let E := 100000000000+B+C+D
@@ -81,12 +80,11 @@ theorem retained_of_sources
 
 /-- Conditional Theorem 1 using the lower-level analytic inputs. -/
 theorem radius_of_sources
-    (transform : Dual.MiddleTransform)
     (levels : Dual.LocalizedLevels)
     (pairs : Dual.ArithmeticPairs)
     (cubic : CubicReduction)
     (rest : OtherBranches) : RadiusBound :=
   squared_iff_radius.mp (Prefix.disk_of_retained (by norm_num [θ])
-    (retained_of_sources transform levels pairs cubic rest))
+    (retained_of_sources levels pairs cubic rest))
 
 end GaussCircle

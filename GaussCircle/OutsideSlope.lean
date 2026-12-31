@@ -89,7 +89,7 @@ theorem key_central {q i : ℤ} (hq : q ∈ frequencies b X c) (hi : i ∈ centr
     key X c i = q := by
   have hi' := (mem_filter.mp hi).1
   have h : |(q:ℝ)-slope X c i| ≤ 1/16 :=
-    close_to_slope b d.hT d.h₂ d.hx d.hX d.hc hq hi
+    close_to_slope b d.hT d.hx d.hX d.hc hq hi
   apply Int.floor_eq_iff.mpr
   constructor <;> linarith [(abs_le.mp h).1,(abs_le.mp h).2,d.slope_error hi',(d.slope_step hi').2]
 

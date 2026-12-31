@@ -27,7 +27,7 @@ theorem central_consecutive (X c : ℝ) (q : ℤ) : Consecutive (central b X c q
   have d : (j : ℝ) ≤ k := by exact_mod_cast hjk
   exact abs_le.mpr ⟨by linarith [(abs_le.mp hi).1], by linarith [(abs_le.mp hk).2]⟩
 
-theorem close_real (hT : 4 ≤ T) (h₂ : 5*b.p ≤ 9*b.m)
+theorem close_real (hT : 4 ≤ T)
     {X c : ℝ} (hx : b.H*T ≤ X) (hX : X ≤ 2*(b.H*T)) (hc : |c| ≤ 1)
     {q : ℤ} (hq : q ∈ frequencies b X c) {i : ℝ} (hi' : i ∈ b.interval)
     (hwin : |i-saddlePoint X c q| ≤ window T b.p b.m * saddleWeight X q / 4096) :
@@ -48,7 +48,7 @@ theorem close_real (hT : 4 ≤ T) (h₂ : 5*b.p ≤ 9*b.m)
   have hn : 0 < N := hqr.trans_le hr.2
   have hv : 0 < window T b.p b.m := by unfold window; positivity
   have hd : 0 < D := by unfold D; positivity
-  have hvd : window T b.p b.m ≤ D := rpow_le_rpow_of_exponent_le ht (by linarith)
+  have hvd : window T b.p b.m ≤ D := rpow_le_rpow_of_exponent_le ht (min_le_left _ _)
   have hw : saddleWeight X q ≤ 32*D := saddleWeight_le ht (by rwa [← HT_eq b hT])
     (by rwa [← HT_eq b hT]) q hr.1
   have he : N * D^2 = b.M := by
@@ -87,21 +87,21 @@ theorem close_real (hT : 4 ≤ T) (h₂ : 5*b.p ≤ 9*b.m)
       field_simp
       norm_num
 
-theorem close_to_slope (hT : 4 ≤ T) (h₂ : 5*b.p ≤ 9*b.m)
+theorem close_to_slope (hT : 4 ≤ T)
     {X c : ℝ} (hx : b.H*T ≤ X) (hX : X ≤ 2*(b.H*T)) (hc : |c| ≤ 1)
     {q i : ℤ} (hq : q ∈ frequencies b X c) (hi : i ∈ central b X c q) :
     |(q : ℝ) - 4*X/(4*i+c)^2| ≤ 1/16 :=
-  close_real b hT h₂ hx hX hc hq ((b.mem_indices i).mp (mem_filter.mp hi).1)
+  close_real b hT hx hX hc hq ((b.mem_indices i).mp (mem_filter.mp hi).1)
     (mem_filter.mp hi).2
 
-theorem central_disjoint (hT : 4 ≤ T) (h₂ : 5*b.p ≤ 9*b.m)
+theorem central_disjoint (hT : 4 ≤ T)
     {X c : ℝ} (hx : b.H*T ≤ X) (hX : X ≤ 2*(b.H*T)) (hc : |c| ≤ 1) :
     Set.PairwiseDisjoint ↑(frequencies b X c) (central b X c) := by
   intro q hq r hr hne
   apply Finset.disjoint_left.mpr
   intro i hi hj
-  have h₁ := abs_le.mp (close_to_slope b hT h₂ hx hX hc hq hi)
-  have h₂' := abs_le.mp (close_to_slope b hT h₂ hx hX hc hr hj)
+  have h₁ := abs_le.mp (close_to_slope b hT hx hX hc hq hi)
+  have h₂' := abs_le.mp (close_to_slope b hT hx hX hc hr hj)
   have hq' : q < r+1 := by
     have : (q : ℝ) < r+1 := by linarith
     exact_mod_cast this
@@ -129,13 +129,13 @@ theorem frequencies_card (hT : 4 ≤ T) (X c : ℝ) :
   rw [card_Icc_cast hp, Int.cast_one, add_sub_cancel_right]
   exact Int.floor_le _
 
-theorem quadratic_core (hT : 4 ≤ T) (h₁ : 4*b.m ≤ 3*b.p) (h₂ : 5*b.p ≤ 9*b.m)
+theorem quadratic_core (hT : 4 ≤ T) (h₁ : b.m ≤ b.p) (h₂ : b.p ≤ 2*b.m)
     {X c : ℝ} (hx : b.H*T ≤ X) (hX : X ≤ 2*(b.H*T)) (hc : |c| ≤ 1) :
     ‖(∑ i ∈ core b X c, e (X/(4*i+c))) - quadraticSum b X c‖ ≤
       33280 * dualLength T b.p b.m := by
   have hcard := frequencies_card b hT X c
   unfold core quadraticSum
-  rw [sum_biUnion (central_disjoint b hT h₂ hx hX hc), ← Finset.sum_sub_distrib]
+  rw [sum_biUnion (central_disjoint b hT hx hX hc), ← Finset.sum_sub_distrib]
   refine (norm_sum_le_of_le _ (fun q hq => local_quadratic b hT h₁ h₂ hx hX hc
     hq (filter_subset _ _) ?_)).trans ?_
   · intro i hi

@@ -38,13 +38,19 @@ theorem endpoint_bound (s : Finset ℤ) (z : ℤ → ℂ) {B C : ℝ}
 variable {T : ℝ} {b : Block T} {X c : ℝ}
 
 def width (b : Block T) := T ^ (b.m-b.p/2)
-def budget (b : Block T) := T ^ (2*(b.p+b.m)/7)
+def budget (b : Block T) := T ^ (b.p/2-windowPower b.p b.m)
+
+theorem budget_le (ht : 1 ≤ T) (a : ℝ) (hn : b.p-b.m ≤ a) (hw : (b.p+b.m)/4 ≤ a) :
+    budget b ≤ T^a := by
+  apply Real.rpow_le_rpow_of_exponent_le ht
+  apply sub_le_comm.mp
+  exact le_min (by linarith) (by linarith)
 
 /-- The case of smaller width follows from the second derivative test. -/
 structure Middle (b : Block T) (X c : ℝ) : Prop where
   hT : 4 ≤ T
-  h₁ : 4*b.m ≤ 3*b.p
-  h₂ : 5*b.p ≤ 9*b.m
+  h₁ : b.m ≤ b.p
+  h₂ : b.p ≤ 2*b.m
   hx : b.H*T ≤ X
   hX : X ≤ 2*(b.H*T)
   hc : |c| ≤ 1
@@ -61,17 +67,20 @@ theorem xpos : 0 < X := by
   have hh : 0 < b.H := by linarith [b.Hge]
   exact (by positivity : 0 < b.H*T).trans_le d.hx
 theorem wpos : 0 < width b := by linarith [d.hw]
-theorem vge : 1 ≤ window T b.p b.m := Real.one_le_rpow d.hbase (by linarith [d.h₁])
+theorem vge : 1 ≤ window T b.p b.m := Real.one_le_rpow d.hbase
+  (le_min (by linarith [d.h₂]) (by linarith [d.h₁]))
 theorem vpos : 0 < window T b.p b.m := by linarith [d.vge]
 theorem vle : window T b.p b.m ≤ width b :=
-  Real.rpow_le_rpow_of_exponent_le d.hbase (by linarith [d.h₂])
+  Real.rpow_le_rpow_of_exponent_le d.hbase (min_le_left _ _)
 theorem nge : 1 ≤ dualLength T b.p b.m :=
   Real.one_le_rpow d.hbase (by linarith [d.h₁,d.h₂])
 theorem npos : 0 < dualLength T b.p b.m := by linarith [d.nge]
 theorem wle : width b ≤ budget b :=
-  Real.rpow_le_rpow_of_exponent_le d.hbase (by linarith [d.h₁,d.h₂])
+  Real.rpow_le_rpow_of_exponent_le d.hbase
+    (by linarith [d.h₁,show windowPower b.p b.m ≤ (b.p-b.m)/4 from min_le_right _ _])
 theorem nle : dualLength T b.p b.m ≤ budget b :=
-  Real.rpow_le_rpow_of_exponent_le d.hbase (by linarith [d.h₂])
+  Real.rpow_le_rpow_of_exponent_le d.hbase
+    (by linarith [show windowPower b.p b.m ≤ b.m-b.p/2 from min_le_left _ _])
 theorem normal : dualLength T b.p b.m * width b / window T b.p b.m = budget b := by
   unfold dualLength width window budget
   rw [← rpow_add d.hpos, ← rpow_sub d.hpos]
@@ -120,7 +129,7 @@ theorem window_eq {q : ℤ} (hq : q ∈ frequencies b X c)
   have sep (k : ℤ) (hk : k ∈ frequencies b X c) (h : k ≠ q) :
       window T b.p b.m * saddleWeight X q / 4096 < |saddlePoint X c k - saddlePoint X c q| := by
     by_contra! h'
-    have a := close_real b d.hT d.h₂ d.hx d.hX d.hc hq (d.freq hk).2 h'
+    have a := close_real b d.hT d.hx d.hX d.hc hq (d.freq hk).2 h'
     rw [saddle_equation c d.xpos (d.freq hk).1] at a
     have b₁ : k < q+1 := by exact_mod_cast (show (k : ℝ) < q+1 by linarith [(abs_le.mp a).1])
     have b₂ : q < k+1 := by exact_mod_cast (show (q : ℝ) < k+1 by linarith [(abs_le.mp a).2])

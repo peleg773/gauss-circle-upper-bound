@@ -27,14 +27,13 @@ The equivalent exponent in $T$ is $13/42+\varepsilon$. The boundary is included.
 ```lean
 theorem reciprocal_reduction : ReciprocalReduction
 theorem radius_of_sources
-    (transform : Dual.MiddleTransform)
     (levels : Dual.LocalizedLevels)
     (pairs : Dual.ArithmeticPairs)
     (cubic : CubicReduction)
     (rest : OtherBranches) : RadiusBound
 ```
 
-[Sources.lean](GaussCircle/Sources.lean) combines the small-harmonic proof, the sieve and cubic reductions, and the exponent checks. Its five arguments are open mathematical obligations. See [what is open](#what-is-open) below.
+[Sources.lean](GaussCircle/Sources.lean) combines the small-harmonic proof, the sieve and cubic reductions, and the exponent checks. Its four arguments are open mathematical obligations. See [what is open](#what-is-open) below.
 
 The reduction starts with the Cartesian lattice count, derives the divisor formula for each circle and splits the resulting hyperbola into the four sawtooth sums. Dyadic Fejér majorants and partial summation give a uniform estimate for all real squared radii $T \ge 4$, including integers. [Prefix.lean](GaussCircle/Prefix.lean) proves that these sums use exactly the phases, integer sites and prefix normalization of (1). The [recovery code](GaussCircle/Recovery/PROVENANCE.md) is adapted from Marcin Bartosiak's Apache-2.0 Lean development.
 
@@ -58,10 +57,13 @@ This uses a cutoff of $1/3$ in squared radius and the second derivative estimate
 | §6, (37)–(41) | [Truncated moments](GaussCircle/SeparationMoment.lean), [products](GaussCircle/SeparationProducts.lean), [Whitney expansion](GaussCircle/SeparationWhitney.lean) and [the level estimate (36) conditional on the outer and separation bounds](GaussCircle/Separation.lean) |
 | §6 | [Box smoothing](GaussCircle/ConvolutionBox.lean), [ordered-pair overlaps and Cauchy–Schwarz](GaussCircle/Convolution.lean), [layer integration](GaussCircle/LayerCake.lean) and [the uniform implication (36) ⇒ (35)](GaussCircle/DiscreteSieve.lean) |
 | §7.2, small harmonics | [Unconditional exponent pair bound](GaussCircle/SmallHBound.lean) from [central windows](GaussCircle/SmallHCore.lean) and [the nonstationary complement](GaussCircle/Outside.lean), valid for the original sums and every prefix |
-| §7.2, two-interval application | [Integer lengths](GaussCircle/Dual/Lengths.lean), [site counts and widths](GaussCircle/Dual/Population.lean), [the three sieve powers](GaussCircle/Dual/Exponents.lean), [weighted rows](GaussCircle/Dual/Middle.lean) and [the block estimate given three source hypotheses](GaussCircle/Dual/Transfer.lean) |
+| §§7.2–7.3, van der Corput transformation | [Stationary phase on every prefix](GaussCircle/Dual/Stationary.lean), [Abel summation and amplitude removal](GaussCircle/Dual/Amplitude.lean) and [the unconditional transfer to clipped square-root sums](GaussCircle/Dual/Transform.lean) |
+| §7.2, two-interval application | [Integer lengths](GaussCircle/Dual/Lengths.lean), [site counts and widths](GaussCircle/Dual/Population.lean), [the three sieve powers](GaussCircle/Dual/Exponents.lean), [weighted rows](GaussCircle/Dual/Middle.lean) and [the block estimate given two source hypotheses](GaussCircle/Dual/Transfer.lean) |
 | §§7.2–7.3 | [Cubic and degree-six Taylor remainders](GaussCircle/Dual/Taylor.lean), [shift averaging and common prefixes](GaussCircle/Dual/Rows.lean), [centering the periodic coordinates and projecting the pair tests](GaussCircle/Dual/Coefficients.lean) |
 | §7.3, Lemma 8 | [Inversion of (45)](GaussCircle/CubicInversion.lean), [exponential sum estimate](GaussCircle/CubicExponentPair.lean), [rounding discrepancy](GaussCircle/CubicDiscrepancy.lean), [ordered-pair count for the dual sites](GaussCircle/CubicDual.lean) and [Lemma 8 conditional on (46)](GaussCircle/CubicEstimate.lean) |
 | §§7.4–7.6 | [Dependence on the denominator scale and simplification of the three moment powers](GaussCircle/Sampling.lean) |
+
+The Lean transformation uses an error of order $T^{13/42}$, which suffices for Theorem 1. It does not establish the sharper intermediate error on pages 24 and 27. For the normalized width of the saddle window the proof takes the smaller of $M/\sqrt{\rho}$ and $U^{1/4}$. This controls the nonstationary tails and gives bounded Taylor error per frequency. The weight removal chooses a maximizing interval in each row and aligns the complex phases.
 
 ### What is open
 
@@ -75,7 +77,6 @@ Within this range, the more detailed theorem `radius_of_sources` uses the follow
 
 | Open input | What it asks for |
 | --- | --- |
-| [`Dual.MiddleTransform`](GaussCircle/Dual/Transfer.lean) | The van der Corput transformation with removal of the stationary amplitude in the two-interval range |
 | [`Dual.LocalizedLevels`](GaussCircle/Dual/Transfer.lean) | The localized outer estimate (37) including a Whitney assignment with the required counts and separation estimates (39) and (41) |
 | [`Dual.ArithmeticPairs`](GaussCircle/Dual/Transfer.lean) | The §7.2 ordered-pair bound for the fourth, fifth and sixth coefficients |
 | [`CubicReduction`](GaussCircle/Sources.lean) | The reduction to (46), including the cubic moment and sieve argument. The subsequent cubic pair count is proved |

@@ -67,20 +67,17 @@ private theorem quad_error :
   exact (endpoint_bound _ z (by norm_num : (0:ℝ) ≤ 16) (by positivity : 0 ≤ 2624 * width b) hint hend).trans
     (by linarith [frequencies_card b d.hT X c])
 
-/-- Cancellation on the full union of actual central windows, including
-both potentially incomplete endpoint windows. -/
+/-- The central contribution with its full dual main term. This holds
+without imposing an exponent-pair estimate on that term. -/
 theorem core_bound :
-    ‖∑ i ∈ core b X c, e (X/(4*i+c))‖ ≤ 6400000 * budget b := by
+    ‖∑ i ∈ core b X c, e (X/(4*i+c))‖ ≤
+      40000 * budget b + 49 * ‖dualSum b X c‖ := by
   have h₁ := quadratic_core b d.hT d.h₁ d.h₂ d.hx d.hX d.hc
   have h₂ := d.quad_error
-  have h₃ : ‖dualSum b X c‖ ≤ 128000 * budget b := by
-    have h := dualSum_bound b d.hT d.h₁ d.h₂ d.hx d.hX d.hc
-    rw [show 1+GaussCircle.h b.p b.m = b.p+b.m by unfold GaussCircle.h; ring] at h
-    exact h
   have h₄ := (norm_le_norm_sub_add _ _).trans (add_le_add h₁
     ((norm_le_norm_sub_add _ _).trans (add_le_add h₂ le_rfl)))
   rw [norm_mul] at h₄
-  have h₅ := mul_le_mul d.fresnel_bound h₃ (norm_nonneg _) (by norm_num)
+  have h₅ := mul_le_mul_of_nonneg_right d.fresnel_bound (norm_nonneg (dualSum b X c))
   linarith [d.wle, d.nle, d.wpos]
 
 end GaussCircle.SmallH.Middle
