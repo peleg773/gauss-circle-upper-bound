@@ -184,12 +184,28 @@ example : Dual.Pair.RobertSargos ↔ Dual.Pair.Eighth.DistinctBound :=
 #print GaussCircle.Dual.Longer.ξL
 #check GaussCircle.radius_of_adjusted
 #check GaussCircle.radius_of_adjusted_patches
+#print GaussCircle.Sampling.UnweightedMoment
+#print GaussCircle.Sampling.UnweightedThird
+#check GaussCircle.Arc.abel_section
+#check GaussCircle.Arc.peak_le_zero_mask
+#check GaussCircle.Arc.norm_le_unweighted
+#check GaussCircle.Sampling.moment_iff_unweighted
+#check GaussCircle.Sampling.third_iff_unweighted
+#check GaussCircle.radius_of_unweighted
+#check GaussCircle.radius_of_unweighted_patches
 #print axioms GaussCircle.Dual.Pair.High.plain_y
 #print axioms GaussCircle.Dual.Pair.High.plain_band
 #print axioms GaussCircle.Dual.Longer.dyads
 #print axioms GaussCircle.Dual.Longer.arithmetic_pairs
 #print axioms GaussCircle.radius_of_adjusted
 #print axioms GaussCircle.radius_of_adjusted_patches
+#print axioms GaussCircle.Arc.abel_section
+#print axioms GaussCircle.Arc.peak_le_zero_mask
+#print axioms GaussCircle.Arc.norm_le_unweighted
+#print axioms GaussCircle.Sampling.moment_iff_unweighted
+#print axioms GaussCircle.Sampling.third_iff_unweighted
+#print axioms GaussCircle.radius_of_unweighted
+#print axioms GaussCircle.radius_of_unweighted_patches
 example : Dual.Longer.FifthPairs := Dual.Longer.arithmetic_pairs
 #print GaussCircle.Sampling.ThirdTransform
 #print GaussCircle.Arc.Horizontal.Directional
@@ -334,6 +350,36 @@ example
       Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
   GaussCircle.radius_of_adjusted_patches wa levels gm std arcs d12 d8 third direction patches
 
+example
+    (wa : Dual.Wang.Proposition21)
+    (levels : Dual.Longer.ProjectedLevels)
+    (gm : Cubic.Moment)
+    (std : Standard.Estimate)
+    (arcs : Sampling.PointArcs)
+    (d12 : Sampling.UnweightedMoment .twelve)
+    (d8 : Sampling.UnweightedMoment .eight)
+    (d10 : Sampling.UnweightedMoment .ten) :
+    ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r →
+    |((Set.ncard {z : ℤ × ℤ | (z.1:ℝ)^2 + (z.2:ℝ)^2 ≤ r^2} : ℕ) : ℝ) -
+      Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
+  GaussCircle.radius_of_unweighted wa levels gm std arcs d12 d8 d10
+
+example
+    (wa : Dual.Wang.Proposition21)
+    (levels : Dual.Longer.ProjectedLevels)
+    (gm : Cubic.Moment)
+    (std : Standard.Estimate)
+    (arcs : Sampling.PointArcs)
+    (d12 : Sampling.UnweightedMoment .twelve)
+    (d8 : Sampling.UnweightedMoment .eight)
+    (third : Sampling.UnweightedThird)
+    (direction : ∃ C : ℝ, 0 < C ∧ Arc.Horizontal.Directional C)
+    (patches : Sampling.EnvelopeInputs) :
+    ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r →
+    |((Set.ncard {z : ℤ × ℤ | (z.1:ℝ)^2 + (z.2:ℝ)^2 ≤ r^2} : ℕ) : ℝ) -
+      Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
+  GaussCircle.radius_of_unweighted_patches wa levels gm std arcs d12 d8 third direction patches
+
 -- Page 23 divides by the square root of KL after taking the maximum.
 example (q K L t c : ℝ) : Arc.norm q K L t c =
     (Finset.univ.sup' Finset.univ_nonempty (Arc.size q K L t c)) / Real.sqrt (K*L) := rfl
@@ -367,7 +413,10 @@ run_cmd do
       ``GaussCircle.Dual.Pair.High.plain_y, ``GaussCircle.Dual.Pair.High.plain_band,
       ``GaussCircle.Dual.Longer.dyads, ``GaussCircle.Dual.Longer.arithmetic_pairs,
       ``GaussCircle.radius_of_adjusted, ``GaussCircle.radius_of_adjusted_patches,
-      ``GaussCircle.radius_of_remaining, ``GaussCircle.radius_of_sources] do
+      ``GaussCircle.Arc.abel_section, ``GaussCircle.Arc.peak_le_zero_mask,
+      ``GaussCircle.Arc.norm_le_unweighted, ``GaussCircle.Sampling.moment_iff_unweighted,
+      ``GaussCircle.Sampling.third_iff_unweighted, ``GaussCircle.radius_of_unweighted,
+      ``GaussCircle.radius_of_unweighted_patches, ``GaussCircle.radius_of_remaining, ``GaussCircle.radius_of_sources] do
     for ax in ← Lean.collectAxioms name do
       unless permitted.contains ax do
         throwError "{name} uses the unapproved axiom {ax}"

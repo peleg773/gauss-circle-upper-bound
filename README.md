@@ -62,6 +62,8 @@ The intermediate results show which changes remove which hypotheses.
 
 [`radius_of_patches`](GaussCircle/Patches.lean) starts with the nine-input variant, replaces Robert–Sargos by an equivalent integer count and replaces the last input by three more specific hypotheses. It has eleven arguments in total. `radius_of_adjusted_patches` uses the longer shift and derives the tenth moment from the same three inputs, leaving ten arguments.
 
+[Unweighted.lean](GaussCircle/Unweighted.lean) gives an equivalent version of the last three inputs at the physical scale $W$. In `radius_of_unweighted` each requires only the sum with all coefficients equal to one. [UnweightedPatch.lean](GaussCircle/UnweightedPatch.lean) proves the same equivalence for the third transformation, with the same controlling patch and symbol. The number of open estimates is unchanged.
+
 The reduction starts with the Cartesian lattice count, derives the divisor formula for each circle and splits the resulting hyperbola into the four sawtooth sums. Dyadic Fejér majorants and partial summation give a uniform estimate for all real squared radii $T \ge 4$, including integers. [Prefix.lean](GaussCircle/Prefix.lean) proves that these sums use exactly the phases, integer sites and prefix normalization of (1). The [recovery code](GaussCircle/Recovery/PROVENANCE.md) is adapted from Marcin Bartosiak's Apache-2.0 Lean development.
 
 [Disk.lean](GaussCircle/Disk.lean) defines the closed disk, proves its finiteness, proves the equivalence of the two radius normalizations and encodes the four reciprocal phases and all interval cuts in (1). [Parameters.lean](GaussCircle/Parameters.lean), [Bounds.lean](GaussCircle/Bounds.lean) and [Coverage.lean](GaussCircle/Coverage.lean) check the exponents and the case split in §7 over the reals, including the endpoints. For the rational term in Lemma 8 the code uses a direct uniform upper bound of 1/1000.
@@ -148,6 +150,17 @@ For Wang’s sieve, the sixth coordinate contributes a phase of modulus one in e
 The alternative route through §7.3 uses [the same pair count](GaussCircle/CubicLengths.lean) down to $m=1/2-9p/56$, where the diagonal contribution reaches the allowed bound. [The spacing argument](GaussCircle/CubicSpacing.lean) bounds the rounding error directly even when $T^{4p/7-m}>1$. In that case the nonzero frequencies in the discrepancy estimate disappear. Since $h>1/12$ implies $m>13/12-p$ and $p\le 29/42$, [the cubic estimate covers the small-$m$ range](GaussCircle/Branches.lean) assuming the same critical cubic moment. The original route through the Trudgian–Yang exponent pair is retained in `radius_of_sources`.
 
 The alternative for $13/21<p\le 0.6255$ uses the [length](GaussCircle/Dual/LowScales.lean) $J=\lceil T^{5p/6-m}\rceil+1$. The sixth coordinate then costs a constant. [Folding the fifth coordinate](GaussCircle/Dual/LowFold.lean) into $[-1/4,1/4]$ uses two common twists, one for each parity of its half-period label. For a fixed row and label, the [frequency gap](GaussCircle/Dual/LowGap.lean) between two neighbors of a site is $O(J)$. The [resulting count](GaussCircle/Dual/LowCount.lean) gives a fraction of close pairs bounded by a constant times $T^{\max(0,5m-4p)-p/6}$. Lean checks [both powers in Wang's inequality](GaussCircle/Dual/LowCost.lean) and [the transfer to the original blocks](GaussCircle/Dual/LowTransfer.lean). Wang's Proposition 2.1 remains an assumption.
+
+For §7.1 the sixteen derivative masks can be removed before integration. Write $m_i\in\{0,1\}$ for their bits. [ArcMasks.lean](GaussCircle/ArcMasks.lean) factors the coefficient at $(k,\ell)$ as
+
+```math
+\left(\frac{k}{K}\right)^{m_0}
+\left(\frac{\sqrt{k}}{\sqrt K}\right)^{m_2}
+\left(\frac{\ell}{L}\right)^{m_0+m_1+m_2}
+\left(\frac{\ell/\sqrt{k}}{L/\sqrt{K}}\right)^{m_3}.
+```
+
+Each factor is increasing in one of the three cut coordinates. [Finite Abel summation](GaussCircle/ArcAbel.lean) removes the factors one at a time by intersecting the intervals with strict upper rays. Equal coordinates leave the sum together. For a rectangle with comparison constant $c\ge 1$, the resulting bound is $c^7$ times the unweighted maximum at the same point. [ArcUnweighted.lean](GaussCircle/ArcUnweighted.lean) transfers it to every positive moment order with the original band, cuts and normalization.
 
 For Lemma 7, a rational slope preserves all weak comparisons of $h-v_{\rm ph}\ell$, including ties. Both integer interval cuts can then be completed on fixed Fourier grids. Only the horizontal arguments change. Their translations and the shear preserve the two-period integral. The angular interval is the difference of two half-planes whose boundaries avoid every site. The maximal operator estimate for these half-planes is still an input.
 
