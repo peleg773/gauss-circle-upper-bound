@@ -29,7 +29,7 @@ theorem reciprocal_reduction : ReciprocalReduction
 theorem radius_of_sources
     (hb : Dual.ExponentPair (1/100) (14/15))
     (wa : Dual.Wang.Proposition21)
-    (levels : Dual.LocalizedLevels)
+    (levels : Dual.LocalizedCaps)
     (tr : Dual.Pair.High.RowTransform)
     (rs : Dual.Pair.RobertSargos)
     (ty : Dual.ExponentPair (18/199) (593/796))
@@ -62,6 +62,7 @@ This uses a cutoff of $1/3$ in squared radius and the second derivative estimate
 | §2.1 and Lemma 7 | [Freezing identity, inverse change of coordinates and exact saddle remainder](GaussCircle/Phases.lean) |
 | §§2–5 | [Terminal moment inequalities](GaussCircle/Envelope.lean), [exceptional sets and iteration](GaussCircle/DescentIteration.lean), [restoring discarded rays](GaussCircle/DescentRays.lean) and [Proposition 2 conditional on the localized, terminal and ray estimates](GaussCircle/EnvelopeAssembly.lean) |
 | §5.5 | [Both sets of grid cutoffs and the exceptional-slope inequalities](GaussCircle/Moment.lean) |
+| §6, dyadic intervals | [Half-open cells](GaussCircle/WhitneyCells.lean), [first separation](GaussCircle/WhitneyTag.lean), [ordered-pair count](GaussCircle/WhitneyCount.lean), [geometry at each scale](GaussCircle/WhitneyGeometry.lean), [cap construction](GaussCircle/WhitneyGrid.lean) and [transfer of the three analytic estimates](GaussCircle/WhitneyFamily.lean) |
 | §6, (37)–(41) | [Truncated moments](GaussCircle/SeparationMoment.lean), [products](GaussCircle/SeparationProducts.lean), [Whitney expansion](GaussCircle/SeparationWhitney.lean) and [the level estimate (36) conditional on the outer and separation bounds](GaussCircle/Separation.lean) |
 | §6 | [Box smoothing](GaussCircle/ConvolutionBox.lean), [ordered-pair overlaps and Cauchy–Schwarz](GaussCircle/Convolution.lean), [layer integration](GaussCircle/LayerCake.lean) and [the uniform implication (36) ⇒ (35)](GaussCircle/DiscreteSieve.lean) |
 | §7.2, small harmonics | [Unconditional exponent pair bound](GaussCircle/SmallHBound.lean) from [central windows](GaussCircle/SmallHCore.lean) and [the nonstationary complement](GaussCircle/Outside.lean), valid for the original sums and every prefix |
@@ -87,6 +88,8 @@ For the remaining bands, Lean has checked the stationary-point identities (4.14)
 
 The [double large sieve](GaussCircle/Dual/ScalarSieve.lean) is proved by rounding the two coordinates to a common Fourier grid. Two absolutely convergent exponential series restore the real phases. [Interval separation](GaussCircle/Dual/IntervalSieve.lean) uses binary ranks and averaging over signs. Together these estimates handle the half-open stationary window with its exact weights. [HighTransfer.lean](GaussCircle/Dual/HighTransfer.lean) derives the remaining Fourier bands from two explicit inputs, the one-row transformation error and Robert–Sargos. Both still need proofs.
 
+For §6, Lean assigns each pair of distinct indices to the first dyadic scale $r$ where their cells are no longer neighbors. Their parent cells are adjacent, so the distance between the indices lies in $(Jr,4Jr]$. Within a block of width $s$ there are at most $32J^2rs$ such ordered pairs. The construction omits the last grid point temporarily as on page 20. The level estimate restores it. The localized inequalities for these particular sums remain open.
+
 For Wang’s sieve, the sixth coordinate contributes a phase of modulus one in each coefficient. Integrating the five-dimensional estimate over this coordinate and using the smoothing boxes from §6 gives the two terms of the discrete sieve. The fifth interval has length $4D$, and the proof checks $J^{-4} \le 4D \le 1$ before applying the estimate.
 
 The moment estimates use $W=H/R$ and $Y=HN/R^2$ at the chosen lengths. The two formulas for $H(v)$ in Proposition 2 have different limits at $v=1/2$. To cover rounding across this boundary, Lean tests all three affine expressions against the target exponent, regardless of which expression applies at the ideal lengths. The logarithmic retreat and rounding errors are absorbed in the allowed loss. The second derivative bound covers the bounded range of $T$.
@@ -107,7 +110,7 @@ Within this range the conditional theorem uses the following hypotheses. An entr
 | --- | --- |
 | [`hb` and `ty`](GaussCircle/Dual/Monomial.lean) | Heath-Brown’s and Trudgian–Yang’s exponent pairs for smooth phases whose derivatives satisfy the monomial comparison with $\sigma=1/2$ |
 | [`wa`](GaussCircle/Dual/WangSlice.lean) | Wang’s Proposition 2.1 on the volume of level sets of a degree-five Weyl sum over four periods and a short fifth interval |
-| [`levels`](GaussCircle/Dual/Transfer.lean) | The localized outer estimate (37) including the Whitney assignment, counts and separation estimates (39) and (41) |
+| [`levels`](GaussCircle/Dual/CapTransfer.lean) | The localized outer inequality (37) and the applicable estimate (39) or (41) for the occupied scales of the explicit partition, all on the same measure |
 | [`tr`](GaussCircle/Dual/HighWindow.lean) | The van der Corput transformation on one harmonic interval of the ninth-root phase with error $O(H/\sqrt{HrV}+\log(2+rV))$ in the bands where $Vr>1$ and $V^3r>H$ |
 | [`rs`](GaussCircle/Dual/OrdinateSpacingSargos.lean) | Robert–Sargos [C, ref. 48, Theorem 2] on the number of close sums of two reciprocal eighth roots |
 | [`gm`](GaussCircle/CubicSieveMoment.lean) | The critical cubic moment [GM, Theorem 2] for each fixed short-interval exponent |

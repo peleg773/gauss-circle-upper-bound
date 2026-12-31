@@ -5,6 +5,7 @@ public import GaussCircle.SamplePoints
 public import GaussCircle.SampleTransfer
 public import GaussCircle.Dual.WangDiscrete
 public import GaussCircle.Dual.HighTransfer
+public import GaussCircle.Dual.CapTransfer
 
 /-! Theorem 1 conditional on the remaining exponential sum, sieve,
 spacing and moment estimates. The input list is deliberately explicit.
@@ -15,7 +16,7 @@ namespace GaussCircle
 theorem retained_of_sources
     (hb : Dual.ExponentPair (1/100) (14/15))
     (wa : Dual.Wang.Proposition21)
-    (levels : Dual.LocalizedLevels)
+    (levels : Dual.LocalizedCaps)
     (tr : Dual.Pair.High.RowTransform)
     (rs : Dual.Pair.RobertSargos)
     (ty : Dual.ExponentPair (18/199) (593/796))
@@ -26,7 +27,8 @@ theorem retained_of_sources
     (d8 : Sampling.MomentEstimate .eight)
     (d10 : Sampling.MomentEstimate .ten) : Prefix.RetainedEstimate θ :=
   retained_of_branches (Dual.root_of_exponent hb (by norm_num) (by norm_num))
-    (Dual.Wang.lemma22_of_prop21 wa) levels (Dual.Pair.nonzero_of_bands (Dual.Pair.High.frequency_bands tr rs))
+    (Dual.Wang.lemma22_of_prop21 wa) (Dual.levels_of_caps levels)
+    (Dual.Pair.nonzero_of_bands (Dual.Pair.High.frequency_bands tr rs))
     (Dual.root_of_exponent ty (by norm_num) (by norm_num)) gm std
     (Sampling.sample_of_inputs (Sampling.arcs_of_points arcs)
       (Sampling.norms_of_moment d12) (Sampling.norms_of_moment d8) (Sampling.norms_of_moment d10))
@@ -36,7 +38,7 @@ from the literature that are not yet formalized in this development. -/
 theorem radius_of_sources
     (hb : Dual.ExponentPair (1/100) (14/15))
     (wa : Dual.Wang.Proposition21)
-    (levels : Dual.LocalizedLevels)
+    (levels : Dual.LocalizedCaps)
     (tr : Dual.Pair.High.RowTransform)
     (rs : Dual.Pair.RobertSargos)
     (ty : Dual.ExponentPair (18/199) (593/796))

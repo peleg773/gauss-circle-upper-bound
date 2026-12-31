@@ -61,6 +61,16 @@ open GaussCircle
 #print axioms GaussCircle.Dual.stationary
 #print axioms GaussCircle.Dual.dualSum_rows
 #print axioms GaussCircle.Dual.transform_rows
+#print GaussCircle.Dual.LocalizedCaps
+#print GaussCircle.Sieve.Separation.Whitney.AnalyticCaps
+#print GaussCircle.Sieve.Separation.Whitney.Separated
+#print GaussCircle.Sieve.Separation.Whitney.pieces
+#print GaussCircle.Sieve.Separation.Whitney.tag
+#print axioms GaussCircle.Sieve.Separation.Whitney.assigned
+#print axioms GaussCircle.Sieve.Separation.Whitney.tag_iff
+#print axioms GaussCircle.Sieve.Separation.Whitney.partners
+#print axioms GaussCircle.Sieve.Separation.Whitney.Geometry.pairs
+#print axioms GaussCircle.Dual.levels_of_caps
 #print GaussCircle.Dual.LocalizedLevels
 #print GaussCircle.Sieve.Separation.OuterEstimate
 #print GaussCircle.Dual.CloseToPower
@@ -160,7 +170,7 @@ example : ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r �
 example
     (hb : Dual.ExponentPair (1/100) (14/15))
     (wa : Dual.Wang.Proposition21)
-    (levels : Dual.LocalizedLevels)
+    (levels : Dual.LocalizedCaps)
     (tr : Dual.Pair.High.RowTransform)
     (rs : Dual.Pair.RobertSargos)
     (ty : Dual.ExponentPair (18/199) (593/796))
@@ -186,7 +196,8 @@ run_cmd do
       ``GaussCircle.SmallH.full_pair, ``GaussCircle.Envelope.Spatial.proposition_two,
       ``GaussCircle.Dual.Pair.stationary_legendre, ``GaussCircle.Dual.Pair.stationaryPoint_phase_normalized,
       ``GaussCircle.Dual.MonomialSpacing.Bx_eps, ``GaussCircle.Dual.Pair.second_band, ``GaussCircle.Dual.Pair.shortExtra_sum,
-      ``GaussCircle.Dual.Pair.clipped_sieve, ``GaussCircle.Dual.Pair.By_eps,
+      ``GaussCircle.Sieve.Separation.Whitney.assigned, ``GaussCircle.Sieve.Separation.Whitney.partners,
+      ``GaussCircle.Dual.levels_of_caps, ``GaussCircle.Dual.Pair.clipped_sieve, ``GaussCircle.Dual.Pair.By_eps,
       ``GaussCircle.Dual.Pair.High.main_sieve, ``GaussCircle.Dual.Pair.High.return_rows,
       ``GaussCircle.Dual.Pair.High.frequency_bands, ``GaussCircle.Dual.Pair.nonzero_of_bands, ``GaussCircle.Dual.Wang.lemma22_of_prop21, ``GaussCircle.Dual.root_of_exponent,
        ``GaussCircle.Dual.transform_rows, ``GaussCircle.Sieve.lemma6_uniform, ``GaussCircle.Dual.middle_of_sources,
