@@ -1,5 +1,5 @@
-module
-
+-- Use ordinary imports so private dependencies are present for the
+-- project-wide audit below, including the compact Poisson lemma.
 import GaussCircle
 import Lean.Util.CollectAxioms
 
@@ -199,6 +199,17 @@ example : Dual.Pair.RobertSargos ↔ Dual.Pair.Eighth.DistinctBound :=
 #print GaussCircle.Cubic.Fixed.σ
 #print GaussCircle.Cubic.Fixed.q
 #check GaussCircle.radius_of_fixed
+#print GaussCircle.Dual.Wang.EnvelopeInput
+#print GaussCircle.Dual.Wang.CapsAt
+#print GaussCircle.Dual.Wang.CapMoments
+#check GaussCircle.radius_of_localized
+#print axioms GaussCircle.Dual.Wang.CapMoments.bound
+#print axioms GaussCircle.Dual.Wang.CapsAt.levels
+#print axioms GaussCircle.Dual.Wang.five_of_high
+#print axioms GaussCircle.Dual.Wang.prop21_of_fixed
+#print axioms GaussCircle.Dual.Wang.fixed_of_envelope
+#print axioms GaussCircle.Dual.Wang.prop21_of_envelope
+#print axioms GaussCircle.radius_of_localized
 #print axioms GaussCircle.Cubic.Smoothing.invWeight_step
 #print axioms GaussCircle.Cubic.Smoothing.abel_pow
 #print axioms GaussCircle.Cubic.Fixed.of_moment
@@ -410,6 +421,22 @@ example
       Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
   GaussCircle.radius_of_fixed wa levels gm std arcs d12 d8 d10
 
+example
+    (wa : Dual.Wang.EnvelopeInput)
+    (levels : Dual.Longer.ProjectedLevels)
+    (gm : Cubic.Fixed.Estimate)
+    (std : Standard.Estimate)
+    (arcs : Sampling.PointArcs)
+    (d12 : Sampling.UnweightedMoment .twelve)
+    (d8 : Sampling.UnweightedMoment .eight)
+    (third : Sampling.UnweightedThird)
+    (direction : ∃ C : ℝ, 0 < C ∧ Arc.Horizontal.Directional C)
+    (patches : Sampling.EnvelopeInputs) :
+    ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r →
+    |((Set.ncard {z : ℤ × ℤ | (z.1:ℝ)^2 + (z.2:ℝ)^2 ≤ r^2} : ℕ) : ℝ) -
+      Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
+  GaussCircle.radius_of_localized wa levels gm std arcs d12 d8 third direction patches
+
 -- Page 23 divides by the square root of KL after taking the maximum.
 example (q K L t c : ℝ) : Arc.norm q K L t c =
     (Finset.univ.sup' Finset.univ_nonempty (Arc.size q K L t c)) / Real.sqrt (K*L) := rfl
@@ -451,7 +478,43 @@ run_cmd do
       ``GaussCircle.Cubic.Fixed.rescaled_tile, ``GaussCircle.Cubic.Fixed.scaled,
       ``GaussCircle.Cubic.Fixed.gain, ``GaussCircle.Cubic.Fixed.rows,
       ``GaussCircle.Cubic.Fixed.blocks, ``GaussCircle.radius_of_fixed,
-      ``GaussCircle.radius_of_remaining, ``GaussCircle.radius_of_sources] do
+      ``GaussCircle.Dual.Wang.CapMoments.bound, ``GaussCircle.Dual.Wang.CapsAt.levels,
+      ``GaussCircle.Dual.Wang.five_of_high, ``GaussCircle.Dual.Wang.prop21_of_fixed,
+      ``GaussCircle.Dual.Wang.fixed_of_envelope, ``GaussCircle.Dual.Wang.prop21_of_envelope,
+      ``GaussCircle.radius_of_localized, ``GaussCircle.radius_of_remaining, ``GaussCircle.radius_of_sources] do
     for ax in ← Lean.collectAxioms name do
       unless permitted.contains ax do
         throwError "{name} uses the unapproved axiom {ax}"
+
+-- Cover all imported project modules, including declarations outside the
+-- GaussCircle namespace. Also reject a new source file omitted by the root.
+set_option maxHeartbeats 3000000 in
+run_cmd do
+  let env ← Lean.getEnv
+  let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
+  let names := env.header.moduleNames
+  let mut modules : Nat := 0
+  let mut checked : Nat := 0
+  let mut theorems : Nat := 0
+  let mut seen : Lean.NameSet := {}
+  for i in [:names.size] do
+    let m := names[i]!
+    if (`GaussCircle).isPrefixOf m then
+      modules := modules + 1
+      seen := seen.insert m
+      for decl in env.header.moduleData[i]!.constants do
+        if decl.isUnsafe then
+          throwError "Unsafe project declaration {decl.name}"
+        for ax in ← Lean.collectAxioms decl.name do
+          unless permitted.contains ax do
+            throwError "{m} declaration {decl.name} uses the unapproved axiom {ax}"
+        checked := checked + 1
+        if decl.isTheorem then theorems := theorems + 1
+  for path in ← (System.FilePath.mk "GaussCircle").walkDir do
+    if path.extension == some "lean" then
+      let m := String.toName (String.intercalate "." (path.withExtension "").components)
+      unless seen.contains m do
+        throwError "Source module {m} is missing from the root import"
+  unless seen.contains `GaussCircle && theorems != 0 do
+    throwError "Missing project declarations"
+  Lean.logInfo m!"Checked {checked} declarations including {theorems} theorems in {modules} modules."
