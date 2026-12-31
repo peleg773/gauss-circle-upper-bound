@@ -1,6 +1,7 @@
 module
 
 import GaussCircle
+import Lean.Util.CollectAxioms
 
 open GaussCircle
 #print GaussCircle.RadiusBound
@@ -39,3 +40,62 @@ open GaussCircle
 #print axioms GaussCircle.Dual.sixth_rows
 #print GaussCircle.Sieve.LevelEstimate
 #print axioms GaussCircle.Sieve.lemma6_uniform
+#print axioms GaussCircle.Envelope.Terminal.three_halves
+#print axioms GaussCircle.Envelope.Sites.rectangle
+#print axioms GaussCircle.Envelope.Spatial.recurrence
+#print axioms GaussCircle.Envelope.Recurrence.iteration
+#check GaussCircle.Envelope.Spatial.proposition_two
+#print axioms GaussCircle.Envelope.Spatial.proposition_two
+#print axioms GaussCircle.Dual.sixth_scale
+#print axioms GaussCircle.Dual.cubic_scale
+#print axioms GaussCircle.Dual.population
+#print axioms GaussCircle.Dual.lower_width
+#print axioms GaussCircle.Dual.bracket
+#check GaussCircle.Dual.middle
+#print axioms GaussCircle.Dual.middle
+#check GaussCircle.Cubic.spacing_all
+#print axioms GaussCircle.Cubic.spacing_all
+#print axioms GaussCircle.Cubic.dual_spacing
+#print axioms GaussCircle.Cubic.lemma8_of_46
+#print GaussCircle.Dual.MiddleTransform
+#print GaussCircle.Dual.LocalizedLevels
+#print GaussCircle.Sieve.Separation.OuterEstimate
+#print GaussCircle.Dual.ArithmeticPairs
+#print GaussCircle.CubicReduction
+#print GaussCircle.OtherBranches
+#check GaussCircle.radius_of_sources
+#print axioms GaussCircle.SmallH.dualSum_bound
+#print axioms GaussCircle.SmallH.Middle.core_bound
+#print axioms GaussCircle.SmallH.Middle.outside_bound
+#check GaussCircle.SmallH.full_pair
+#print axioms GaussCircle.SmallH.full_pair
+#print axioms GaussCircle.SmallH.small_h
+#print axioms GaussCircle.Sieve.Separation.level_of_separation_eps
+#print axioms GaussCircle.Dual.middle_of_sources
+#print axioms GaussCircle.cubic_of_reduction
+#print axioms GaussCircle.radius_of_sources
+
+-- Check both statements again with the count and exponent written out.
+example : ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r →
+    |((Set.ncard {z : ℤ × ℤ | (z.1:ℝ)^2 + (z.2:ℝ)^2 ≤ r^2} : ℕ) : ℝ) -
+      Real.pi * r^2| ≤ C * r^(2/3 + ε) :=
+  GaussCircle.classical_radius
+
+example (transform : Dual.MiddleTransform) (levels : Dual.LocalizedLevels)
+    (pairs : Dual.ArithmeticPairs) (cubic : CubicReduction) (rest : OtherBranches) :
+    ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r →
+    |((Set.ncard {z : ℤ × ℤ | (z.1:ℝ)^2 + (z.2:ℝ)^2 ≤ r^2} : ℕ) : ℝ) -
+      Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
+  GaussCircle.radius_of_sources transform levels pairs cubic rest
+
+-- Fail the audit on added axioms or holes in the main proof paths.
+run_cmd do
+  let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
+  for name in #[``GaussCircle.reciprocal_reduction, ``GaussCircle.classical_radius,
+      ``GaussCircle.SmallH.full_pair, ``GaussCircle.Envelope.Spatial.proposition_two,
+      ``GaussCircle.Sieve.lemma6_uniform, ``GaussCircle.Dual.middle_of_sources,
+      ``GaussCircle.Cubic.spacing_all, ``GaussCircle.Cubic.dual_spacing,
+      ``GaussCircle.radius_of_remaining, ``GaussCircle.radius_of_sources] do
+    for ax in ← Lean.collectAxioms name do
+      unless permitted.contains ax do
+        throwError "{name} uses the unapproved axiom {ax}"

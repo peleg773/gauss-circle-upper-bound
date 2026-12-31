@@ -1,5 +1,5 @@
 module
 
-public import GaussCircle.Remaining
+public import GaussCircle.Sources
 public import GaussCircle.Phases
-public import GaussCircle.Dual.Sieve
+public import GaussCircle.EnvelopeAssembly

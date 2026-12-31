@@ -26,8 +26,15 @@ The equivalent exponent in $T$ is $13/42+\varepsilon$. The boundary is included.
 
 ```lean
 theorem reciprocal_reduction : ReciprocalReduction
-theorem radius_of_remaining (est : RemainingEstimates) : RadiusBound
+theorem radius_of_sources
+    (transform : Dual.MiddleTransform)
+    (levels : Dual.LocalizedLevels)
+    (pairs : Dual.ArithmeticPairs)
+    (cubic : CubicReduction)
+    (rest : OtherBranches) : RadiusBound
 ```
+
+[Sources.lean](GaussCircle/Sources.lean) combines the small-harmonic proof, the sieve and cubic reductions, and the exponent checks. Its five arguments are open mathematical obligations. See [what is open](#what-is-open) below.
 
 The reduction starts with the Cartesian lattice count, derives the divisor formula for each circle and splits the resulting hyperbola into the four sawtooth sums. Dyadic Fejér majorants and partial summation give a uniform estimate for all real squared radii $T \ge 4$, including integers. [Prefix.lean](GaussCircle/Prefix.lean) proves that these sums use exactly the phases, integer sites and prefix normalization of (1). The [recovery code](GaussCircle/Recovery/PROVENANCE.md) is adapted from Marcin Bartosiak's Apache-2.0 Lean development.
 
@@ -46,23 +53,37 @@ This uses a cutoff of $1/3$ in squared radius and the second derivative estimate
 | Draft | What Lean verifies |
 | --- | --- |
 | §2.1 and Lemma 7 | [Freezing identity, inverse change of coordinates and exact saddle remainder](GaussCircle/Phases.lean) |
+| §§2–5 | [Terminal moment inequalities](GaussCircle/Envelope.lean), [exceptional sets and iteration](GaussCircle/DescentIteration.lean), [restoring discarded rays](GaussCircle/DescentRays.lean) and [Proposition 2 conditional on the localized, terminal and ray estimates](GaussCircle/EnvelopeAssembly.lean) |
 | §5.5 | [Both sets of grid cutoffs and the exceptional-slope inequalities](GaussCircle/Moment.lean) |
+| §6, (37)–(41) | [Truncated moments](GaussCircle/SeparationMoment.lean), [products](GaussCircle/SeparationProducts.lean), [Whitney expansion](GaussCircle/SeparationWhitney.lean) and [the level estimate (36) conditional on the outer and separation bounds](GaussCircle/Separation.lean) |
 | §6 | [Box smoothing](GaussCircle/ConvolutionBox.lean), [ordered-pair overlaps and Cauchy–Schwarz](GaussCircle/Convolution.lean), [layer integration](GaussCircle/LayerCake.lean) and [the uniform implication (36) ⇒ (35)](GaussCircle/DiscreteSieve.lean) |
-| §7.2 | [Second and third derivative estimates for the actual reciprocal sums](GaussCircle/SmallH.lean) and [application of (36) to clipped dual rows given the arithmetic pair count](GaussCircle/Dual/Sieve.lean) |
+| §7.2, small harmonics | [Unconditional exponent pair bound](GaussCircle/SmallHBound.lean) from [central windows](GaussCircle/SmallHCore.lean) and [the nonstationary complement](GaussCircle/Outside.lean), valid for the original sums and every prefix |
+| §7.2, two-interval application | [Integer lengths](GaussCircle/Dual/Lengths.lean), [site counts and widths](GaussCircle/Dual/Population.lean), [the three sieve powers](GaussCircle/Dual/Exponents.lean), [weighted rows](GaussCircle/Dual/Middle.lean) and [the block estimate given three source hypotheses](GaussCircle/Dual/Transfer.lean) |
 | §§7.2–7.3 | [Cubic and degree-six Taylor remainders](GaussCircle/Dual/Taylor.lean), [shift averaging and common prefixes](GaussCircle/Dual/Rows.lean), [centering the periodic coordinates and projecting the pair tests](GaussCircle/Dual/Coefficients.lean) |
+| §7.3, Lemma 8 | [Inversion of (45)](GaussCircle/CubicInversion.lean), [exponential sum estimate](GaussCircle/CubicExponentPair.lean), [rounding discrepancy](GaussCircle/CubicDiscrepancy.lean), [ordered-pair count for the dual sites](GaussCircle/CubicDual.lean) and [Lemma 8 conditional on (46)](GaussCircle/CubicEstimate.lean) |
 | §§7.4–7.6 | [Dependence on the denominator scale and simplification of the three moment powers](GaussCircle/Sampling.lean) |
 
 ### What is open
 
-[Remaining.lean](GaussCircle/Remaining.lean) restricts the required estimates to the integer blocks retained in the disk reduction. The second and third derivative tests already prove the target estimate outside the simultaneous inequalities
+[Remaining.lean](GaussCircle/Remaining.lean) restricts the required estimates to the integer blocks retained in the disk reduction. The derivative estimates and the small-harmonic argument prove the target estimate outside the simultaneous inequalities
 
 ```math
-p > 13/21, \qquad p+3m > 13/7, \qquad h > 2/63.
+p > 13/21, \qquad p+3m > 13/7, \qquad h > 1/12.
 ```
 
-Inside this region, `RemainingEstimates` asks for uniform estimates on the actual sums in the eligible [branches](GaussCircle/Coverage.lean) at powers at most $13/42$. The stronger [original formulation](GaussCircle/Reduction.lean) asks for all eleven estimates. Neither hypothesis has been proved.
+Within this range, the more detailed theorem `radius_of_sources` uses the following inputs.
 
-In particular, the local tenth moment, the level estimate (36), the full pair counts and the applications of the external analytic results still require proof. The [dual sum code](GaussCircle/Dual/PROVENANCE.md) includes adapted Apache-2.0 material from Bartosiak. It starts after the van der Corput transformation. The smoothing step uses smaller fixed boxes so that a direct lower bound on the real part of each Fourier multiplier suffices.
+| Open input | What it asks for |
+| --- | --- |
+| [`Dual.MiddleTransform`](GaussCircle/Dual/Transfer.lean) | The van der Corput transformation with removal of the stationary amplitude in the two-interval range |
+| [`Dual.LocalizedLevels`](GaussCircle/Dual/Transfer.lean) | The localized outer estimate (37) including a Whitney assignment with the required counts and separation estimates (39) and (41) |
+| [`Dual.ArithmeticPairs`](GaussCircle/Dual/Transfer.lean) | The §7.2 ordered-pair bound for the fourth, fifth and sixth coefficients |
+| [`CubicReduction`](GaussCircle/Sources.lean) | The reduction to (46), including the cubic moment and sieve argument. The subsequent cubic pair count is proved |
+| [`OtherBranches`](GaussCircle/Sources.lean) | The dual exponent pair and Wang ranges, the high exponent pair, the standard lengths and the three sampled moments. This includes the analytic inputs to Proposition 2 and applications of the cited estimates |
+
+The shorter implication `radius_of_remaining` uses the corresponding sum bounds directly. The [original formulation](GaussCircle/Reduction.lean) asks for all eleven [branch estimates](GaussCircle/Coverage.lean). Neither implication proves the proposed exponent unconditionally.
+
+The [dual sum code](GaussCircle/Dual/PROVENANCE.md) includes adapted Apache-2.0 material from Bartosiak. In §6 the smoothing proof uses smaller fixed boxes so that a lower bound on the real part of each Fourier multiplier suffices. In Lemma 8 the spacing argument uses a Fejér kernel and retains a factor $1+\log T$ that is absorbed in the allowed loss.
 
 ### Reproduce
 
@@ -75,7 +96,7 @@ lake env lean Audit.lean
 LEAN_NUM_THREADS=1 lake env leanchecker GaussCircle
 ```
 
-[Audit.lean](Audit.lean) prints the inputs, target, theorem type, and axiom dependencies. The checked declarations use only standard Lean axioms. A theorem argument such as `RemainingEstimates` will not appear as an axiom. The last command is an additional kernel replay. Limit concurrency on memory-constrained hosts. In PowerShell set `$env:LEAN_NUM_THREADS=1` before running `lake env leanchecker GaussCircle`.
+[Audit.lean](Audit.lean) prints the inputs, target, theorem type and axiom dependencies. It checks the two radius statements with the lattice count written out and rejects extra axioms on the principal proof paths. The checked declarations use only standard Lean axioms. A theorem argument such as `RemainingEstimates` will not appear as an axiom. The last command is an additional kernel replay. Limit concurrency on memory-constrained hosts. In PowerShell set `$env:LEAN_NUM_THREADS=1` before running `lake env leanchecker GaussCircle`.
 
 ## Related work
 
