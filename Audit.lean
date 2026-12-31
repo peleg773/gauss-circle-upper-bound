@@ -193,6 +193,22 @@ example : Dual.Pair.RobertSargos ↔ Dual.Pair.Eighth.DistinctBound :=
 #check GaussCircle.Sampling.third_iff_unweighted
 #check GaussCircle.radius_of_unweighted
 #check GaussCircle.radius_of_unweighted_patches
+#print GaussCircle.Cubic.Fixed.Estimate
+#print GaussCircle.Cubic.Fixed.plain
+#print GaussCircle.Cubic.Fixed.tile
+#print GaussCircle.Cubic.Fixed.σ
+#print GaussCircle.Cubic.Fixed.q
+#check GaussCircle.radius_of_fixed
+#print axioms GaussCircle.Cubic.Smoothing.invWeight_step
+#print axioms GaussCircle.Cubic.Smoothing.abel_pow
+#print axioms GaussCircle.Cubic.Fixed.of_moment
+#print axioms GaussCircle.Cubic.Fixed.margin
+#print axioms GaussCircle.Cubic.Fixed.rescaled_tile
+#print axioms GaussCircle.Cubic.Fixed.scaled
+#print axioms GaussCircle.Cubic.Fixed.gain
+#print axioms GaussCircle.Cubic.Fixed.rows
+#print axioms GaussCircle.Cubic.Fixed.blocks
+#print axioms GaussCircle.radius_of_fixed
 #print axioms GaussCircle.Dual.Pair.High.plain_y
 #print axioms GaussCircle.Dual.Pair.High.plain_band
 #print axioms GaussCircle.Dual.Longer.dyads
@@ -380,6 +396,20 @@ example
       Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
   GaussCircle.radius_of_unweighted_patches wa levels gm std arcs d12 d8 third direction patches
 
+example
+    (wa : Dual.Wang.Proposition21)
+    (levels : Dual.Longer.ProjectedLevels)
+    (gm : Cubic.Fixed.Estimate)
+    (std : Standard.Estimate)
+    (arcs : Sampling.PointArcs)
+    (d12 : Sampling.UnweightedMoment .twelve)
+    (d8 : Sampling.UnweightedMoment .eight)
+    (d10 : Sampling.UnweightedMoment .ten) :
+    ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r →
+    |((Set.ncard {z : ℤ × ℤ | (z.1:ℝ)^2 + (z.2:ℝ)^2 ≤ r^2} : ℕ) : ℝ) -
+      Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
+  GaussCircle.radius_of_fixed wa levels gm std arcs d12 d8 d10
+
 -- Page 23 divides by the square root of KL after taking the maximum.
 example (q K L t c : ℝ) : Arc.norm q K L t c =
     (Finset.univ.sup' Finset.univ_nonempty (Arc.size q K L t c)) / Real.sqrt (K*L) := rfl
@@ -416,7 +446,12 @@ run_cmd do
       ``GaussCircle.Arc.abel_section, ``GaussCircle.Arc.peak_le_zero_mask,
       ``GaussCircle.Arc.norm_le_unweighted, ``GaussCircle.Sampling.moment_iff_unweighted,
       ``GaussCircle.Sampling.third_iff_unweighted, ``GaussCircle.radius_of_unweighted,
-      ``GaussCircle.radius_of_unweighted_patches, ``GaussCircle.radius_of_remaining, ``GaussCircle.radius_of_sources] do
+      ``GaussCircle.radius_of_unweighted_patches, ``GaussCircle.Cubic.Smoothing.invWeight_step, ``GaussCircle.Cubic.Smoothing.abel_pow,
+      ``GaussCircle.Cubic.Fixed.of_moment, ``GaussCircle.Cubic.Fixed.margin,
+      ``GaussCircle.Cubic.Fixed.rescaled_tile, ``GaussCircle.Cubic.Fixed.scaled,
+      ``GaussCircle.Cubic.Fixed.gain, ``GaussCircle.Cubic.Fixed.rows,
+      ``GaussCircle.Cubic.Fixed.blocks, ``GaussCircle.radius_of_fixed,
+      ``GaussCircle.radius_of_remaining, ``GaussCircle.radius_of_sources] do
     for ax in ← Lean.collectAxioms name do
       unless permitted.contains ax do
         throwError "{name} uses the unapproved axiom {ax}"

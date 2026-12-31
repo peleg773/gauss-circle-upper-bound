@@ -25,10 +25,12 @@ theorem middle_count (pairs : Dual.FifthPairs) : Dual.ArithmeticPairs := by
   obtain ⟨hl,hu,hm⟩ := hr
   exact hs T hT b H hh (by linarith) hu (by unfold h; linarith) ω
 
-theorem cubic_of_moment (gm : Cubic.Moment) :
-    ∀ ε : ℝ, 0 < ε → ∃ D : ℝ, 0 < D ∧ ∀ T : ℝ, 4 ≤ T →
-      ∀ (b : Block T) (H : ℕ), b.H = H → 9/14 ≤ b.p → 1/2 - 9*b.p/56 ≤ b.m → b.m ≤ m₀ b.p →
-        b.S ≤ D*T^(θ+ε) := by
+def CubicRange : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ D : ℝ, 0 < D ∧ ∀ T : ℝ, 4 ≤ T →
+    ∀ (b : Block T) (H : ℕ), b.H = H → 9/14 ≤ b.p → 1/2 - 9*b.p/56 ≤ b.m → b.m ≤ m₀ b.p →
+      b.S ≤ D*T^(θ+ε)
+
+theorem cubic_of_moment (gm : Cubic.Moment) : CubicRange := by
   intro ε hε
   obtain ⟨A,ha,hs⟩ := Cubic.rows gm hε
   refine ⟨52428800000+1568*A,by positivity,?_⟩
@@ -62,15 +64,18 @@ theorem small_m_of_pair (ty : Dual.RootPair (18/199) (593/796)) : SmallMEstimate
 
 /-- The extended Lemma 8 covers the same range. The condition h > 1/12
 puts m above the diagonal threshold even at the largest p. -/
-theorem small_m_of_cubic (gm : Cubic.Moment) : SmallMEstimate := by
+theorem small_m_of_range (gm : CubicRange) : SmallMEstimate := by
   intro ε hε
-  obtain ⟨D,hd,hD⟩ := cubic_of_moment gm ε hε
+  obtain ⟨D,hd,hD⟩ := gm ε hε
   refine ⟨D,hd,?_⟩
   intro T ht b H hh hr lo ml
   have hi := (b.parameters ht).2.1
   have large := hr.2.2
   unfold h at large
   exact hD T ht b H hh lo (by linarith) (by unfold m₀ θ; linarith)
+
+theorem small_m_of_cubic (gm : Cubic.Moment) : SmallMEstimate :=
+  small_m_of_range (cubic_of_moment gm)
 
 def LowEstimate : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ T : ℝ, 4 ≤ T →
@@ -88,12 +93,12 @@ def RangeEstimate (P : ℝ → ℝ → Prop) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ T : ℝ, 4 ≤ T →
     ∀ (b : Block T) (H : ℕ), b.H = H → P b.p b.m → b.S ≤ C*T^(θ+ε)
 
-theorem retained_of_sieves
+theorem retained_of_cubic_range
     (low : LowEstimate)
     (wang : RangeEstimate Dual.Wang.Range)
     (middle : RangeEstimate Dual.middleRange)
     (high : SmallMEstimate)
-    (gm : Cubic.Moment)
+    (gm : CubicRange)
     (std : Standard.Estimate)
     (sampled : SampleEstimate) : Prefix.RetainedEstimate θ := by
   intro ε hε
@@ -101,7 +106,7 @@ theorem retained_of_sieves
   obtain ⟨B,hb',hB⟩ := wang ε hε
   obtain ⟨C,hc,hC⟩ := middle ε hε
   obtain ⟨D,hd,hD⟩ := high ε hε
-  obtain ⟨E,he,hE⟩ := cubic_of_moment gm ε hε
+  obtain ⟨E,he,hE⟩ := gm ε hε
   obtain ⟨F,hf,hF⟩ := Standard.bound std ε hε
   obtain ⟨G,hg,hG⟩ := sampled ε hε
   let K := 100000000000+A+B+C+D+E+F+G
@@ -137,6 +142,16 @@ theorem retained_of_sieves
       (hG T hT b d.H hH ⟨lo,hi,ml,mh,hr.2.2,h₀,hs.1,hs.2⟩)
   · exact (outside_remaining b hT hr).trans (mul_le_mul (by unfold K; linarith)
       (Real.rpow_le_rpow_of_exponent_le ht (by linarith)) (by positivity) hk.le)
+
+theorem retained_of_sieves
+    (low : LowEstimate)
+    (wang : RangeEstimate Dual.Wang.Range)
+    (middle : RangeEstimate Dual.middleRange)
+    (high : SmallMEstimate)
+    (gm : Cubic.Moment)
+    (std : Standard.Estimate)
+    (sampled : SampleEstimate) : Prefix.RetainedEstimate θ := by
+  exact retained_of_cubic_range low wang middle high (cubic_of_moment gm) std sampled
 
 theorem retained_of_ranges
     (low : LowEstimate)

@@ -99,19 +99,25 @@ private theorem cover (hj : 0 < J) (y : Point) (hy : y ∈ window D) :
   · exact h₁'.2
   · exact hu
 
+theorem window_of_tiles {q B : ℝ} {b : Fin J → ℂ} (hj : 0 < J)
+    (hd : 0 < D) (hq : 0 < q) (hB : 0 ≤ B)
+    (localBound : ∀ z : Point, (∫ y in Icc z (z+sides J τ), ‖weyl J b y‖ ^ q) ≤ B) :
+    (∫ y in window D, ‖weyl J b y‖ ^ q) ≤ 4*(2*D*(J:ℝ)^τ+1) * B := by
+  let A := fun i => Icc (corner J D τ i) (corner J D τ i + sides J τ)
+  have hc : ((tiles J D τ).card:ℝ) ≤ 4*(2*D*(J:ℝ)^τ+1) := by
+    norm_num [tiles]
+    linarith [Nat.floor_le (by positivity : 0 ≤ 2*D*(J:ℝ)^τ)]
+  exact (cover_integral (tiles J D τ) A measurableSet_Icc (fun _ => isCompact_Icc)
+    (cover hj) (continuous_moment b hq)
+    (fun _ => by positivity) (fun _ => localBound _)).trans
+      (mul_le_mul_of_nonneg_right hc hB)
+
 theorem window_moment (gm : MomentAt τ η K) (hk : 1 ≤ K) (hj : 0 < J)
     (ht : τ ≤ 2) (hd : 0 < D) {q : ℝ} (hq : 12-2*τ ≤ q)
     {b : Fin J → ℂ} (hb : ∀ k, ‖b k‖ ≤ 1) :
     (∫ y in window D, ‖weyl J b y‖ ^ q) ≤
       4*(2*D*(J:ℝ)^τ+1) * (K*(J:ℝ)^(q-6+η)) := by
   have hK := zero_le_one.trans hk
-  let A := fun i => Icc (corner J D τ i) (corner J D τ i + sides J τ)
-  have hc : ((tiles J D τ).card:ℝ) ≤ 4*(2*D*(J:ℝ)^τ+1) := by
-    norm_num [tiles]
-    linarith [Nat.floor_le (by positivity : 0 ≤ 2*D*(J:ℝ)^τ)]
-  exact (cover_integral (tiles J D τ) A measurableSet_Icc (fun _ => isCompact_Icc)
-    (cover hj) (continuous_moment b (show 0 < q by linarith))
-    (fun _ => by positivity) (fun _ => local_moment gm hj ht hq hb _)).trans
-      (mul_le_mul_of_nonneg_right hc (by positivity))
+  exact window_of_tiles hj hd (by linarith) (by positivity) (local_moment gm hj ht hq hb)
 
 end GaussCircle.Cubic.Smoothing

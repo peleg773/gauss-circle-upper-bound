@@ -64,6 +64,8 @@ The intermediate results show which changes remove which hypotheses.
 
 [Unweighted.lean](GaussCircle/Unweighted.lean) gives an equivalent version of the last three inputs at the physical scale $W$. In `radius_of_unweighted` each requires only the sum with all coefficients equal to one. [UnweightedPatch.lean](GaussCircle/UnweightedPatch.lean) proves the same equivalence for the third transformation, with the same controlling patch and symbol. The number of open estimates is unchanged.
 
+[Fixed.lean](GaussCircle/Fixed.lean) gives a further simplification of the eight-input version. `radius_of_fixed` uses the three unweighted maximal moments above and replaces the family of cubic moments by [one unweighted estimate](#a-single-cubic-moment-in-73). This last step uses the slack in Lemma 8.
+
 The reduction starts with the Cartesian lattice count, derives the divisor formula for each circle and splits the resulting hyperbola into the four sawtooth sums. Dyadic Fejér majorants and partial summation give a uniform estimate for all real squared radii $T \ge 4$, including integers. [Prefix.lean](GaussCircle/Prefix.lean) proves that these sums use exactly the phases, integer sites and prefix normalization of (1). The [recovery code](GaussCircle/Recovery/PROVENANCE.md) is adapted from Marcin Bartosiak's Apache-2.0 Lean development.
 
 [Disk.lean](GaussCircle/Disk.lean) defines the closed disk, proves its finiteness, proves the equivalence of the two radius normalizations and encodes the four reciprocal phases and all interval cuts in (1). [Parameters.lean](GaussCircle/Parameters.lean), [Bounds.lean](GaussCircle/Bounds.lean) and [Coverage.lean](GaussCircle/Coverage.lean) check the exponents and the case split in §7 over the reals, including the endpoints. For the rational term in Lemma 8 the code uses a direct uniform upper bound of 1/1000.
@@ -136,6 +138,26 @@ For the eight-input variant, [LongLength.lean](GaussCircle/Dual/LongLength.lean)
 The new length decreases the tolerances in the pair count. For a fixed shift, [monotonicity](GaussCircle/Dual/PlainOrdinate.lean) bounds the number of admissible frequencies in the second pair. This gives $B_y\ll r^2 V^3$. The [two new comparisons](GaussCircle/Dual/LongSavings.lean) are $r^2 V^3\ll ZK$ and $r^2 V^2\ll Hr$. Substitution into the [high-band estimate](GaussCircle/Dual/PlainBand.lean) gives a uniform bound, and [summing the bands](GaussCircle/Dual/LongSum.lean) costs a logarithm. If the Fourier cutoff is less than two, a [direct count of integers](GaussCircle/Dual/TinyCutoff.lean) replaces the Fourier expansion. Lean combines both cases on [each displacement scale](GaussCircle/Dual/LongDyad.lean).
 
 The longer length increases the sixth-coordinate width factor. [LongPrices.lean](GaussCircle/Dual/LongPrices.lean) verifies the resulting powers. The leading term in the two-interval bound stays unchanged. [LongProjection.lean](GaussCircle/Dual/LongProjection.lean) states the projection input at the new lengths and [LongTransfer.lean](GaussCircle/Dual/LongTransfer.lean) applies the two sieves there. This argument leaves the original Robert–Sargos theorem open in Lean.
+
+### A single cubic moment in §7.3
+
+The alternative [cubic input](GaussCircle/CubicPlain.lean) asks for one constant $K\ge 1$ such that, for every positive integer $J$ and every translate $B$ of the box $[0,1]^2\times[0,J^{-27/20}]$,
+
+```math
+\int_B \left|\sum_{j=1}^{J} e(jx_1+j^2 x_2+j^3 x_3)\right|^{93/10}\,dx
+\le K J^{10/3},\qquad e(u)=\exp(2\pi i u).
+```
+
+This estimate remains open in Lean. The theorem `Cubic.Fixed.of_moment` derives it from the draft's Guth–Maldague input at $\sigma=27/20$ with loss $1/30$. The change in the [inverse smoothing multiplier](GaussCircle/CubicMultiplier.lean) is at most $4/J$ per step. [Abel summation and Jensen's inequality](GaussCircle/CubicAbel.lean) reduce its contribution to an average of ordinary prefix moments. For a prefix of length $j\le J$, the corresponding box at length $j$ contains the original one. This proves the [transfer to every rescaled prefix](GaussCircle/CubicFixedWindow.lean).
+
+With $x=3p/4-m$ and $\lambda=2p-3m$, the [cost in the exponent](GaussCircle/CubicFixedScale.lean) before taking the moment root is $\max(27x/20-\lambda,0)+x/30$. Lean checks
+
+```math
+\max(27x/20-\lambda,0)+x/30-47p/28+2m+1/6000
+\le (13/42-p/2)\,93/10.
+```
+
+This holds throughout $9/14\le p\le29/42$ and $m\le m_0(p)$. The [pair bound](GaussCircle/CubicFixedBound.lean) uses $1/6000$ to absorb its logarithm. Together with the lower bound $m\ge 1/2-9p/56$ needed for the count, this gives the [row estimate](GaussCircle/CubicFixedRows.lean) at $T^{13/42}$ assuming just the displayed integral estimate.
 
 ### Other analytic steps
 

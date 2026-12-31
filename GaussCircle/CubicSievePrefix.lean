@@ -20,17 +20,17 @@ variable {T p m N : ℝ} {H : ℕ}
 
 /-- Prefix form of the cubic sieve. Its only moment assumption is the
 integral over the expanded window, furnished by scaled_moment. -/
-theorem prefix_of_moment (ht : 1 ≤ T) (lo : 9/14 ≤ p) (hi : p ≤ 29/42)
-    (ml : 1/2 - 9*p/56 ≤ m) (mh : m ≤ m₀ p) (hh : (H:ℝ) = T^(h p m))
+theorem prefix_rescaled {q : ℝ} (hq : 2 ≤ q) (ht : 1 ≤ T) (lo : 9/14 ≤ p)
+    (mh : m ≤ m₀ p) (hh : (H:ℝ) = T^(h p m))
     (R : Dual.Rectangle T (T^p) (T^(p-m)) H) (ω : ℝ) (hn : 0 < N)
     (moment : let J := Dual.cubicLength T p m
-      ∀ b : Fin J → ℂ, (∀ k, ‖b k‖ ≤ 1) →
-        (∫ y in window (radiusConstant*T^(-lam p m)), ‖weyl J b y‖ ^ qStar p m) ≤
-          boxVol J * N * (J:ℝ)^(qStar p m)) :
+      ∀ j : ℕ, j ∈ Icc 1 J →
+        (∫ y in window (radiusConstant*T^(-lam p m)), ‖weyl J (Smoothing.rescale J (Dual.prefixWeight J j)) y‖ ^ q) ≤
+          boxVol J * N * (J:ℝ)^q) :
     let J := Dual.cubicLength T p m
     let Ω := Dual.sites H (Dual.band (T^(p-m)))
     Dual.PrefixBound .three T ω Ω J
-      (10*J*(H*T^(p-m))*(N*pairRatio T p m)^(1/qStar p m)) := by
+      (10*J*(H*T^(p-m))*(N*pairRatio T p m)^(1/q)) := by
   intro J Ω j hj d hd
   let P (s t : Ω) := dualTest (1/(J:ℝ)^2) (1/(J:ℝ)^3)
     (Dual.coeffs T ω s.val) (Dual.coeffs T ω t.val)
@@ -56,15 +56,31 @@ theorem prefix_of_moment (ht : 1 ≤ T) (lo : 9/14 ≤ p) (hi : p ≤ 29/42)
       ⟨⟨0,by simp⟩,by simp⟩)
     exact lt_of_lt_of_le (div_pos hp (pow_pos hL 2)) hB
   have hw : IsCompact (window (radiusConstant*T^(-lam p m))) := isCompact_Icc
-  have est := discrete hJ hL hr hn (show 2 ≤ qStar p m by linarith [order_bound lo hi ml mh])
+  have est := discrete_rescaled hJ hL hr hn hq
     x hcard (P := P) (fun _ _ hit => overlap_test hJ hit) hB hw
-    (fun s => box_subset ht lo mh R ω s.property) moment
-    (a := fun s => d s.val) (fun s => hd _ s.property) (Dual.prefix_norm J j)
+    (fun s => box_subset ht lo mh R ω s.property)
+    (a := fun s => d s.val) (fun s => hd _ s.property) (moment j hj)
   have heq : (∑ s : Ω, d s.val * weyl J (Dual.prefixWeight J j) (x s)) =
       ∑ s ∈ Ω, d s * ∑ r ∈ Icc 1 j, osc (Dual.poly .three T ω s r) := by
     simp only [x, weyl_prefix T ω _ (mem_Icc.mp hj).2]
     exact sum_attach Ω (fun s => d s * ∑ r ∈ Icc 1 j, osc (Dual.poly .three T ω s r))
   rwa [heq] at est
+
+theorem prefix_of_moment (ht : 1 ≤ T) (lo : 9/14 ≤ p) (hi : p ≤ 29/42)
+    (ml : 1/2 - 9*p/56 ≤ m) (mh : m ≤ m₀ p) (hh : (H:ℝ) = T^(h p m))
+    (R : Dual.Rectangle T (T^p) (T^(p-m)) H) (ω : ℝ) (hn : 0 < N)
+    (moment : let J := Dual.cubicLength T p m
+      ∀ b : Fin J → ℂ, (∀ k, ‖b k‖ ≤ 1) →
+        (∫ y in window (radiusConstant*T^(-lam p m)), ‖weyl J b y‖ ^ qStar p m) ≤
+          boxVol J * N * (J:ℝ)^(qStar p m)) :
+    let J := Dual.cubicLength T p m
+    let Ω := Dual.sites H (Dual.band (T^(p-m)))
+    Dual.PrefixBound .three T ω Ω J
+      (10*J*(H*T^(p-m))*(N*pairRatio T p m)^(1/qStar p m)) := by
+  apply prefix_rescaled (by linarith [order_bound lo hi ml mh] : 2 ≤ qStar p m)
+    ht lo mh hh R ω hn
+  intro J j _
+  exact moment _ (norm_rescale (Dual.cubic_bounds ht lo mh).1 (Dual.prefix_norm J j))
 
 def variation : ℝ := 1+2*Real.pi*(100^4*1^4)
 

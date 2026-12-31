@@ -63,15 +63,14 @@ theorem continuous_moment {J : ℕ} (b : Fin J → ℂ) {q : ℝ} (hq : 0 < q) :
 /-- The ambient integral is unnormalized. N includes the size of the
 ambient window relative to the smoothing volume and the factor J⁻ᑫ.
 The relation P only has to contain pairs of overlapping boxes. -/
-theorem discrete {ι : Type*} [Fintype ι] {J : ℕ} {L R N q : ℝ}
+theorem discrete_rescaled {ι : Type*} [Fintype ι] {J : ℕ} {L R N q : ℝ}
     (hJ : 0 < J) (hl : 0 < L) (hr : 0 < R) (hn : 0 < N) (hq : 2 ≤ q)
     (x : ι → Point) (hL : (Fintype.card ι : ℝ) ≤ 3*L)
     {P : ι → ι → Prop} (hp : ∀ i j, (box J (x i) ∩ box J (x j)).Nonempty → P i j)
     (hR : (Sieve.pairCount P : ℝ) / L^2 ≤ R)
     {W : Set Point} (hw : IsCompact W) (incl : ∀ i, box J (x i) ⊆ W)
-    (moment : ∀ b : Fin J → ℂ, (∀ k, ‖b k‖ ≤ 1) →
-      (∫ y in W, ‖weyl J b y‖ ^ q) ≤ boxVol J * N * (J : ℝ)^q)
-    {a : ι → ℂ} (ha : ∀ j, ‖a j‖ ≤ 1) {b : Fin J → ℂ} (hb : ∀ k, ‖b k‖ ≤ 1) :
+    {a : ι → ℂ} (ha : ∀ j, ‖a j‖ ≤ 1) {b : Fin J → ℂ}
+    (moment : (∫ y in W, ‖weyl J (rescale J b) y‖ ^ q) ≤ boxVol J * N * (J : ℝ)^q) :
     ‖∑ j, a j * weyl J b (x j)‖ ≤ 10*J*L*(N*R)^(1/q) := by
   let v := boxVol J
   let μ := volume.restrict W
@@ -102,7 +101,7 @@ theorem discrete {ι : Type*} [Fintype ι] {J : ℕ} {L R N q : ℝ}
     field_simp
   have est := integrated (Sieve.density_nonneg E hv) (fun y => norm_nonneg _)
     ig ig₂ ifq ((Sieve.density_mass hE hv hV).trans_le hL) hd
-    (moment _ (norm_rescale hJ hb)) hq hz hl (by positivity) (by positivity) he
+    moment hq hz hl (by positivity) (by positivity) he
   rw [Sieve.integral_density_mul hE v hf] at est
   have heq (i : ι) : μ.restrict (E i) = volume.restrict (E i) :=
     Measure.restrict_restrict_of_subset (incl i)
@@ -111,5 +110,18 @@ theorem discrete {ι : Type*} [Fintype ι] {J : ℕ} {L R N q : ℝ}
     ((mul_le_mul_of_nonneg_left est (by norm_num : (0:ℝ) ≤ 2)).trans_eq ?_)
   unfold z
   ring
+
+theorem discrete {ι : Type*} [Fintype ι] {J : ℕ} {L R N q : ℝ}
+    (hJ : 0 < J) (hl : 0 < L) (hr : 0 < R) (hn : 0 < N) (hq : 2 ≤ q)
+    (x : ι → Point) (hL : (Fintype.card ι : ℝ) ≤ 3*L)
+    {P : ι → ι → Prop} (hp : ∀ i j, (box J (x i) ∩ box J (x j)).Nonempty → P i j)
+    (hR : (Sieve.pairCount P : ℝ) / L^2 ≤ R)
+    {W : Set Point} (hw : IsCompact W) (incl : ∀ i, box J (x i) ⊆ W)
+    (moment : ∀ b : Fin J → ℂ, (∀ k, ‖b k‖ ≤ 1) →
+      (∫ y in W, ‖weyl J b y‖ ^ q) ≤ boxVol J * N * (J : ℝ)^q)
+    {a : ι → ℂ} (ha : ∀ j, ‖a j‖ ≤ 1) {b : Fin J → ℂ} (hb : ∀ k, ‖b k‖ ≤ 1) :
+    ‖∑ j, a j * weyl J b (x j)‖ ≤ 10*J*L*(N*R)^(1/q) := by
+  exact discrete_rescaled hJ hl hr hn hq x hL hp hR hw incl ha
+    (moment _ (norm_rescale hJ hb))
 
 end GaussCircle.Cubic.Smoothing
