@@ -75,6 +75,12 @@ open GaussCircle
 #print axioms GaussCircle.Dual.Wang.lemma22_of_prop21
 #print GaussCircle.Dual.Wang.Lemma22
 #print GaussCircle.Dual.Wang.Discrete
+#print GaussCircle.Dual.Pair.High.RowTransform
+#print GaussCircle.Dual.Pair.High.Good
+#print GaussCircle.Dual.Pair.High.original
+#print GaussCircle.Dual.Pair.High.term
+#print GaussCircle.Dual.Pair.RobertSargos
+#print GaussCircle.Dual.Pair.reciprocalEighthQuads
 #print GaussCircle.Dual.Pair.FrequencyBands
 #print GaussCircle.Dual.Pair.BandBound
 #print GaussCircle.Dual.Pair.column
@@ -91,6 +97,14 @@ open GaussCircle
 #print axioms GaussCircle.Dual.Pair.stationaryPoint_phase_normalized
 #print axioms GaussCircle.Dual.MonomialSpacing.Bx_rectangle
 #print axioms GaussCircle.Dual.MonomialSpacing.Bx_eps
+#print axioms GaussCircle.Dual.Pair.grid_sieve
+#print axioms GaussCircle.Dual.Pair.scalar_sieve
+#print axioms GaussCircle.Dual.Pair.interval_sieve
+#print axioms GaussCircle.Dual.Pair.clipped_sieve
+#print axioms GaussCircle.Dual.Pair.By_eps
+#print axioms GaussCircle.Dual.Pair.High.main_sieve
+#print axioms GaussCircle.Dual.Pair.High.return_rows
+#print axioms GaussCircle.Dual.Pair.High.frequency_bands
 #print axioms GaussCircle.Dual.Pair.nonzero_of_bands
 #print GaussCircle.Dual.Pair.NonzeroDyads
 #print GaussCircle.Cubic.Moment
@@ -147,7 +161,8 @@ example
     (hb : Dual.ExponentPair (1/100) (14/15))
     (wa : Dual.Wang.Proposition21)
     (levels : Dual.LocalizedLevels)
-    (nz : Dual.Pair.FrequencyBands)
+    (tr : Dual.Pair.High.RowTransform)
+    (rs : Dual.Pair.RobertSargos)
     (ty : Dual.ExponentPair (18/199) (593/796))
     (gm : Cubic.Moment)
     (std : Standard.Estimate)
@@ -158,7 +173,7 @@ example
     ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r →
     |((Set.ncard {z : ℤ × ℤ | (z.1:ℝ)^2 + (z.2:ℝ)^2 ≤ r^2} : ℕ) : ℝ) -
       Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
-  GaussCircle.radius_of_sources hb wa levels nz ty gm std arcs d12 d8 d10
+  GaussCircle.radius_of_sources hb wa levels tr rs ty gm std arcs d12 d8 d10
 
 -- Page 23 divides by the square root of KL after taking the maximum.
 example (q K L t c : ℝ) : Arc.norm q K L t c =
@@ -171,7 +186,9 @@ run_cmd do
       ``GaussCircle.SmallH.full_pair, ``GaussCircle.Envelope.Spatial.proposition_two,
       ``GaussCircle.Dual.Pair.stationary_legendre, ``GaussCircle.Dual.Pair.stationaryPoint_phase_normalized,
       ``GaussCircle.Dual.MonomialSpacing.Bx_eps, ``GaussCircle.Dual.Pair.second_band, ``GaussCircle.Dual.Pair.shortExtra_sum,
-      ``GaussCircle.Dual.Pair.nonzero_of_bands, ``GaussCircle.Dual.Wang.lemma22_of_prop21, ``GaussCircle.Dual.root_of_exponent,
+      ``GaussCircle.Dual.Pair.clipped_sieve, ``GaussCircle.Dual.Pair.By_eps,
+      ``GaussCircle.Dual.Pair.High.main_sieve, ``GaussCircle.Dual.Pair.High.return_rows,
+      ``GaussCircle.Dual.Pair.High.frequency_bands, ``GaussCircle.Dual.Pair.nonzero_of_bands, ``GaussCircle.Dual.Wang.lemma22_of_prop21, ``GaussCircle.Dual.root_of_exponent,
        ``GaussCircle.Dual.transform_rows, ``GaussCircle.Sieve.lemma6_uniform, ``GaussCircle.Dual.middle_of_sources,
       ``GaussCircle.Cubic.spacing_all, ``GaussCircle.Cubic.dual_spacing,
       ``GaussCircle.Sampling.norms_of_moment, ``GaussCircle.Sampling.arcs_of_points, ``GaussCircle.Arc.sampling, ``GaussCircle.Arc.local_of_rectangular, ``GaussCircle.Dual.Pair.zero_count, ``GaussCircle.Cubic.rows46,
