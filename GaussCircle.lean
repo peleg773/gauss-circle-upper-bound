@@ -1,5 +1,5 @@
 module
 
-public import GaussCircle.Reciprocal
+public import GaussCircle.Remaining
 public import GaussCircle.Phases
-public import GaussCircle.Sieve
+public import GaussCircle.Dual.Sieve

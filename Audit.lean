@@ -25,3 +25,17 @@ open GaussCircle
 #print axioms GaussCircle.cutoffs
 #print axioms GaussCircle.coverage
 #print axioms GaussCircle.radius_of_inputs
+#print GaussCircle.Remaining
+#print GaussCircle.RemainingEstimates
+#check GaussCircle.classical_radius
+#check GaussCircle.radius_of_remaining
+#print axioms GaussCircle.SmallH.block_theta
+#print axioms GaussCircle.classical_radius
+#print axioms GaussCircle.outside_remaining
+#print axioms GaussCircle.radius_of_remaining
+#print axioms GaussCircle.Dual.variation
+#print axioms GaussCircle.Dual.rows_of_prefix
+#print axioms GaussCircle.Dual.count_projection
+#print axioms GaussCircle.Dual.sixth_rows
+#print GaussCircle.Sieve.LevelEstimate
+#print axioms GaussCircle.Sieve.lemma6_uniform
