@@ -22,18 +22,25 @@ The equivalent exponent in $T$ is $13/42+\varepsilon$. The boundary is included.
 
 ## Lean 4 verification
 
-[Reciprocal.lean](GaussCircle/Reciprocal.lean) proves the §1 reduction unconditionally. The radius bound **remains conditional** on estimates for the exponential sums in (1).
+[Reciprocal.lean](GaussCircle/Reciprocal.lean) proves the §1 reduction unconditionally. The proposed radius bound **remains conditional**. [Sources.lean](GaussCircle/Sources.lean) lists the inputs in the order used in §7.
 
 ```lean
 theorem reciprocal_reduction : ReciprocalReduction
 theorem radius_of_sources
+    (hb : Dual.RootPair (1/100) (14/15))
+    (wa : Dual.Wang.Lemma22)
     (levels : Dual.LocalizedLevels)
-    (pairs : Dual.ArithmeticPairs)
-    (cubic : CubicReduction)
-    (rest : OtherBranches) : RadiusBound
+    (nz : Dual.Pair.NonzeroDyads)
+    (ty : Dual.RootPair (18/199) (593/796))
+    (gm : Cubic.Moment)
+    (std : Standard.Estimate)
+    (arcs : Sampling.Arcs)
+    (d12 : Sampling.Norms .twelve)
+    (d8 : Sampling.Norms .eight)
+    (d10 : Sampling.Norms .ten) : RadiusBound
 ```
 
-[Sources.lean](GaussCircle/Sources.lean) combines the small-harmonic proof, the sieve and cubic reductions, and the exponent checks. Its four arguments are open mathematical obligations. See [what is open](#what-is-open) below.
+All eleven arguments are open proof obligations. [Branches.lean](GaussCircle/Branches.lean) combines their consequences on the actual harmonic prefixes in the disk reduction. The [table of inputs](#what-is-open) gives their mathematical meaning.
 
 The reduction starts with the Cartesian lattice count, derives the divisor formula for each circle and splits the resulting hyperbola into the four sawtooth sums. Dyadic Fejér majorants and partial summation give a uniform estimate for all real squared radii $T \ge 4$, including integers. [Prefix.lean](GaussCircle/Prefix.lean) proves that these sums use exactly the phases, integer sites and prefix normalization of (1). The [recovery code](GaussCircle/Recovery/PROVENANCE.md) is adapted from Marcin Bartosiak's Apache-2.0 Lean development.
 
@@ -58,10 +65,13 @@ This uses a cutoff of $1/3$ in squared radius and the second derivative estimate
 | §6 | [Box smoothing](GaussCircle/ConvolutionBox.lean), [ordered-pair overlaps and Cauchy–Schwarz](GaussCircle/Convolution.lean), [layer integration](GaussCircle/LayerCake.lean) and [the uniform implication (36) ⇒ (35)](GaussCircle/DiscreteSieve.lean) |
 | §7.2, small harmonics | [Unconditional exponent pair bound](GaussCircle/SmallHBound.lean) from [central windows](GaussCircle/SmallHCore.lean) and [the nonstationary complement](GaussCircle/Outside.lean), valid for the original sums and every prefix |
 | §§7.2–7.3, van der Corput transformation | [Stationary phase on every prefix](GaussCircle/Dual/Stationary.lean), [Abel summation and amplitude removal](GaussCircle/Dual/Amplitude.lean) and [the unconditional transfer to clipped square-root sums](GaussCircle/Dual/Transform.lean) |
-| §7.2, two-interval application | [Integer lengths](GaussCircle/Dual/Lengths.lean), [site counts and widths](GaussCircle/Dual/Population.lean), [the three sieve powers](GaussCircle/Dual/Exponents.lean), [weighted rows](GaussCircle/Dual/Middle.lean) and [the block estimate given two source hypotheses](GaussCircle/Dual/Transfer.lean) |
-| §§7.2–7.3 | [Cubic and degree-six Taylor remainders](GaussCircle/Dual/Taylor.lean), [shift averaging and common prefixes](GaussCircle/Dual/Rows.lean), [centering the periodic coordinates and projecting the pair tests](GaussCircle/Dual/Coefficients.lean) |
-| §7.3, Lemma 8 | [Inversion of (45)](GaussCircle/CubicInversion.lean), [exponential sum estimate](GaussCircle/CubicExponentPair.lean), [rounding discrepancy](GaussCircle/CubicDiscrepancy.lean), [ordered-pair count for the dual sites](GaussCircle/CubicDual.lean) and [Lemma 8 conditional on (46)](GaussCircle/CubicEstimate.lean) |
-| §§7.4–7.6 | [Dependence on the denominator scale and simplification of the three moment powers](GaussCircle/Sampling.lean) |
+| §7.2, arithmetic | [Zero-winding count](GaussCircle/Dual/PairZero.lean), [occupied displacement intervals](GaussCircle/Dual/PairOccupied.lean), [the Fourier cutoff](GaussCircle/Dual/PairCutoff.lean) and [the full count given the large-cutoff estimate](GaussCircle/Dual/PairBound.lean) |
+| §7.2, sieve applications | [Integer lengths](GaussCircle/Dual/Lengths.lean), [site counts and widths](GaussCircle/Dual/Population.lean), [Wang’s width conditions including bounded T](GaussCircle/Dual/Wang.lean), [Wang application](GaussCircle/Dual/WangTransfer.lean) and [two-interval application](GaussCircle/Dual/Transfer.lean) given their source estimates |
+| §§7.2–7.3 | [Both exponent-pair transfers](GaussCircle/Dual/RootPair.lean), [cubic and degree-six Taylor remainders](GaussCircle/Dual/Taylor.lean), [shift averaging and common prefixes](GaussCircle/Dual/Rows.lean), [centering and projecting the pair tests](GaussCircle/Dual/Coefficients.lean) |
+| §7.3, Lemma 8 | [Cubic ordered-pair count](GaussCircle/CubicDual.lean), [uniformity in the interval exponent](GaussCircle/CubicSieveMoment.lean), [sieve and row form of (46)](GaussCircle/CubicSieve.lean) and the target estimate on the original blocks given the critical cubic moment |
+| §7.3, standard lengths | [Choice of length and all six spacing margins](GaussCircle/Standard.lean), [conversion of (5.4) to the target estimate](GaussCircle/StandardBound.lean) |
+| §7.1, sampling | [Maximal prefix norms](GaussCircle/Arc.lean), [coordinate derivatives](GaussCircle/ArcFTC.lean), [local bound for rectangular cells](GaussCircle/ArcRectangle.lean), [Hölder and cell multiplicities](GaussCircle/ArcSampling.lean) |
+| §§7.4–7.6 | [Logarithmic length adjustment](GaussCircle/SampleScales.lean), [the five factors in (42)](GaussCircle/SamplePowers.lean), [choice of moment order](GaussCircle/SampleOrder.lean) and [summation over denominator blocks](GaussCircle/SampleTotal.lean) given the arc and norm estimates |
 
 The Lean transformation uses an error of order $T^{13/42}$, which suffices for Theorem 1. It does not establish the sharper intermediate error on pages 24 and 27. For the normalized width of the saddle window the proof takes the smaller of $M/\sqrt{\rho}$ and $U^{1/4}$. This controls the nonstationary tails and gives bounded Taylor error per frequency. The weight removal chooses a maximizing interval in each row and aligns the complex phases.
 
@@ -73,18 +83,24 @@ The Lean transformation uses an error of order $T^{13/42}$, which suffices for T
 p > 13/21, \qquad p+3m > 13/7, \qquad h > 1/12.
 ```
 
-Within this range, the more detailed theorem `radius_of_sources` uses the following inputs.
+Within this range the conditional theorem uses the following hypotheses. An entry for a cited result means its required specialization still needs a Lean proof. Several hypotheses also include work specific to this manuscript.
 
-| Open input | What it asks for |
+| Open input | Mathematical content |
 | --- | --- |
-| [`Dual.LocalizedLevels`](GaussCircle/Dual/Transfer.lean) | The localized outer estimate (37) including a Whitney assignment with the required counts and separation estimates (39) and (41) |
-| [`Dual.ArithmeticPairs`](GaussCircle/Dual/Transfer.lean) | The §7.2 ordered-pair bound for the fourth, fifth and sixth coefficients |
-| [`CubicReduction`](GaussCircle/Sources.lean) | The reduction to (46), including the cubic moment and sieve argument. The subsequent cubic pair count is proved |
-| [`OtherBranches`](GaussCircle/Sources.lean) | The dual exponent pair and Wang ranges, the high exponent pair, the standard lengths and the three sampled moments. This includes the analytic inputs to Proposition 2 and applications of the cited estimates |
+| [`hb` and `ty`](GaussCircle/Dual/RootPair.lean) | Heath-Brown’s and Trudgian–Yang’s exponent pairs for unweighted, shifted square-root sums on a clipped interval |
+| [`wa`](GaussCircle/Dual/Wang.lean) | Wang’s discrete sieve, Lemma 2.2 in dimension five |
+| [`levels`](GaussCircle/Dual/Transfer.lean) | The localized outer estimate (37) including the Whitney assignment, counts and separation estimates (39) and (41) |
+| [`nz`](GaussCircle/Dual/PairBound.lean) | The large-cutoff Fourier estimate on occupied nonzero-winding intervals in [C, (4.10)–(4.18)], shared by the two sieves |
+| [`gm`](GaussCircle/CubicSieveMoment.lean) | The critical cubic moment [GM, Theorem 2] for each fixed short-interval exponent |
+| [`std`](GaussCircle/StandardBound.lean) | The estimate [C, (5.4)] in the required range of the three standard lengths |
+| [`arcs`](GaussCircle/SampleData.lean) | Reduction to Farey arcs with the specified rectangular cells and bounds on the number of arcs and same-cell pairs |
+| [`d12`, `d8` and `d10`](GaussCircle/SampleData.lean) | Bounds on the actual normalized maximal prefix norms. The tenth moment includes the application of Proposition 2 and the third transformation in Lemma 7 |
+
+The Lean proof of the sampling inequality uses a maximum over all three interval cuts inside the integral. The maximum over the sixteen masks is taken after integration. The divisor is $\sqrt{KL}$, as on page 23. The tenth-moment argument in [EnvelopeAssembly.lean](GaussCircle/EnvelopeAssembly.lean) still needs its local estimates and the passage to these norms.
 
 The shorter implication `radius_of_remaining` uses the corresponding sum bounds directly. The [original formulation](GaussCircle/Reduction.lean) asks for all eleven [branch estimates](GaussCircle/Coverage.lean). Neither implication proves the proposed exponent unconditionally.
 
-The [dual sum code](GaussCircle/Dual/PROVENANCE.md) includes adapted Apache-2.0 material from Bartosiak. In §6 the smoothing proof uses smaller fixed boxes so that a lower bound on the real part of each Fourier multiplier suffices. In Lemma 8 the spacing argument uses a Fejér kernel and retains a factor $1+\log T$ that is absorbed in the allowed loss.
+The [dual sums](GaussCircle/Dual/PROVENANCE.md) and [arithmetic pair count](GaussCircle/Dual/PairProvenance.md) include adapted Apache-2.0 material from Bartosiak. In §6 the smoothing proof uses smaller fixed boxes so that a lower bound on the real part of each Fourier multiplier suffices. In Lemma 8 the spacing argument uses a Fejér kernel and retains a factor $1+\log T$ that is absorbed in the allowed loss.
 
 ### Reproduce
 

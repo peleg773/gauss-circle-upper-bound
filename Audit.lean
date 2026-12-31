@@ -63,9 +63,17 @@ open GaussCircle
 #print axioms GaussCircle.Dual.transform_rows
 #print GaussCircle.Dual.LocalizedLevels
 #print GaussCircle.Sieve.Separation.OuterEstimate
-#print GaussCircle.Dual.ArithmeticPairs
-#print GaussCircle.CubicReduction
-#print GaussCircle.OtherBranches
+#print GaussCircle.Dual.RootPair
+#print GaussCircle.Dual.Wang.Lemma22
+#print GaussCircle.Dual.Wang.Discrete
+#print GaussCircle.Dual.Pair.NonzeroDyads
+#print GaussCircle.Cubic.Moment
+#print GaussCircle.Cubic.MomentAt
+#print GaussCircle.Standard.Estimate
+#print GaussCircle.Sampling.Arcs
+#print GaussCircle.Sampling.Piece
+#print GaussCircle.Sampling.Norms
+#print GaussCircle.Arc.norm
 #check GaussCircle.radius_of_sources
 #print axioms GaussCircle.SmallH.dualSum_bound
 #print axioms GaussCircle.SmallH.Middle.core_bound
@@ -75,7 +83,19 @@ open GaussCircle
 #print axioms GaussCircle.SmallH.small_h
 #print axioms GaussCircle.Sieve.Separation.level_of_separation_eps
 #print axioms GaussCircle.Dual.middle_of_sources
-#print axioms GaussCircle.cubic_of_reduction
+#print axioms GaussCircle.Dual.Pair.zero_count
+#print axioms GaussCircle.Dual.Pair.arithmetic_pairs
+#print axioms GaussCircle.Dual.Wang.of_sources
+#print axioms GaussCircle.Dual.block_of_pair
+#print axioms GaussCircle.Cubic.rows46
+#print axioms GaussCircle.cubic_of_moment
+#print axioms GaussCircle.Standard.admissible
+#print axioms GaussCircle.Standard.bound
+#print axioms GaussCircle.Arc.sampling
+#print axioms GaussCircle.Arc.local_of_rectangular
+#print axioms GaussCircle.Sampling.Piece.bound
+#print axioms GaussCircle.Sampling.contribution
+#print axioms GaussCircle.Sampling.sample_of_inputs
 #print axioms GaussCircle.radius_of_sources
 
 -- Check both statements again with the count and exponent written out.
@@ -84,12 +104,26 @@ example : ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r �
       Real.pi * r^2| ≤ C * r^(2/3 + ε) :=
   GaussCircle.classical_radius
 
-example (levels : Dual.LocalizedLevels)
-    (pairs : Dual.ArithmeticPairs) (cubic : CubicReduction) (rest : OtherBranches) :
+example
+    (hb : Dual.RootPair (1/100) (14/15))
+    (wa : Dual.Wang.Lemma22)
+    (levels : Dual.LocalizedLevels)
+    (nz : Dual.Pair.NonzeroDyads)
+    (ty : Dual.RootPair (18/199) (593/796))
+    (gm : Cubic.Moment)
+    (std : Standard.Estimate)
+    (arcs : Sampling.Arcs)
+    (d12 : Sampling.Norms .twelve)
+    (d8 : Sampling.Norms .eight)
+    (d10 : Sampling.Norms .ten) :
     ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r →
     |((Set.ncard {z : ℤ × ℤ | (z.1:ℝ)^2 + (z.2:ℝ)^2 ≤ r^2} : ℕ) : ℝ) -
       Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
-  GaussCircle.radius_of_sources levels pairs cubic rest
+  GaussCircle.radius_of_sources hb wa levels nz ty gm std arcs d12 d8 d10
+
+-- Page 23 divides by the square root of KL after taking the maximum.
+example (q K L t c : ℝ) : Arc.norm q K L t c =
+    (Finset.univ.sup' Finset.univ_nonempty (Arc.size q K L t c)) / Real.sqrt (K*L) := rfl
 
 -- Fail the audit on added axioms or holes in the main proof paths.
 run_cmd do
@@ -98,6 +132,7 @@ run_cmd do
       ``GaussCircle.SmallH.full_pair, ``GaussCircle.Envelope.Spatial.proposition_two,
       ``GaussCircle.Dual.transform_rows, ``GaussCircle.Sieve.lemma6_uniform, ``GaussCircle.Dual.middle_of_sources,
       ``GaussCircle.Cubic.spacing_all, ``GaussCircle.Cubic.dual_spacing,
+      ``GaussCircle.Arc.sampling, ``GaussCircle.Arc.local_of_rectangular, ``GaussCircle.Dual.Pair.zero_count, ``GaussCircle.Cubic.rows46,
       ``GaussCircle.radius_of_remaining, ``GaussCircle.radius_of_sources] do
     for ax in ← Lean.collectAxioms name do
       unless permitted.contains ax do
