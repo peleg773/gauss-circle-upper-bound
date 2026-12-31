@@ -123,11 +123,12 @@ theorem sum_dyadic_powers (n : ℕ) :
     constructor <;> nlinarith only [one,two,price]
 
 /-- Sum a (4.17) estimate on the actual truncated dyadic Fourier bands.
-    P and L are the coefficients of V and sqrt(V), respectively. -/
-theorem aggregate_columns {Q : ℕ} (big : 2 ≤ Q) (f : ℕ → ℝ) {P L : ℝ} (pp : 0 ≤ P) (lp : 0 ≤ L)
+    P and L are the coefficients of V and sqrt(V). The term g allows
+    a separate estimate on the short bands. -/
+theorem aggregate_columns {Q : ℕ} (big : 2 ≤ Q) (f g : ℕ → ℝ) {P L : ℝ} (pp : 0 ≤ P) (lp : 0 ≤ L)
     (band : ∀ i : ℕ, 2^i < Q →
-        (∑ j ∈ fourierSlice Q i, f j) ≤ P*(2:ℝ)^i+L*√((2:ℝ)^i)) :
-    (∑ j ∈ range (Q-1), f j) ≤ 2*P*(Q:ℝ)+4*L*√(Q:ℝ) := by
+        (∑ j ∈ fourierSlice Q i, f j) ≤ P*(2:ℝ)^i+L*√((2:ℝ)^i)+g i) :
+    (∑ j ∈ range (Q-1), f j) ≤ 2*P*(Q:ℝ)+4*L*√(Q:ℝ) + ∑ i ∈ range (Nat.log 2 (Q-1)+1), g i := by
   classical
   let e := Nat.log 2 (Q-1)
   let I := range (e+1)
@@ -139,14 +140,16 @@ theorem aggregate_columns {Q : ℕ} (big : 2 ≤ Q) (f : ℕ → ℝ) {P L : ℝ
   have top : (2:ℝ)^e ≤ (Q:ℝ) := by exact_mod_cast (show 2^e ≤ Q by omega)
   obtain ⟨s₁,s₂⟩ := sum_dyadic_powers e
   calc _ = ∑ i ∈ I,∑ j ∈ fourierSlice Q i, f j := split.symm
-       _ ≤ ∑ i ∈ I,(P*(2:ℝ)^i+L*√((2:ℝ)^i)) := by
+       _ ≤ ∑ i ∈ I,(P*(2:ℝ)^i+L*√((2:ℝ)^i)+g i) := by
          apply sum_le_sum; intro i hi
          have le : i ≤ e := Nat.le_of_lt_succ (mem_range.mp hi)
          exact band i ((Nat.pow_le_pow_right (by decide : 0<2) le).trans_lt (by omega : 2^e<Q))
-       _ = P*(∑ i ∈ I,(2:ℝ)^i)+L*(∑ i ∈ I,√((2:ℝ)^i)) := by rw [sum_add_distrib,← mul_sum,← mul_sum]
-       _ ≤ P*(2*(Q:ℝ))+L*(4*√(Q:ℝ)) := by
+       _ = P*(∑ i ∈ I,(2:ℝ)^i)+L*(∑ i ∈ I,√((2:ℝ)^i)) + ∑ i ∈ I, g i := by
+         rw [sum_add_distrib,sum_add_distrib,← mul_sum,← mul_sum]
+       _ ≤ P*(2*(Q:ℝ))+L*(4*√(Q:ℝ)) + ∑ i ∈ I, g i := by
+         apply add_le_add_left
          exact add_le_add (mul_le_mul_of_nonneg_left (s₁.trans (by linarith only [top])) pp)
            (mul_le_mul_of_nonneg_left (s₂.trans (by linarith only [Real.sqrt_le_sqrt top])) lp)
-       _ = _ := by ring
+       _ = _ := by unfold I e; ring
 
 end GaussCircle.Dual.Pair

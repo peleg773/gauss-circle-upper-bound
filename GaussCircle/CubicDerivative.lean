@@ -37,7 +37,7 @@ private theorem step_mvt {f g : ℝ → ℝ} (h : ∀ z : ℝ, 0 < z → HasDeri
   push_cast
   simpa using he
 
-private theorem second_mvt {f g h : ℝ → ℝ}
+theorem second_mvt {f g h : ℝ → ℝ}
     (hf : ∀ z : ℝ, 0 < z → HasDerivAt f (g z) z)
     (hg : ∀ z : ℝ, 0 < z → HasDerivAt g (h z) z)
     {i j : ℤ} (hi : 0 < (i:ℝ)) (hij : i ≤ j) :

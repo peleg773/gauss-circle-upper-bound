@@ -83,6 +83,14 @@ open GaussCircle
 #print axioms GaussCircle.Dual.Pair.Oriented.harmonic
 #print axioms GaussCircle.Dual.Pair.dyad_rectangle
 #print axioms GaussCircle.Dual.Pair.dyad_columns
+#print axioms GaussCircle.Dual.Pair.InWindow.curvature_bounds
+#print axioms GaussCircle.Dual.Pair.second_band
+#print axioms GaussCircle.Dual.Pair.shortExtra_sum
+#print axioms GaussCircle.Dual.Pair.include_short
+#print axioms GaussCircle.Dual.Pair.stationary_legendre
+#print axioms GaussCircle.Dual.Pair.stationaryPoint_phase_normalized
+#print axioms GaussCircle.Dual.MonomialSpacing.Bx_rectangle
+#print axioms GaussCircle.Dual.MonomialSpacing.Bx_eps
 #print axioms GaussCircle.Dual.Pair.nonzero_of_bands
 #print GaussCircle.Dual.Pair.NonzeroDyads
 #print GaussCircle.Cubic.Moment
@@ -161,6 +169,8 @@ run_cmd do
   let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
   for name in #[``GaussCircle.reciprocal_reduction, ``GaussCircle.classical_radius,
       ``GaussCircle.SmallH.full_pair, ``GaussCircle.Envelope.Spatial.proposition_two,
+      ``GaussCircle.Dual.Pair.stationary_legendre, ``GaussCircle.Dual.Pair.stationaryPoint_phase_normalized,
+      ``GaussCircle.Dual.MonomialSpacing.Bx_eps, ``GaussCircle.Dual.Pair.second_band, ``GaussCircle.Dual.Pair.shortExtra_sum,
       ``GaussCircle.Dual.Pair.nonzero_of_bands, ``GaussCircle.Dual.Wang.lemma22_of_prop21, ``GaussCircle.Dual.root_of_exponent,
        ``GaussCircle.Dual.transform_rows, ``GaussCircle.Sieve.lemma6_uniform, ``GaussCircle.Dual.middle_of_sources,
       ``GaussCircle.Cubic.spacing_all, ``GaussCircle.Cubic.dual_spacing,

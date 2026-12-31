@@ -15,7 +15,8 @@ adaptations use local namespaces, imports and definitions.
 | PairDyads | R04CGZZDisplacementDyads, R04CGZZOriginalDyadCover | Covered absolute displacements, including both orientations. Derived the positive lower cutoff from the literal fourth and fifth coefficients. |
 | PairEliminate | DiskModel, R04CGZZPairDifferences, R04CGZZNineHalves, R04CGZZFifthRootRatio, R04CGZZEliminatedPhase | Related the fractional powers to the local Taylor coefficients and retained the quadratic error term. |
 | PairInversion | R04CGZZNinthRoot, R04CGZZEliminationPrice, R04CGZZPredictedShift, R04CGZZInverseWindow | Used the first denominator and the inverse harmonic windows at the local scales. |
-| PairFourier | R04CGZZWindowMajorant, R04CGZZFejerColumns, R04CGZZFejerPrice, R04CGZZFourierDyads | Used the existing integer interval count and Fejér kernel modules, with frequencies indexed from zero. |
+| PairCurvature | R04CGZZHarmonicDerivatives | Separated the positive curvature magnitude from the signed derivative and used the local phase. |
+| PairFourier | R04CGZZWindowMajorant, R04CGZZFejerColumns, R04CGZZFejerPrice, R04CGZZFourierDyads | Used the existing integer interval count and Fejér kernel modules, with frequencies indexed from zero. Added a separate term for the direct short-band estimate. |
 
 PairBound follows the dyadic organization of R04CGZZOriginalPairSteps.
 PairOccupied proves the large-cutoff condition using a uniform lower bound on U b.
@@ -24,5 +25,6 @@ follow [C, §4] and the approach of the corresponding R04CGZZOriginal modules.
 The proofs use the local shifted band, a direct bound for the root error
 from the fifth coefficient ratio, explicit constants and a cover by images
 of finite sets including both orientations. The remaining input for this
-count in Sources is FrequencyBands, equation (4.17). No upstream analytical
+count in Sources is FrequencyBands, equation (4.17) restricted to the bands
+where both V r > 1 and V³ r > H. No upstream analytical
 hypotheses are imported.
