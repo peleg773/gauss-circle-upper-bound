@@ -102,6 +102,13 @@ open GaussCircle
 #print GaussCircle.Dual.Wang.Lemma22
 #print GaussCircle.Dual.Wang.Discrete
 #print GaussCircle.Dual.Pair.High.RowTransform
+#print axioms GaussCircle.Dual.Poisson.vanDerCorput_poisson_sharp
+#print axioms GaussCircle.Dual.Poisson.negative_fresnel
+#print axioms GaussCircle.Dual.Pair.High.Good.poisson
+#print axioms GaussCircle.Dual.Pair.High.Good.outer_error
+#print axioms GaussCircle.Dual.Pair.High.Interior.estimate
+#print axioms GaussCircle.Dual.Pair.High.row_transform
+example : GaussCircle.Dual.Pair.High.RowTransform := GaussCircle.Dual.Pair.High.row_transform
 #print GaussCircle.Dual.Pair.High.Good
 #print GaussCircle.Dual.Pair.High.original
 #print GaussCircle.Dual.Pair.High.term
@@ -207,7 +214,6 @@ example
     (hb : Dual.ExponentPair (1/100) (14/15))
     (wa : Dual.Wang.Proposition21)
     (levels : Dual.ProjectedLevels)
-    (tr : Dual.Pair.High.RowTransform)
     (rs : Dual.Pair.RobertSargos)
     (ty : Dual.ExponentPair (18/199) (593/796))
     (gm : Cubic.Moment)
@@ -219,13 +225,12 @@ example
     ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r →
     |((Set.ncard {z : ℤ × ℤ | (z.1:ℝ)^2 + (z.2:ℝ)^2 ≤ r^2} : ℕ) : ℝ) -
       Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
-  GaussCircle.radius_of_sources hb wa levels tr rs ty gm std arcs d12 d8 d10
+  GaussCircle.radius_of_sources hb wa levels rs ty gm std arcs d12 d8 d10
 
 example
     (hb : Dual.ExponentPair (1/100) (14/15))
     (wa : Dual.Wang.Proposition21)
     (levels : Dual.ProjectedLevels)
-    (tr : Dual.Pair.High.RowTransform)
     (rs : Dual.Pair.RobertSargos)
     (ty : Dual.ExponentPair (18/199) (593/796))
     (gm : Cubic.Moment)
@@ -239,7 +244,7 @@ example
     ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r →
     |((Set.ncard {z : ℤ × ℤ | (z.1:ℝ)^2 + (z.2:ℝ)^2 ≤ r^2} : ℕ) : ℝ) -
       Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
-  GaussCircle.radius_of_patches hb wa levels tr rs ty gm std arcs d12 d8 third direction patches
+  GaussCircle.radius_of_patches hb wa levels rs ty gm std arcs d12 d8 third direction patches
 
 -- Page 23 divides by the square root of KL after taking the maximum.
 example (q K L t c : ℝ) : Arc.norm q K L t c =
@@ -257,7 +262,8 @@ run_cmd do
        ``GaussCircle.Sieve.Separation.Whitney.assigned, ``GaussCircle.Sieve.Separation.Whitney.partners,
       ``GaussCircle.Dual.levels_of_caps, ``GaussCircle.Dual.Pair.clipped_sieve, ``GaussCircle.Dual.Pair.By_eps,
       ``GaussCircle.Dual.Pair.High.main_sieve, ``GaussCircle.Dual.Pair.High.return_rows,
-      ``GaussCircle.Dual.Pair.High.frequency_bands, ``GaussCircle.Dual.Pair.nonzero_of_bands, ``GaussCircle.Dual.Wang.lemma22_of_prop21, ``GaussCircle.Dual.root_of_exponent,
+      ``GaussCircle.Dual.Poisson.vanDerCorput_poisson_sharp, ``GaussCircle.Dual.Poisson.negative_fresnel,
+      ``GaussCircle.Dual.Pair.High.row_transform, ``GaussCircle.Dual.Pair.High.frequency_bands, ``GaussCircle.Dual.Pair.nonzero_of_bands, ``GaussCircle.Dual.Wang.lemma22_of_prop21, ``GaussCircle.Dual.root_of_exponent,
        ``GaussCircle.Dual.transform_rows, ``GaussCircle.Sieve.lemma6_uniform, ``GaussCircle.Dual.middle_of_sources,
       ``GaussCircle.Cubic.spacing_all, ``GaussCircle.Cubic.dual_spacing,
       ``GaussCircle.Sampling.norms_of_moment, ``GaussCircle.Sampling.arcs_of_points, ``GaussCircle.Arc.sampling, ``GaussCircle.Arc.local_of_rectangular, ``GaussCircle.Dual.Pair.zero_count, ``GaussCircle.Cubic.rows46,

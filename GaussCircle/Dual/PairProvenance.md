@@ -24,8 +24,10 @@ PairWinding, PairWindow, PairRectangle, PairCover, PairColumns and PairBands
 follow [C, §4] and the approach of the corresponding R04CGZZOriginal modules.
 The proofs use the local shifted band, a direct bound for the root error
 from the fifth coefficient ratio, explicit constants and a cover by images
-of finite sets including both orientations. HighTransfer derives FrequencyBands from a one-row transformation and the
-reciprocal eighth-root estimate of Robert–Sargos. The first spacing count,
+of finite sets including both orientations. HighTransfer applies the
+[proved transformation](HighTransform.lean) and assumes the
+reciprocal eighth-root estimate of Robert–Sargos. For the analytic proofs
+used in the transformation see [Poisson sources](Poisson/PROVENANCE.md). The first spacing count,
 the reduction of the second count, the double large sieve and the interval
 separation are proved locally. No upstream analytical
 hypotheses are imported.

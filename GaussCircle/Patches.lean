@@ -13,7 +13,6 @@ theorem radius_of_patches
     (hb : Dual.ExponentPair (1/100) (14/15))
     (wa : Dual.Wang.Proposition21)
     (levels : Dual.ProjectedLevels)
-    (tr : Dual.Pair.High.RowTransform)
     (rs : Dual.Pair.RobertSargos)
     (ty : Dual.ExponentPair (18/199) (593/796))
     (gm : Cubic.Moment)
@@ -24,7 +23,7 @@ theorem radius_of_patches
     (third : Sampling.ThirdTransform)
     (direction : ∃ C : ℝ, 0 < C ∧ Arc.Horizontal.Directional C)
     (patches : Sampling.EnvelopeInputs) : RadiusBound :=
-  radius_of_sources hb wa levels tr rs ty gm std arcs d12 d8
+  radius_of_sources hb wa levels rs ty gm std arcs d12 d8
     (Sampling.tenth_of_patches third (Sampling.local_of_envelope patches) direction)
 
 end GaussCircle

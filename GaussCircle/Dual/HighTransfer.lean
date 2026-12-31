@@ -1,6 +1,7 @@
 module
 
 public import GaussCircle.Dual.HighEstimate
+public import GaussCircle.Dual.HighTransform
 
 /-! Verify the hypotheses for each retained displacement dyad of §7.2.
 In particular the dual frequency rectangle is short even with the fixed
@@ -17,9 +18,9 @@ theorem short_eventually :
   rw [mul_zero,mul_zero] at h'
   exact Filter.eventually_atTop.1 (h'.eventually (ge_mem_nhds zero_lt_one))
 
-theorem frequency_bands (tr : RowTransform) (rs : RobertSargos) : FrequencyBands := by
+theorem frequency_bands (rs : RobertSargos) : FrequencyBands := by
   intro δ dp
-  obtain ⟨A,ha,est⟩ := band_estimate tr rs dp
+  obtain ⟨A,ha,est⟩ := band_estimate row_transform rs dp
   obtain ⟨L,short⟩ := short_eventually
   refine ⟨A,max 1 L,ha,le_max_left ..,?_⟩
   intro T ht hl b H hh lo hi ml U ρ J v i _ r q _ ru _ qr l lq low high

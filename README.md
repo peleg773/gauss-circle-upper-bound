@@ -30,7 +30,6 @@ theorem radius_of_sources
     (hb : Dual.ExponentPair (1/100) (14/15))
     (wa : Dual.Wang.Proposition21)
     (levels : Dual.ProjectedLevels)
-    (tr : Dual.Pair.High.RowTransform)
     (rs : Dual.Pair.RobertSargos)
     (ty : Dual.ExponentPair (18/199) (593/796))
     (gm : Cubic.Moment)
@@ -41,7 +40,7 @@ theorem radius_of_sources
     (d10 : Sampling.MomentEstimate .ten) : RadiusBound
 ```
 
-All twelve arguments are open proof obligations. [Branches.lean](GaussCircle/Branches.lean) combines their consequences on the actual harmonic prefixes in the disk reduction. The [table of inputs](#what-is-open) gives their mathematical meaning. A second theorem, [`radius_of_patches`](GaussCircle/Patches.lean), replaces the last input by three more specific hypotheses. It has fourteen arguments in total.
+All eleven arguments are open proof obligations. [Branches.lean](GaussCircle/Branches.lean) combines their consequences on the actual harmonic prefixes in the disk reduction. The [table of inputs](#what-is-open) gives their mathematical meaning. A second theorem, [`radius_of_patches`](GaussCircle/Patches.lean), replaces the last input by three more specific hypotheses. It has thirteen arguments in total.
 
 The reduction starts with the Cartesian lattice count, derives the divisor formula for each circle and splits the resulting hyperbola into the four sawtooth sums. Dyadic Fejér majorants and partial summation give a uniform estimate for all real squared radii $T \ge 4$, including integers. [Prefix.lean](GaussCircle/Prefix.lean) proves that these sums use exactly the phases, integer sites and prefix normalization of (1). The [recovery code](GaussCircle/Recovery/PROVENANCE.md) is adapted from Marcin Bartosiak's Apache-2.0 Lean development.
 
@@ -72,6 +71,7 @@ This uses a cutoff of $1/3$ in squared radius and the second derivative estimate
 | §7.2, arithmetic | [Zero-winding count](GaussCircle/Dual/PairZero.lean), [occupied displacement intervals](GaussCircle/Dual/PairOccupied.lean), [the Fourier cutoff](GaussCircle/Dual/PairCutoff.lean) and [aggregation over displacements](GaussCircle/Dual/PairBound.lean) |
 | §7.2, nonzero winding | [Cancellation in (4.7)](GaussCircle/Dual/PairEliminate.lean), [winding range](GaussCircle/Dual/PairWinding.lean), [both integer windows](GaussCircle/Dual/PairWindow.lean), [counting both orientations](GaussCircle/Dual/PairCover.lean), [Fejér majorant](GaussCircle/Dual/PairColumns.lean) and [summation of the bands](GaussCircle/Dual/PairBands.lean) |
 | §7.2, Fourier bands | [Curvature on the winding rectangle](GaussCircle/Dual/PairRatio.lean), [harmonic sums](GaussCircle/Dual/PairHarmonic.lean), [second derivative estimate](GaussCircle/Dual/PairBandSecond.lean), [short bands](GaussCircle/Dual/PairShort.lean), [stationary point and Legendre identities](GaussCircle/Dual/PairLegendre.lean) and [monomial spacing count](GaussCircle/Dual/MonomialSpacing.lean) |
+| §7.2, ninth-root transformation | [Sharp Poisson summation on the row](GaussCircle/Dual/HighPoisson.lean), [outer and endpoint modes](GaussCircle/Dual/HighOuter.lean), [quadratic coordinate](GaussCircle/Dual/HighCoordinate.lean), [uniformity in the ratio](GaussCircle/Dual/HighCompact.lean), [Fresnel estimate](GaussCircle/Dual/HighFresnel.lean), [substitution](GaussCircle/Dual/HighSubstitution.lean), [endpoint errors](GaussCircle/Dual/HighTail.lean) and [the unconditional row theorem](GaussCircle/Dual/HighTransform.lean) |
 | §7.2, transformed sums | [Grid orthogonality](GaussCircle/Dual/GridSieve.lean), [phase corrections](GaussCircle/Dual/SievePerturbation.lean), [clipped sieve](GaussCircle/Dual/ClippedSieve.lean), [second spacing count given Robert–Sargos](GaussCircle/Dual/OrdinateSpacing.lean), [stationary sum](GaussCircle/Dual/HighSieve.lean) and [transfer of the row error](GaussCircle/Dual/HighReturn.lean) |
 | §7.2, Wang’s sieve | [Slicing the sixth coordinate](GaussCircle/Dual/WangSlice.lean), [integrating both tails](GaussCircle/Dual/WangLayer.lean) and [deriving Lemma 2.2 from Proposition 2.1](GaussCircle/Dual/WangDiscrete.lean) for degree five |
 | §7.2, sieve applications | [Integer lengths](GaussCircle/Dual/Lengths.lean), [site counts and widths](GaussCircle/Dual/Population.lean), [Wang’s width conditions including bounded T](GaussCircle/Dual/Wang.lean), [Wang application](GaussCircle/Dual/WangTransfer.lean) and [two-interval application](GaussCircle/Dual/Transfer.lean) given their source estimates |
@@ -91,7 +91,11 @@ For nonzero winding, Lean uses the fifth coefficient to restrict the first denom
 
 For the remaining bands, Lean has checked the stationary-point identities (4.14)–(4.15), including the half-open endpoint and the factor $16384/25$. It proves the first count $B_x$ in (4.16) by grouping pairs by their greatest common divisors. For the second count $B_y$, the proof splits at $11V/8$ and reduces both groups to Robert–Sargos for the exponent $-1/8$.
 
-The [double large sieve](GaussCircle/Dual/ScalarSieve.lean) is proved by rounding the two coordinates to a common Fourier grid. Two absolutely convergent exponential series restore the real phases. [Interval separation](GaussCircle/Dual/IntervalSieve.lean) uses binary ranks and averaging over signs. Together these estimates handle the half-open stationary window with its exact weights. [HighTransfer.lean](GaussCircle/Dual/HighTransfer.lean) derives the remaining Fourier bands from two explicit inputs, the one-row transformation error and Robert–Sargos. Both still need proofs.
+The [double large sieve](GaussCircle/Dual/ScalarSieve.lean) is proved by rounding the two coordinates to a common Fourier grid. Two absolutely convergent exponential series restore the real phases. [Interval separation](GaussCircle/Dual/IntervalSieve.lean) uses binary ranks and averaging over signs. Together these estimates handle the half-open stationary window with its exact weights. [HighTransfer.lean](GaussCircle/Dual/HighTransfer.lean) now requires only the Robert–Sargos spacing estimate for these bands.
+
+The theorem [`row_transform`](GaussCircle/Dual/HighTransform.lean) proves the van der Corput transformation for the ninth-root phase with error $O(H/\sqrt{HrV}+\log(2+rV))$. Sharp Poisson summation gives a finite set of integer modes. The first and second derivative tests control modes outside the slope interval or within one unit of an endpoint slope. At an interior saddle $X$, the substitution $h=Xz^9$ turns the phase difference into $-vXs(z-1)^2P(s,z)$, where $s$ is the ratio of ninth roots at the saddle. The [polynomial identities](GaussCircle/Dual/HighShape.lean) remove the apparent singularity at $z=1$. A change of variable and integration by parts give a uniform error, and [the sum over modes](GaussCircle/Dual/HighRow.lean) retains both endpoint contributions.
+
+The [Poisson, derivative and Fresnel proofs](GaussCircle/Dual/Poisson/PROVENANCE.md) include Apache-2.0 adaptations from [AnalyticNumberTheory-Lean](https://github.com/lixiang90/AnalyticNumberTheory-Lean). The local proof verifies the ninth-root phase and its exact half-open cut.
 
 For §6, Lean assigns each pair of distinct indices to the first dyadic scale $r$ where their cells are no longer neighbors. Their parent cells are adjacent, so the distance between the indices lies in $(Jr,4Jr]$. Within a block of width $s$ there are at most $32J^2rs$ such ordered pairs. The construction omits the last grid point temporarily as on page 20. The level estimate restores it. The expansion has at most $4s/r$ occupied ordered rectangles.
 
@@ -120,7 +124,6 @@ Within this range the conditional theorem uses the following hypotheses. An entr
 | [`hb` and `ty`](GaussCircle/Dual/Monomial.lean) | Heath-Brown’s and Trudgian–Yang’s exponent pairs for smooth phases whose derivatives satisfy the monomial comparison with $\sigma=1/2$ |
 | [`wa`](GaussCircle/Dual/WangSlice.lean) | Wang’s Proposition 2.1 on the volume of level sets of a degree-five Weyl sum over four periods and a short fifth interval |
 | [`levels`](GaussCircle/WhitneyProjection.lean) | The outer inequality (37), the [localized projection and decoupling bounds at 16 and 9](GaussCircle/WhitneyLong.lean), and the [interval moments at 20 and decoupling at 11](GaussCircle/WhitneyShort.lean) for the short scales |
-| [`tr`](GaussCircle/Dual/HighWindow.lean) | The van der Corput transformation on one harmonic interval of the ninth-root phase with error $O(H/\sqrt{HrV}+\log(2+rV))$ in the bands where $Vr>1$ and $V^3r>H$ |
 | [`rs`](GaussCircle/Dual/OrdinateSpacingSargos.lean) | Robert–Sargos [C, ref. 48, Theorem 2] on the number of close sums of two reciprocal eighth roots |
 | [`gm`](GaussCircle/CubicSieveMoment.lean) | The critical cubic moment [GM, Theorem 2] for each fixed short-interval exponent |
 | [`std`](GaussCircle/StandardBound.lean) | The estimate [C, (5.4)] in the required range of the three standard lengths |
@@ -148,7 +151,7 @@ lake env lean Audit.lean
 LEAN_NUM_THREADS=1 lake env leanchecker GaussCircle
 ```
 
-[Audit.lean](Audit.lean) prints the inputs, target, theorem type and axiom dependencies. It checks the two radius statements with the lattice count written out and rejects extra axioms on the principal proof paths. The checked declarations use only standard Lean axioms. A theorem argument such as `RemainingEstimates` will not appear as an axiom. The last command is an additional kernel replay. Limit concurrency on memory-constrained hosts. In PowerShell set `$env:LEAN_NUM_THREADS=1` before running `lake env leanchecker GaussCircle`.
+[Audit.lean](Audit.lean) prints the inputs, target, theorem type and axiom dependencies. It checks the unconditional classical bound and both conditional radius theorems with the lattice count written out and rejects extra axioms on the principal proof paths. The checked declarations use only standard Lean axioms. A theorem argument such as `RemainingEstimates` will not appear as an axiom. The last command is an additional kernel replay. Limit concurrency on memory-constrained hosts. In PowerShell set `$env:LEAN_NUM_THREADS=1` before running `lake env leanchecker GaussCircle`.
 
 ## Related work
 
