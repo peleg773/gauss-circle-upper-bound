@@ -234,16 +234,22 @@ private theorem negative_fresnel_main (v : ℝ) :
     ← map_mul, he, Real.sqrt_mul (by norm_num : (0:ℝ) ≤ 2), mul_inv_rev, Complex.ofReal_mul,
     mul_assoc, Complex.ofReal_inv (Real.sqrt 2), inv_mul_cancel_left₀ hs]
 
+/-- A negative quadratic phase including a saddle at either endpoint. -/
+theorem negative_fresnel_uniform {a b v : ℝ} (ha : a ≤ 0) (hb : 0 ≤ b) (hv : 0 < v) :
+    ‖(∫ x in a..b, e (-(v*x^2))) - (((Real.sqrt (2*v))⁻¹ : ℝ) : ℂ)*e (-1/8)‖ ≤
+      (Real.sqrt v)⁻¹ * (3/(1-Real.sqrt v*a) + 3/(1+Real.sqrt v*b)) := by
+  have hint : (∫ x in a..b, e (-(v*x^2))) = conj (∫ x in a..b, e (v*x^2)) := by
+    simp_rw [e_neg_eq_conj]
+    exact Complex.conjLIE.toLinearIsometry.intervalIntegral_comp_comm (fun x : ℝ => e (v*x^2))
+  rw [hint, negative_fresnel_main, ← map_sub, Complex.norm_conj]
+  exact norm_scaled_fresnel_sub_le ha hb hv
+
 /-- A negative quadratic phase with a saddle strictly inside the interval.
 The two endpoint errors decay inversely with the distances to the saddle. -/
 theorem negative_fresnel {a b v : ℝ} (ha : a < 0) (hb : 0 < b) (hv : 0 < v) :
     ‖(∫ x in a..b, e (-(v*x^2))) - (((Real.sqrt (2*v))⁻¹ : ℝ) : ℂ)*e (-1/8)‖ ≤
       3/v*(1/(-a) + 1/b) := by
-  have hint : (∫ x in a..b, e (-(v*x^2))) = conj (∫ x in a..b, e (v*x^2)) := by
-    simp_rw [e_neg_eq_conj]
-    exact Complex.conjLIE.toLinearIsometry.intervalIntegral_comp_comm (fun x : ℝ => e (v*x^2))
-  rw [hint, negative_fresnel_main, ← map_sub, Complex.norm_conj]
-  apply (norm_scaled_fresnel_sub_le ha.le hb.le hv).trans
+  apply (negative_fresnel_uniform ha.le hb.le hv).trans
   have tail (t : ℝ) (ht : 0 < t) :
       (Real.sqrt v)⁻¹ * (3/(1+Real.sqrt v*t)) ≤ 3/v * (1/t) := by
     calc

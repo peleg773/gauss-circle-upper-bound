@@ -1,10 +1,10 @@
 module
 
 public import GaussCircle.Dual.Stationary
-public import GaussCircle.Dual.Amplitude
+public import GaussCircle.Dual.SharpRows
 
 /-! Transfer from the square-root phases to the original four phases.
-We keep a uniform error O(T^θ), sufficient for Theorem 1. -/
+Absorb the sharper additive error at the precision of Theorem 1. -/
 set_option maxHeartbeats 800000
 @[expose] public noncomputable section
 namespace GaussCircle.Dual
@@ -12,14 +12,11 @@ open Finset
 
 variable {T : ℝ} (b : Block T) {H : ℕ}
 
-/-- The prefactor M/(H√ρ) in the draft. -/
-theorem prefactor (hT : 4 ≤ T) :
-    T^(b.m-h b.p b.m-b.p/2) = T^(b.m-b.p/2)/b.H := by
-  have ht : 0 < T := by linarith
-  have he : T^(h b.p b.m) = b.H := by
-    rw [h,add_comm,Real.rpow_sub ht,Real.rpow_one,← SmallH.HT_eq b hT,
-      mul_div_cancel_right₀ _ ht.ne']
-  rw [sub_right_comm,Real.rpow_sub ht,he]
+/-- The curvature contribution on page 24. -/
+theorem width_quarter (ht : 4 ≤ T) : T^(b.m-b.p/2) ≤ T^(1/4:ℝ) := by
+  obtain ⟨hm,_,hh⟩ := b.parameters ht
+  unfold h at hh
+  exact Real.rpow_le_rpow_of_exponent_le (by linarith) (by linarith)
 
 /-- A single choice of dual intervals and bounded coefficients, with
 the actual harmonic prefix absorbed into the coefficients. -/
@@ -29,14 +26,17 @@ theorem transform_rows (hT : 4 ≤ T) (hh : b.H = H) (hn : b.p-b.m ≤ θ) :
       (∀ i ∈ Ico H (2*H), Ico (l i) (u i) ⊆ band (T^(b.p-b.m))) ∧
       b.S ≤ 52428800000 * T^θ +
         1568 * (T^(b.m-h b.p b.m-b.p/2) * ‖rowSum T ω H l u a‖) := by
-  obtain ⟨c,hc,hs⟩ := stationary b hT hn
-  obtain ⟨l,u,a,ha,hi,hd⟩ := dualSum_rows b hT hh hc
-  refine ⟨c/4,l,u,a,by rw [abs_div, abs_of_pos (by norm_num : (0:ℝ) < 4)]; gcongr,
-    ha,hi,hs.trans (add_le_add le_rfl ?_)⟩
-  have hH : 0 < b.H := by linarith [b.Hge]
-  apply (mul_le_mul_of_nonneg_left hd (by positivity : 0 ≤ 49 / b.H)).trans_eq
-  rw [prefactor b hT]
-  ring
+  obtain ⟨ω,l,u,a,hω,ha,hi,hs⟩ := transform_rows_sharp b hT hh
+  refine ⟨ω,l,u,a,hω,ha,hi,hs.trans ?_⟩
+  have ht : 0 < T := by linarith
+  have hb : 1 ≤ T := by linarith
+  have ht' := Real.one_le_rpow hb (show 0 ≤ θ by unfold θ; norm_num)
+  have hw := (width_quarter b hT).trans (Real.rpow_le_rpow_of_exponent_le hb
+    (show 1/4 ≤ θ by unfold θ; norm_num))
+  have hu := Real.rpow_le_rpow_of_exponent_le hb hn
+  have hl := Real.log_le_sub_one_of_pos (show 0 < 2+T^(b.p-b.m) by positivity)
+  have hm : 0 ≤ T^(b.m-h b.p b.m-b.p/2) * ‖rowSum T ω H l u a‖ := by positivity
+  linarith only [ht',hw,hu,hl,hm]
 
 /-- A uniform bound on the normalized clipped rows. -/
 def RowBound (H : ℕ) (B : ℝ) : Prop :=

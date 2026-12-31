@@ -58,6 +58,17 @@ open GaussCircle
 #print axioms GaussCircle.Cubic.dual_spacing
 #print axioms GaussCircle.Cubic.lemma8_of_46
 #check GaussCircle.Dual.transform_rows
+#check GaussCircle.Dual.transform_rows_sharp
+#check GaussCircle.Dual.Poisson.shifted
+#print axioms GaussCircle.Dual.Poisson.reciprocal_stationary_phase
+#print axioms GaussCircle.Dual.Poisson.reciprocal_mode
+#print axioms GaussCircle.Dual.Poisson.translated
+#print axioms GaussCircle.Dual.Poisson.shifted
+#print axioms GaussCircle.Dual.Sharp.frequencies_eq
+#print axioms GaussCircle.Dual.Sharp.main_norm
+#print axioms GaussCircle.Dual.Sharp.single
+#print axioms GaussCircle.Dual.width_quarter
+#print axioms GaussCircle.Dual.transform_rows_sharp
 #print axioms GaussCircle.Dual.stationary
 #print axioms GaussCircle.Dual.dualSum_rows
 #print axioms GaussCircle.Dual.transform_rows
@@ -203,6 +214,29 @@ example : Dual.Pair.RobertSargos ↔ Dual.Pair.Eighth.DistinctBound :=
 #print GaussCircle.Dual.Wang.CapsAt
 #print GaussCircle.Dual.Wang.CapMoments
 #check GaussCircle.radius_of_localized
+#check GaussCircle.Arc.Third.transform
+#check GaussCircle.Arc.Third.prefix_transform
+#print GaussCircle.Arc.Third.Majorant
+#print GaussCircle.Sampling.TransformedPatches
+#check GaussCircle.radius_of_transformed
+#print axioms GaussCircle.Dual.Poisson.negative_fresnel_uniform
+#print axioms GaussCircle.Dual.Pair.High.weighted_correction
+#print axioms GaussCircle.Arc.Quadratic.center
+#print axioms GaussCircle.Arc.Quadratic.uniform
+#print axioms GaussCircle.Arc.Quadratic.integral_eq
+#print axioms GaussCircle.Arc.Quadratic.model_estimate
+#print axioms GaussCircle.Arc.Third.Data.stationary
+#print axioms GaussCircle.Arc.Third.Data.mode_error
+#print axioms GaussCircle.Arc.Third.Data.integer_row
+#print axioms GaussCircle.Arc.Third.transform
+#print axioms GaussCircle.Arc.Third.prefix_rows
+#print axioms GaussCircle.Arc.Third.prefix_transform
+#print axioms GaussCircle.Arc.Third.bounded_peak
+#print axioms GaussCircle.Arc.average_ten
+#print axioms GaussCircle.Sampling.third_lengths
+#print axioms GaussCircle.Sampling.third_remainder
+#print axioms GaussCircle.Sampling.third_of_transformed
+#print axioms GaussCircle.radius_of_transformed
 #print GaussCircle.Arc.Horizontal.Plane.Estimate
 #check GaussCircle.Arc.Horizontal.Plane.directional
 #check GaussCircle.Sampling.tenth_of_plane
@@ -448,6 +482,22 @@ example
       Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
   GaussCircle.radius_of_localized wa levels gm std arcs d12 d8 third direction patches
 
+example
+    (wa : Dual.Wang.EnvelopeInput)
+    (levels : Dual.Longer.ProjectedLevels)
+    (gm : Cubic.Fixed.Estimate)
+    (std : Standard.Estimate)
+    (arcs : Sampling.PointArcs)
+    (d12 : Sampling.UnweightedMoment .twelve)
+    (d8 : Sampling.UnweightedMoment .eight)
+    (third : Sampling.TransformedPatches)
+    (direction : ∃ C : ℝ, 0 < C ∧ Arc.Horizontal.Plane.Estimate C)
+    (patches : Sampling.EnvelopeInputs) :
+    ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 2 ≤ r →
+    |((Set.ncard {z : ℤ × ℤ | (z.1:ℝ)^2 + (z.2:ℝ)^2 ≤ r^2} : ℕ) : ℝ) -
+      Real.pi * r^2| ≤ C * r^(13/21 + ε) :=
+  GaussCircle.radius_of_transformed wa levels gm std arcs d12 d8 third direction patches
+
 -- Page 23 divides by the square root of KL after taking the maximum.
 example (q K L t c : ℝ) : Arc.norm q K L t c =
     (Finset.univ.sup' Finset.univ_nonempty (Arc.size q K L t c)) / Real.sqrt (K*L) := rfl
@@ -468,6 +518,15 @@ run_cmd do
       ``GaussCircle.Dual.Pair.Eighth.spacing_iff_energy, ``GaussCircle.Dual.Pair.Eighth.remove_repeats,
       ``GaussCircle.Dual.Pair.Eighth.spacing_iff_distinct,
       ``GaussCircle.Dual.Pair.High.row_transform, ``GaussCircle.Dual.Pair.High.frequency_bands, ``GaussCircle.Dual.Pair.nonzero_of_bands, ``GaussCircle.Dual.Wang.lemma22_of_prop21, ``GaussCircle.Dual.root_of_exponent,
+       ``GaussCircle.Dual.Poisson.reciprocal_stationary_phase,
+       ``GaussCircle.Dual.Poisson.reciprocal_mode,
+       ``GaussCircle.Dual.Poisson.translated,
+       ``GaussCircle.Dual.Poisson.shifted,
+       ``GaussCircle.Dual.Sharp.frequencies_eq,
+       ``GaussCircle.Dual.Sharp.main_norm,
+       ``GaussCircle.Dual.Sharp.single,
+       ``GaussCircle.Dual.width_quarter,
+       ``GaussCircle.Dual.transform_rows_sharp,
        ``GaussCircle.Dual.transform_rows, ``GaussCircle.Sieve.lemma6_uniform, ``GaussCircle.Dual.middle_of_sources,
       ``GaussCircle.Cubic.spacing_all, ``GaussCircle.Cubic.dual_spacing,
       ``GaussCircle.Sampling.norms_of_moment, ``GaussCircle.Sampling.arcs_of_points, ``GaussCircle.Arc.sampling, ``GaussCircle.Arc.local_of_rectangular, ``GaussCircle.Dual.Pair.zero_count, ``GaussCircle.Cubic.rows46,
@@ -500,6 +559,24 @@ run_cmd do
       ``GaussCircle.Arc.Horizontal.Plane.average,
       ``GaussCircle.Arc.Horizontal.Plane.directional,
       ``GaussCircle.Sampling.tenth_of_plane,
+      ``GaussCircle.Dual.Poisson.negative_fresnel_uniform,
+      ``GaussCircle.Dual.Pair.High.weighted_correction,
+      ``GaussCircle.Arc.Quadratic.center,
+      ``GaussCircle.Arc.Quadratic.uniform,
+      ``GaussCircle.Arc.Quadratic.integral_eq,
+      ``GaussCircle.Arc.Quadratic.model_estimate,
+      ``GaussCircle.Arc.Third.Data.stationary,
+      ``GaussCircle.Arc.Third.Data.mode_error,
+      ``GaussCircle.Arc.Third.Data.integer_row,
+      ``GaussCircle.Arc.Third.transform,
+      ``GaussCircle.Arc.Third.prefix_rows,
+      ``GaussCircle.Arc.Third.prefix_transform,
+      ``GaussCircle.Arc.Third.bounded_peak,
+      ``GaussCircle.Arc.average_ten,
+      ``GaussCircle.Sampling.third_lengths,
+      ``GaussCircle.Sampling.third_remainder,
+      ``GaussCircle.Sampling.third_of_transformed,
+      ``GaussCircle.radius_of_transformed,
       ``GaussCircle.radius_of_localized, ``GaussCircle.radius_of_remaining, ``GaussCircle.radius_of_sources] do
     for ax in ← Lean.collectAxioms name do
       unless permitted.contains ax do

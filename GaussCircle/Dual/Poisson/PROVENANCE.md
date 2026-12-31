@@ -17,19 +17,31 @@ Source paths in the table are relative to the upstream `AnalyticNumberTheory/` d
 | [Smoothed.lean](Smoothed.lean) | `ExponentialSums/VanDerCorput.lean`, lines 2104–3605 | Extracted the quintic cutoff, the bounds on omitted frequencies and the smoothed B-process estimate. Reworked the derivative and continuity proofs to use the factor order in `GaussCircle.e`. |
 | [Sharp.lean](Sharp.lean) | `ExponentialSums/DirichletKernelIntegrals.lean`, `ExponentialSums/SharpPoissonSummation.lean` | Proved the kernel estimate by telescoping and applying `GaussCircle.VanDerCorput.e_chord`. This removes the dependency on `LinearAndWeyl`. Kept the kernel lemmas private and preserved the sharp bound and both summation intervals. |
 
+[Reciprocal.lean](Reciprocal.lean) adapts the stationary phase proof in
+`ExponentialSums/ReciprocalStationaryPhase.lean` and the main term and
+normalization from `ExponentialSums/ReciprocalTransform.lean`.
+[Outside.lean](Outside.lean) and [ReciprocalMode.lean](ReciprocalMode.lean)
+adapt the latter file to intervals with endpoint ratio up to three and
+separate the near and far endpoint costs. [Translated.lean](Translated.lean)
+adapts `ExponentialSums/ReciprocalBProcess.lean` to translated coordinates
+and reindexes the sum. [Shifted.lean](Shifted.lean) combines these local
+results for the shifted reciprocal phase.
+
 [IntegralTests.lean](IntegralTests.lean) adapts the first and second derivative
 tests for oscillatory integrals from `ExponentialSums/VanDerCorput.lean`,
 lines 1047–1450. [Fresnel.lean](Fresnel.lean) adapts
 `AnalyticTools/FresnelIntegrals.lean` and
 `AnalyticTools/Summation/WeightedIntegrals.lean`. It specializes partial
 summation to a constant bound and proves the negative-phase estimate
-using the local character and the phase factor at −1/8.
+using the local character and the phase factor at −1/8. The uniform
+negative-phase estimate includes saddles at either endpoint.
 
 [HighCorrection.lean](../HighCorrection.lean) in the namespace
 `GaussCircle.Dual.Pair.High` adapts the integration by parts argument from
 `ExponentialSums/ReciprocalStationaryPhase.lean` to a negative quadratic
-phase and a general correction with bounded derivative. The actual
-coordinate and multiplier are proved separately for the ninth-root phase.
+phase and a general correction with bounded derivative. It now accepts
+any continuous weight satisfying the correction identity. The original
+specialization for the ninth-root phase is retained.
 
 ## Using the result
 
