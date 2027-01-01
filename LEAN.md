@@ -1,6 +1,6 @@
-# Lean verification guide
+# Lean verification guide for the 13/21 draft
 
-[Overview](README.md) · [Proof draft](gauss-circle-upper-bound.pdf) · [Open inputs](#what-is-open) · [Reproduction instructions](#reproduce)
+[Overview](README.md) · [13/21 draft](gauss-circle-upper-bound.pdf) · [Open inputs](#what-is-open) · [Reproduction instructions](#reproduce)
 
 ## Main theorems
 

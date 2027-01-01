@@ -1,33 +1,20 @@
-# An upper bound for the Gauss circle error
+# Oscillatory moments for the Gauss circle problem
 
-[Read the proof draft (PDF, 32 pages, 31 December 2026)](gauss-circle-upper-bound.pdf) · [Lean verification guide](LEAN.md) · [Open estimates](LEAN.md#what-is-open)
+[Read the preprint (PDF, 52 pages)](gauss-circle-21-34.pdf) · [LaTeX source](gauss-circle-21-34.tex) · [Zenodo](https://doi.org/10.5281/zenodo.25875567)
 
-Let $N(r)$ count the integer lattice points inside or on the circle of radius $r$ centered at the origin. The draft proposes that for every $\varepsilon > 0$ there is a constant $C_\varepsilon > 0$ such that
+**Peleg Michael** · 1 January 2027
+
+Let $N(r)$ count the integer lattice points inside or on the circle of radius $r$ centered at the origin. The preprint proposes that for every $\varepsilon>0$,
 
 ```math
-\bigl|N(r)-\pi r^2\bigr| \le C_\varepsilon r^{13/21+\varepsilon}
+\bigl|N(r)-\pi r^2\bigr| \le C_\varepsilon r^{21/34+\varepsilon}
 \qquad (r \ge 2).
 ```
 
-In terms of squared radius $T = r^2$, the proposed exponent is $13/42 + \varepsilon$.
+The exponent for the squared radius $T=r^2$ is $21/68+\varepsilon$. The paper includes the local moment estimates, the reduction to reciprocal sums and the calculations for all parameter ranges. It cites external results, including recent preprints.
 
-**Status.** The proposed bound is **conditional in Lean**. The draft relies on recent preprints and is awaiting independent verification.
+**AI acknowledgment.** The proposed proof was developed solely by GPT-6.3 Astra with minimal human input.
 
-**Authorship.** The proposed proof was developed solely by GPT-6.3 Astra with minimal human input.
+## Lean 4
 
-## What Lean proves
-
-- **Unconditionally**, Lean proves the [classical bound](GaussCircle/Classical.lean) with exponent $2/3 + \varepsilon$, the [reduction to reciprocal sums](GaussCircle/Reciprocal.lean), and the [third transformation in Lemma 7](GaussCircle/Charts.lean).
-- **For the proposed exponent**, the [argument following the draft](GaussCircle/Sources.lean) assumes eleven analytic estimates. An [alternative argument](GaussCircle/Adjusted.lean) uses eight, including a projection estimate at a different shift length.
-
-## Build and check
-
-The project pins Lean and Mathlib to v4.35.0. Run these commands from the repository root.
-
-```sh
-lake exe cache get
-lake build
-lake env lean Audit.lean
-```
-
-[The audit](Audit.lean) checks the theorem statements and axiom dependencies. The open estimates are theorem arguments. Passing the audit does not prove them.
+The [Lean verification guide](LEAN.md) covers a separate, partial formalization for the exponent $13/21+\varepsilon$. The proposed $21/34+\varepsilon$ bound has no Lean proof here.
