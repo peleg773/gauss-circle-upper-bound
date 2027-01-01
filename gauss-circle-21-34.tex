@@ -1,0 +1,4087 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,microtype,fancyhdr}
+\usepackage[left=27mm,right=27mm,top=26mm,bottom=26mm,headheight=15pt,headsep=20pt,footskip=30pt]{geometry}
+\definecolor{ink}{HTML}{122F48}
+\definecolor{teal}{HTML}{00645F}
+\usepackage[colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,bookmarksnumbered=true,pdfauthor={Peleg Michael},pdftitle={Oscillatory moments for the Gauss circle problem}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}GAUSS CIRCLE PROBLEM}
+\fancyhead[R]{\sffamily\small\color{teal}PREPRINT\quad / \quad 1 JANUARY 2027}
+\fancyfoot[L]{\sffamily\small\color{ink}Oscillatory moments for the Gauss circle problem}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\Avg}{Avg}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\widowpenalty=5000
+\clubpenalty=5000
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex plus -1ex minus -.2ex}{1.3ex plus .2ex}{\normalfont\large\sffamily\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.6ex plus -.8ex minus -.2ex}{1.1ex plus .2ex}{\normalfont\large\sffamily\bfseries\color{ink}}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{2.1ex plus .6ex minus .2ex}{-0.65em}{\normalfont\normalsize\bfseries\color{ink}}}
+\makeatother
+\begin{document}
+\pdfbookmark[1]{Theorem and outline}{intro}
+\noindent{\color{ink}\sffamily\bfseries\LARGE Oscillatory moments for the Gauss circle problem\par}
+\vspace{7pt}
+\noindent{\color{teal}\sffamily\large Peleg Michael\par}
+\vspace{19pt}
+
+\noindent For a closed disk of squared radius $T\ge4$, write
+\[
+ E(T)=\#\{(a,b)\in\mathbb Z^2:a^2+b^2\le T\}-\pi T .
+\]
+We study the error $E(T)$ by reducing it to reciprocal sums and estimating
+the oscillatory moments that arise after three transformations.
+
+\begin{theorem}\label{thm:main}
+For every $\varepsilon>0$,
+\[
+ |E(T)|\ll_\varepsilon T^{21/68+\varepsilon}\quad(T\ge4),
+ \qquad |E(r^2)|\ll_\varepsilon r^{21/34+\varepsilon}\quad(r\ge2).
+\]
+\end{theorem}
+
+\noindent The exponent is determined by a transition between moment
+estimates. For a reciprocal sum of length $M$ at harmonic scale $H$,
+write $T^p=HT/M$. The Fourier cutoff requires bounds up to $p=47/68$.
+At $p=11/17$ two increasing exponents meet a decreasing one,
+\[
+ \frac{1+8p}{20}=\frac{8+p}{28}=\frac5{12}-\frac p6=\frac{21}{68}.
+\]
+The three bounds come respectively from a fifth Taylor coefficient,
+a fourteenth moment and a twelfth moment. A tenth moment controls the
+upper end of the range.
+
+\section*{Outline of the proof}
+\noindent\textbf{Sections 1--4.}
+At vertical scale $Y=X^8$ we bound the fourteenth moment.
+A sublevel estimate supplies the saving needed to pass from cubic to
+quartic cone decoupling. Integration over the pole controls the
+multiplicity of transformed sectors.
+
+\medskip
+\noindent\textbf{Section 5.}
+Changing the integer basis while retaining the oscillation extends
+this estimate to a range of scales. The same procedure gives a
+twelfth moment of diagonal size at $z=1$ for $X^4\le Y\le X^{14}$.
+
+\medskip
+\noindent\textbf{Section 6.}
+For the tenth moment, we derive a recurrence on three angular grids.
+A determinant argument and an average over noncollinear triples
+on a Poisson graph control the finest grid.
+
+\medskip
+\noindent\textbf{Sections 7--8.}
+We apply these estimates to the reciprocal sums. In the dual cubic
+estimate a double large sieve and spacing of fifth roots control the
+rounding errors summed over the harmonic variables.
+
+\paragraph{Notation.}
+Write $e(x)=\exp(2\pi i x)$, $\T=\R/\Z$ and $x_+=\max(x,0)$.
+At scale $X$, $A\preceq B$ means $A\ll_\varepsilon X^\varepsilon B$
+for every $\varepsilon>0$. The scale is $W$ in Section 6 and $T$ in
+Sections 7--8. Terminating decimals denote rational numbers.
+\vfill
+\noindent{\small\textbf{AI acknowledgment.} The proposed proof was developed solely by GPT-6.3 Astra with minimal human input.\par}
+\clearpage
+\section{The local estimate and the positive counts}\label{sec:local}
+
+Let $X\ge 2$, $1\le z\ll X$ and $\nu\in\R$. For integer labels $(\ell,h)$ put
+\[
+ (x,y)=(\ell/z,z(h-\nu\ell)),\qquad
+ \lambda=x/X,\qquad s=y/x=z^2(h/\ell-\nu).
+\]
+Take any subset of the labels with $x>0$, $x\asymp X$ and $s$ in a bounded
+interval. The pole $v$ ranges over a bounded interval $J$ separated from
+the slope interval by a fixed positive distance. The implicit constants
+may depend on the fixed chart bounds and separations, uniformly in $\nu$.
+There are $O(X^2)$ labels, since for each $\ell\asymp zX$ there are
+$O(1+X/z)$ choices of $h$.
+
+\begin{proposition}\label{prop:local}
+Let $|a_{\ell h}|\le 1$ be fixed and let $U$ range over an interval of
+length comparable to $X^8$ on which $|U|\asymp X^8$. Then
+\[
+ \Avg_{\alpha,\omega,U,v}
+ \left|\sum_{\ell,h} a_{\ell h}\,
+ e\!\left(\ell\alpha+h\omega+\frac{\lambda U}{s-v}\right)\right|^{14}
+ \preceq X^{14}z^{12}.
+ \tag{1}\label{eq:1}
+\]
+The first two variables have Haar probability measure on $\T^2$.
+The other averages are normalized Lebesgue integrals on fixed-size charts
+in $(U/X^8,v)$.
+\end{proposition}
+
+Use signs $\epsilon_j=1$ for $1\le j\le 7$ and $\epsilon_j=-1$ for
+$8\le j\le 14$. On ordered tuples impose the two exact balances and
+define the signed sum $F$ by
+\[
+ \sum_j\epsilon_j\ell_j=\sum_j\epsilon_j h_j=0,\qquad
+ F(v)=\sum_j\epsilon_j\frac{\lambda_j}{s_j-v}.
+ \tag{2}\label{eq:2}
+\]
+Write $\mathcal N_X(A,B,C)$ for the integral over $v\in J$ of the number
+of such tuples satisfying
+\[
+ |F|\ll X^{-A},\qquad |F'|\ll X^{-B},\qquad |F''|\ll X^{-C}.
+ \tag{3}\label{eq:3}
+\]
+A dash omits a test. Any fixed tolerance constants are allowed. We
+suppress the dependence on $z,\nu$ and the chart. We will prove
+\[
+ \mathcal N_X(8,4,-)\preceq X^{14}z^{12}.
+ \tag{4}\label{eq:4}
+\]
+At $z=1$ this is the order of the diagonal on a full chart of positive
+width. Indeed there are then $\asymp X^2$ labels for large $X$, and
+taking the same seven labels on each side gives $\gg X^{14}$ tuples.
+
+\paragraph{Positive Fourier comparison.}
+At fixed $v$ write $f$ for the vector of the functions
+$\lambda/(s-v)$ and its first two $v$-derivatives corresponding to the
+retained tests. For each tolerance $\tau$ weight the dual real variable
+$t$ by $\tau W(\tau t)$, where $W$ is a nonnegative Schwartz function
+of integral one. We take $\widehat W$ nonnegative, compactly supported
+and bounded below by a positive constant on $[-1,1]$. For example,
+take the fourteenth power of the inverse transform of a smooth,
+nonnegative, even bump positive near zero, then dilate and normalize.
+Its Fourier transform is a rescaled convolution of fourteen bumps.
+Write $w(\mathbf t)$ for the product of these weights.
+
+Expand the integral over $\T^2$ and the dual variables of
+\[
+ w(\mathbf t)\,e(-\boldsymbol\xi\cdot\mathbf t)
+ \left|\sum_{\ell,h} e(\ell\alpha+h\omega+\mathbf t\cdot f)\right|^{14}.
+\]
+The torus imposes \eqref{eq:2}, and the remaining weights are nonnegative
+and bounded below when the signed differences lie in the tolerance box
+centered at $\boldsymbol\xi$. By the triangle inequality this integral
+is at most the one with $\boldsymbol\xi=0$. Conversely, even with
+coefficients of modulus at most one, the unshifted weighted moment is
+bounded by the count with fixed larger tolerances, by Fourier support.
+Hence enlarging one tolerance by $L\ge1$ costs $O(L)$ by covering with
+translates. Splitting the labels into a bounded number of parts costs
+a bounded factor by the triangle inequality for the weighted norm,
+followed by the upper comparison on each part. All these statements
+hold pointwise in $v$.
+
+\paragraph{From the oscillatory moment to \eqref{eq:4}.}
+Put $Y=X^8$. Majorize the ranges smoothly on slightly enlarged charts,
+keeping $|U|\asymp Y$ and the separation of slopes and poles. Split $v$
+by a smooth partition of unity into overlapping cells of length
+$Y^{-1/2}$ with bounded overlap. After expansion and horizontal
+integration, fix a balanced tuple and a cell of center $v_0$. With
+$U=Yu$ and $v=v_0+Y^{-1/2}w$ its phase is
+\[
+ uYF(v_0)+uwY^{1/2}F'(v_0)+O_{C^j}(1)
+\]
+for every fixed $j$, by separation. The change $(u,w)\mapsto(u,uw)$ has
+a smooth inverse with bounded derivatives on the support since
+$|u|\asymp1$. Absorbing the remainder into the amplitude, Fourier decay
+bounds the cell integral with the ambient normalization by
+\[
+ \ll_N Y^{-1/2}
+ \big(1+Y|F(v_0)|+Y^{1/2}|F'(v_0)|\big)^{-N}.
+\]
+The parenthesis is comparable at all points of the cell by Taylor's
+formula and $F''\ll1$. Thus we can integrate in $v$ in place of summing
+the cell lengths. In dyadic ranges of sizes $2^i,2^j$ for
+$1+Y|F|,1+Y^{1/2}|F'|$, covering costs $O(2^{i+j})$ times the count
+in \eqref{eq:4} on the enlarged chart. This is summable against
+$2^{-N\max(i,j)}$ for $N>2$. This proves \eqref{eq:1} from
+\eqref{eq:4} and explains the band condition on $U$.
+
+\section{Decoupling at a fixed pole}\label{sec:local-decoupling}
+
+Fix $0<\eta<1$. The induction retains precisely the two tests
+\[
+ G_X=\mathcal N_X(a,b,-),\qquad a=8+\eta,\qquad b=4-\eta.
+\]
+For the scale reduction and the coarser tests put
+\[
+ \begin{aligned}
+ d&=\eta/2, &\mu&=1-d/2,\\
+ A&=2d+\mu a=8-\eta^2/4, &
+ B_0&=3d+\mu b=4-\eta/2+\eta^2/4.
+ \end{aligned}
+ \tag{5}\label{eq:5}
+\]
+In particular $3d<B_0\le A/2$, $4d<A$ and
+\[
+ d+B_0-b=a-A,\qquad 2d\le a-A.
+ \tag{6}\label{eq:6}
+\]
+Allow $B_0\le B\le A$ and $0\le C\le B$, with $C=0$ interpreted as
+an omitted test, and put $c=\min(d,C/4)$. For an angular interval $I$,
+let $\mathcal N_{X,I}$ require every slope to lie in $I$.
+
+\begin{lemma}\label{lem:local-decoupling}
+For a grid covering the slope range by intervals of length comparable to
+$X^{-d}$,
+\[
+ \mathcal N_X(A,B,C)\preceq X^{d-c}
+ \left(\sum_I \mathcal N_{X,I}(A,B,-)^{1/7}\right)^7.
+ \tag{7}\label{eq:7}
+\]
+Fixed enlargements of tolerances and bounded overlap of the grid are allowed.
+\end{lemma}
+
+\begin{proof}
+At fixed $v$ take the weighted norm from Section~\ref{sec:local}.
+With three tests, an invertible linear change in the horizontal
+frequencies from $(\ell,h)$ to $(x/X,y/X)$ and removal of the factor
+two in the last coordinate give
+\[
+ \lambda\big(1,s,(s-v)^{-1},(s-v)^{-2},(s-v)^{-3}\big).
+\]
+Multiplying the entries in parentheses by $(s-v)^3$ gives a basis of
+the polynomials of degree at most four. Thus a linear transformation
+gives the cone over the quartic moment curve, of radius
+$\lambda/(s-v)^3$. With the last entry omitted the same argument
+uses $(s-v)^2$ and gives the cubic cone. These polynomial basis changes
+and their inverses are uniformly bounded on the fixed pole chart.
+
+For $c>0$ all three physical lengths are at least $X^{4c}$. We decouple
+on the quartic cone to angular width $X^{-c}$ at order fourteen.
+Within each resulting parent, fix the variable dual to the last entry
+and absorb its character into the coefficients. Both remaining real
+lengths are at least $X^{3d}$. We decouple on the cubic cone from width
+$X^{-c}$ to $X^{-d}$. For $c=0$ only this second step is needed.
+
+\paragraph{Normalization and localization.}
+We give the details of the two applications of
+Ko--Lee--Oh~\cite[Corollary~2.13, (2.38)]{K}. In degree $k$ their
+curve and conical sectors at mesh $\sigma$ are
+\[
+ \begin{aligned}
+ \gamma(t)&=(t,t^2/2!,\ldots,t^k/k!),\qquad -1\le t\le1,\\
+ \overline\theta_r&=
+ \left\{(\rho\zeta,\rho): 1\le\rho\le2,\quad
+ \zeta=\gamma(r)+\sum_{j=1}^k u_j\gamma^{(j)}(r),\
+ |u_j|\le\sigma^j\right\}.
+ \end{aligned}
+\]
+For $\sigma$-separated centers $r$ whose open $\sigma$-neighborhoods
+cover $[-1,1]$, their estimate is
+\[
+ \left\|\sum_r H_r\right\|_{L^q(\R^{k+1})}
+ \ll_\varepsilon \sigma^{-\varepsilon}
+ \left(\sum_r\|H_r\|_{L^q(\R^{k+1})}^2\right)^{1/2},
+ \qquad 2\le q\le k(k+1),
+\]
+when $\operatorname{supp}\widehat H_r\subset\overline\theta_r$.
+
+Multiply by the Schwartz factors whose fourteenth powers give the
+weights. In the horizontal variables use a common Schwartz factor
+$\psi((\alpha,\omega)/R)$ with compact Fourier support before dilation
+and $\int_{\R^2}|\psi|^{14}=1$. The radius $R$ can be arbitrarily
+large for each fixed chart and $X$. A physical length at least
+$\delta^{-k}$ gives frequency thickening $O(\delta^k)$ at target
+angular width $\delta$. The horizontal thickening after the first
+linear change can be made this small too, even when $\nu$ is large.
+Each invertible frequency change produces the same Jacobian factor
+on both sides of the norm inequality. After decoupling, divide the
+fourteenth powers by $R^2$ and pass to the periodic limit as
+$R\to\infty$, which gives the torus integrals by periodic averaging.
+
+On a parent of width $\Delta$ make an affine change from $s$ to $t$
+taking the parent into $[-1,1]$ at unit scale. In the monomial basis
+its matrix has norm $O(\Delta^{-k})$, by binomial expansion. Divide
+each monomial of degree $j$ by $j!$ and put the constant coordinate
+last. The new frequencies lie within $O((\delta/\Delta)^k)$ of
+$\rho(\gamma(t),1)$, with $|\rho|$ bounded above and away from zero.
+Split signs and split the radius into a bounded number of subannuli.
+By a scalar change on each piece put the radii in a fixed compact
+subinterval of $(1,2)$ before choosing any smooth multipliers.
+
+Write $\sigma_0=\delta/\Delta$. For a child centered at $r$ in the
+new parameter, $|t-r|\ll\sigma_0$. In the frame
+\[
+ (\gamma(r),1),\quad
+ (\gamma'(r),0),\ \ldots,\ (\gamma^{(k)}(r),0)
+\]
+the first coefficient is the radial coordinate and the others are
+$O(\sigma_0^j)$ in position $j$, by Taylor expansion and the bounded
+inverse of this triangular frame. The thickening contributes
+$O(\sigma_0^k)$ to each coefficient. For sufficiently small $\sigma_0$
+the radial coordinate stays in the interior of $[1,2]$. Hence the
+support fits a box in this frame, with room for a slightly larger box
+inside $\overline\theta_r$ at mesh $\sigma=L\sigma_0$ for a fixed
+large $L$. Indeed division of the nonradial coefficients by the radial
+coordinate gives the $u_j$ above. Split centers into boundedly many
+$\sigma$-separated families and extend each to a maximal separated set
+in $[-1,1]$, using zero inputs at added centers. If $\sigma_0$ is
+bounded below, there are only boundedly many children and the triangle
+inequality suffices.
+
+\paragraph{Interpolation and the square sum.}
+The quartic range reaches $20$. For the cubic cone the order-twelve
+bound has only an arbitrarily small power loss. To interpolate on
+unrestricted inputs, insert on each child a smooth multiplier equal
+to one on the smaller box and supported in the larger box. Translations
+and invertible linear scalings of a fixed smooth cutoff give a uniform
+kernel $L^1$ bound. Thus the summation operator on the projected
+inputs maps $\ell^2(L^{12})$ to $L^{12}$ with loss
+$O_\varepsilon(\sigma^{-\varepsilon})$. At infinity the triangle
+inequality and Cauchy--Schwarz give the square root of the number of
+children. Since $1/14=(1-1/7)/12$, interpolation from
+$\ell^2(L^q)$ to $L^q$ costs at most $X^{(d-c)/14}$ in norm apart
+from arbitrarily small powers, for $O(X^{d-c})$ children.
+
+The grids can be fixed in $s$ independently of $v$. Assign each
+terminal interval to a parent by its center, allowing a fixed
+enlargement of parent widths, and assign overlapping labels to just
+one terminal interval. The common real weights remain on each term.
+Use Minkowski's inequality to move the square sum outside the
+$L^{14}$ norm, including integration in the fixed third variable and
+in $v$. The bounded splits into signs and radial pieces may depend on
+$v$, since at each $v$ the upper Fourier comparison on any subset is
+bounded by the count for the entire terminal interval. Dropping the
+third test there and raising the norm bound to the fourteenth power
+gives \eqref{eq:7}.
+\end{proof}
+
+\section{Changing the lattice basis and averaging the pole}\label{sec:local-basis}
+
+We estimate the parenthesis in \eqref{eq:7}. We keep the sum of the
+child integrals until after the change of pole, since taking a
+supremum over the pole in each child would lose a power.
+
+\begin{lemma}\label{lem:local-basis}
+Put $D=X^{d/2}$ and $M=X/D=X^\mu$, so the final width in
+\eqref{eq:7} is $D^{-2}$. Suppose
+$G_M\ll M^{14}(z')^{12}L_0$ for some $L_0\ge1$, uniformly on the
+required fixed charts at length $M$ and for $1\le z'\ll M$. Then
+\[
+ \mathcal N_X(A,B,C)\preceq X^{14+d-c}z^{12}L_0
+ \tag{8}\label{eq:8}
+\]
+for all the choices of $B,C$ in Section~\ref{sec:local-decoupling}.
+\end{lemma}
+
+\begin{proof}
+\emph{Geometry of a sector.}
+Since $\eta$ is fixed, bounded $D$ means bounded $X$ and can be
+handled trivially. For large $D$ write $S$ for the center of $I$ and
+apply the determinant-one map
+\[
+ (x,y)\longmapsto (x/D,D(y-Sx))
+\]
+to the lattice of Section~\ref{sec:local}. The sites in $I$ now lie in
+a box of radius $O(M)$ and have first coordinate $\asymp M$.
+This lattice has covolume one, so a shortest nonzero vector has bounded
+length by Minkowski's theorem. Group intervals in dyadic bins $E\ge1$
+according as this length is $\asymp E^{-1}$, using $E=1$ also for
+lengths above one. The shortest vector is primitive. Complete it to a
+basis and reduce the parallel component of the other vector modulo
+the shortest vector. Its perpendicular component has length reciprocal
+to the shortest length, so the other vector has length $O(E)$.
+
+Let $(q',p')$ and $(q,p)$ be the integer labels of the short and the
+other vector respectively. In the original coordinates put
+\[
+ u=q/z,\qquad w=z(p-\nu q),\qquad
+ u'=q'/z,\qquad w'=z(p'-\nu q').
+\]
+Then $|uw'-u'w|=|qp'-q'p|=1$ and
+\[
+ |u'|\ll D/E,\qquad |w'-Su'|\ll 1/(DE),\qquad
+ |u|\ll DE,\qquad |w-Su|\ll E/D.
+ \tag{9}\label{eq:9}
+\]
+A nonzero vertical vector has scaled length at least $Dz$, so
+$q'\ne0$. In particular $E\ll zD$.
+
+\paragraph{Counting the intervals.}
+For fixed $q'$ the condition
+$|p'-\nu q'-Sq'/z^2|\ll 1/(zDE)$ gives $O(1+|q'|/z^2)$ choices of
+$p'$ over the chart. For each pair the centers $S$ lie within
+$O(z/(DE|q'|))$ of $z^2(p'/q'-\nu)$, giving
+$O(1+Dz/(E|q'|))$ intervals by bounded overlap. Summing the product
+over $1\le |q'|\ll zD/E$ yields
+\[
+ N_E:=\#\{I\text{ in this bin}\}
+ \preceq (D/E)^2+Dz/E=(D/E)^2(1+zE/D).
+ \tag{10}\label{eq:10}
+\]
+This includes intervals close to fractions of very small denominator.
+
+Each site has unique integer coordinates $(m,n)$ with
+$(x,y)=m(u,w)+n(u',w')$. Inverting the basis in the scaled box and
+using the lower bound on the first coordinate give
+\[
+ |m|\ll M/E,\qquad |n|\ll ME,\qquad |m|E/M+|n|/(ME)\gg1.
+ \tag{11}\label{eq:11}
+\]
+For $E\ge M$ there are $O(ME)$ possible labels, and thirteen labels
+determine the last by \eqref{eq:2}. Before the factor $X^{d-c}$
+in \eqref{eq:7}, the contribution of this bin is at most
+\[
+ N_E^7(ME)^{13}\preceq X^{14}\frac{(1+zE/D)^7}{ME}
+ \ll X^{14}z^{12}.
+\]
+Indeed $(zE/D)^7/(ME)\ll z^{13}/(MD)$ by $E\ll zD$, and $z\ll X=MD$.
+
+\paragraph{Choosing coordinates for \texorpdfstring{$E<M$}{E below M}.}
+After adding a multiple of the short vector to the other vector and
+splitting the labels into boundedly many parts, we may assume
+\[
+ |u|\asymp DE,\qquad |n|\asymp ME.
+ \tag{12}\label{eq:12}
+\]
+To see this, set $K_0=\lceil E^2\rceil$ and replace $(u,w)$ by
+$(u,w)-k(u',w')$, replacing $n$ by $n+km$, with $k=jK_0$,
+$j\in\{0,1,2\}$. Both pairs
+\[
+ \left(\frac{u}{DE},\frac{K_0u'}{DE}\right),\qquad
+ \left(\frac{n}{ME},\frac{K_0m}{ME}\right)
+\]
+are bounded and have maximum norm bounded below. For the first pair
+use $1=|u(w'-Su')-u'(w-Su)|$ and \eqref{eq:9}, and for the second
+use \eqref{eq:11}. For either pair $(a_1,a_2)$, the relevant expression
+$a_1\pm ja_2$ can have modulus below a sufficiently small fixed
+constant for at most one $j$, since two such values would force both
+entries small. Thus a common good choice exists. Group labels by the
+first good choice and split by the sign of the new $n$. These bounded
+splits are allowed by positive Fourier comparison. Both \eqref{eq:9}
+and \eqref{eq:11} persist with fixed enlarged constants. For $n<0$
+negate both integer coordinates throughout the part, reflecting
+$(x,y)$ as well. This reverses the phase and preserves the absolute
+tests. Henceforth $n>0$ and $|x|\asymp X$.
+
+\paragraph{The fractional transformation.}
+Put
+\[
+ \beta=w-vu,\qquad \beta'=w'-vu',\qquad V=-E^2\beta'/\beta.
+\]
+The prime on $\beta'$ labels the second vector. By separation,
+\eqref{eq:9} and \eqref{eq:12}, $|\beta|\asymp DE$ and
+$|\beta'|\ll D/E$. Since $(\beta x-u(y-vx))^2=n^2$, we have
+\[
+ \frac{x^2}{X(y-vx)}
+ =\frac1X\left(\frac{2u}{\beta}x-\frac{u^2}{\beta^2}(y-vx)\right)
+ +\frac{n^2}{X\beta^2(\beta m+\beta'n)}.
+\]
+The left side is $\lambda/(s-v)$ up to the common reflection sign.
+The linear terms on the right cancel under \eqref{eq:2}, including
+after differentiation. The final fraction equals
+\[
+ D^{-4}\left(\frac{DE}{\beta}\right)^3
+ \frac{n/(ME)}{E^2m/n-V}.
+ \tag{13}\label{eq:13}
+\]
+This is the same type of chart at length $M$ with labels $(n,m)$,
+$z'=E$ and $\nu'=0$. The new slope $E^2m/n$ and pole $V$ are bounded,
+and
+\[
+ |E^2m/n-V|=\frac{E^2|\beta m+\beta'n|}{|\beta n|}\asymp 1
+\]
+because $|y-vx|\asymp X$. Subdivide the pole and slope ranges into
+fixed intervals shorter than a quarter of this lower separation,
+keeping the finitely many separated rectangles that occur.
+At a given $v$ the label splits are allowed by positive comparison.
+Enlarge each resulting part to the full label set on its new rectangle,
+with a common fixed range for $n/(ME)$. Exact horizontal balance
+is preserved by the invertible change of basis.
+
+Write $\widetilde F(V)$ for the new signed sum. The factor
+$(DE/\beta)^3$ has bounded first derivative and modulus comparable
+to one. The determinant gives $|dV/dv|=E^2/\beta^2\asymp D^{-2}$.
+Thus \eqref{eq:13} and the chain rule transfer the two tests to
+\[
+ |\widetilde F|\ll D^4 X^{-A},\qquad
+ |\widetilde F'|\ll D^6(X^{-B}+X^{-A}).
+ \tag{14}\label{eq:14}
+\]
+Here $B\le A$ and \eqref{eq:5} gives
+\[
+ D^4 X^{-A}=M^{-a},\qquad D^6 X^{-B}\le D^6 X^{-B_0}=M^{-b}.
+\]
+The new count is therefore bounded by the counting integrand of $G_M$
+at $V$ with fixed enlarged tolerances. This step retains the first
+derivative test.
+
+\paragraph{Averaging over the images.}
+The determinant also gives
+\[
+ |V+E^2q'/q|=\frac{E^2}{|u\beta|}\ll D^{-2}.
+\]
+At fixed $E$, distinct centers $-E^2q'/q$ are spaced by
+$\gg E^2/(zDE)^2=(zD)^{-2}$, since $|q|\asymp zDE$.
+Their multiplicity is bounded. Indeed $(q,q')=1$, so the reduced
+ratio fixes $(q,q')$ up to simultaneous sign. For each determinant
+sign the choices of $(p,p')$ differ by integer multiples of $(q,q')$.
+But $z^2(p/q-\nu)=w/u$ lies in a bounded interval, so there are
+$O(1)$ such multiples since $z\ge1$. By \eqref{eq:9} and \eqref{eq:12}
+the slope $w/u$ is within $O(D^{-2})$ of $S$, which determines $O(1)$
+grid intervals. The finite coordinate choices change only the constant.
+
+Thus each $V$ lies in $O(z^2)$ images. For a fixed bin and rectangle
+the enlarged label set is the same for every image. Let
+$C_I=\mathcal N_{X,I}(A,B,-)$ in \eqref{eq:7}. Changing variables
+and summing before applying the hypothesis gives
+\[
+ \sum_{I\text{ in bin}} C_I\ll
+ \min(z^2,N_E)D^2 M^{14}E^{12}L_0.
+\]
+H\"older's inequality now gives
+\[
+ \left(\sum_{I\text{ in bin}} C_I^{1/7}\right)^7
+ \le N_E^6\sum_{I\text{ in bin}} C_I
+ \ll X^{14}(E/D)^{12}N_E^6\min(z^2,N_E)L_0.
+ \tag{15}\label{eq:15}
+\]
+For $E\le D$ use \eqref{eq:10} and the $z^2$ overlap bound. The
+factor multiplying $X^{14}L_0$ is $\preceq z^2(1+zE/D)^6\ll z^8$.
+For $E>D$ use $N_E\preceq zD/E$ also for the overlap. The factor
+is then
+\[
+ \preceq (E/D)^{12}(zD/E)^7=z^7(E/D)^5\ll z^{12},
+\]
+since $E\ll zD$. Summing the seventh roots over the logarithmically
+many bins and restoring $X^{d-c}$ in \eqref{eq:7} proves \eqref{eq:8}.
+\end{proof}
+
+\section{Sublevel lengths and closure of the induction}\label{sec:local-sublevel}
+
+\begin{lemma}\label{lem:local-sublevel}
+Suppose the coarse bound \eqref{eq:8} is available for all the stated
+$B,C$. Then
+\[
+ G_X\preceq X^{14}z^{12}L_0.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix a tuple. The function $F$ and all its fixed derivatives are bounded
+on a slightly enlarged pole interval. Put
+\[
+ Q(v)=\prod_{j=1}^{14}(s_j-v),\qquad P(v)=Q(v)F(v).
+\]
+Then $P$ has degree at most thirteen and $|Q|$ is bounded above and
+away from zero there. In particular the tests on $F$ and $F'$ have
+a bounded number of simultaneous components. Indeed after clearing
+denominators their boundaries are controlled by polynomials of bounded
+degree, with identically vanishing conditions allowed.
+
+\paragraph{The part with a small first derivative.}
+First consider the set
+\[
+ |F|\ll X^{-a},\qquad |F'|\le X^{-A/2}.
+\]
+For each component of positive length $l$, clip $-\log_X l$ to
+$[0,a/2]$ and denote the result by $g$. Group the intermediate
+lengths dyadically and put all $l\le X^{-a/2}$ in a single bin.
+Set
+\[
+ u=\frac Aa g,\qquad B=A-u,\qquad C=A-2u.
+\]
+Then $B\ge A/2\ge B_0$ and $0\le C\le B$. We claim that on an
+interval of length comparable to $X^{-u}$ about a point of the
+component one has
+\[
+ |F|\ll X^{-A},\qquad |F'|\ll X^{-B},\qquad |F''|\ll X^{-C}.
+ \tag{16}\label{eq:16}
+\]
+
+For an intermediate component, $|P|\ll X^{-a}$ throughout an interval
+of length $X^{-g}$. Rescale this interval to unit length. Equivalence
+of norms on the space of polynomials of degree at most thirteen gives
+$|P^{(i)}|\ll X^{-a+ig}$ at its center. Combining with the independent
+bounds on derivatives gives
+\[
+ |P^{(i)}|\ll X^{-(a-ig)_+}\qquad(0\le i\le13).
+\]
+Since $(a-ig)_++iu\ge A$ for every $i$ (split at $ig=a$), the finite
+Taylor expansion on the enlarged interval gives
+$|P^{(j)}|\ll X^{-A+ju}$ for $0\le j\le2$. Division by $Q$ proves
+\eqref{eq:16}. The same argument on a unit subinterval works when
+$l\ge1$ and $g=0$. At the upper clipping $g=a/2$ we have $u=A/2$.
+The two fine tests at one point and bounded $F''$ give \eqref{eq:16}
+by Taylor's formula. We may take one-sided intervals or work on a
+fixed enlargement of the pole chart, choosing the length constant
+small enough to preserve separation.
+
+In each bin the fine measure is therefore at most $O(X^{-g+u})$ times
+the corresponding coarse measure. For a fixed tuple the comparison
+intervals overlap at most a bounded number of times, by the component
+bound. Replacing $g$ by a representative of a dyadic bin changes the
+lengths and tolerances only by bounded factors. For the upper clipped
+bin use $l\le X^{-a/2}$, and for $g=0$ use the bounded length of $J$.
+The gain covers the angular loss in \eqref{eq:8}, since
+\[
+ d-c=\left(d-\frac A4+\frac u2\right)_+
+ \le \frac{a-A}{A}u=g-u,\qquad 0\le u\le A/2.
+\]
+By convexity it suffices to check the endpoints $0,A/2$, which give
+$4d\le A$ and $2d\le a-A$. Thus each bin costs
+$\preceq X^{14}z^{12}L_0$, as does their sum over $O(1+\log X)$ bins.
+This includes identically zero $F$ and arbitrary multiple roots.
+
+\paragraph{The remaining part of \texorpdfstring{$G_X$}{the count}.}
+Now suppose $|F|\ll X^{-a}$ and $|F'|\asymp r$ with
+$X^{-A/2}\ll r\ll X^{-b}$. On each of a bounded number of pieces
+$F'$ has constant sign and modulus $\gg r$, giving fine length
+$O(X^{-a}/r)$. About any such point take an interval of length
+comparable to $X^{-A}/r$. Since $F''\ll1$ and $r^2\gg X^{-A}$, the
+derivative remains $O(r)$ there and $|F|\ll X^{-A}$. The measure
+factor is thus $O(X^{A-a})$. Cover $|F'|\ll r$ by
+$O(1+rX^{B_0})\ll X^{B_0-b}$ translates of the test of width
+$X^{-B_0}$. Positive Fourier comparison in Section~\ref{sec:local}
+and \eqref{eq:8} with $B=B_0$ and $C=0$ give a cost
+\[
+ \preceq X^{A-a}X^{B_0-b}X^d X^{14}z^{12}L_0
+ =X^{14}z^{12}L_0
+\]
+by \eqref{eq:6}. Summation over dyadic $r$ finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:local}]
+Keep $\eta$ fixed. Trivially $G_X\ll X^{26}$ since the two horizontal
+balances determine the last label. If
+$G_M\preceq M^{14+\sigma}(z')^{12}$ for all fixed charts,
+Lemma~\ref{lem:local-basis} with $L_0=M^{\sigma}$ up to an arbitrarily
+small power and Lemma~\ref{lem:local-sublevel} give
+\[
+ G_X\preceq X^{14+\mu\sigma}z^{12}.
+\]
+Starting at $\sigma=12$ and iterating finitely often for each desired
+loss gives $G_X\preceq X^{14}z^{12}$, since $\mu<1$.
+For a prescribed loss $X^\varepsilon$ in \eqref{eq:4}, first take
+$\eta<\varepsilon/3$, then choose $j$ with $12\mu^j<\varepsilon/3$
+and allocate the remaining losses over the finitely many steps.
+Constants may depend on these choices and the fixed chart enlargements.
+Covering $|F|\ll X^{-8}$ by $O(X^\eta)$ translates of
+$|F|\ll X^{-a}$ and weakening the derivative test from exponent $4$
+to $b$ proves \eqref{eq:4} by positive Fourier comparison.
+The oscillatory comparison in Section~\ref{sec:local} gives \eqref{eq:1}.
+\end{proof}
+\section{Changing scale in the oscillatory integral}
+
+For $q=10,12,14$ let $\mathcal A_q(X,z;Y)$ denote the average in
+\eqref{eq:1} with power $q$, band $|U|\asymp Y$ and coefficients one
+on a full chart, given by an interval for $\lambda$ and an interval
+for $s$. We allow the fixed chart constants of Section~1, uniformly in
+$\nu$. Write $B_q(a,H)$ for the assertion
+\[
+  \mathcal A_q(X,z;X^a)\preceq X^{q+H}z^{q-2}
+       \qquad (1\le z\ll X).
+  \tag{17}\label{eq:17}
+\]
+Bounded factors in $X^a$ are immaterial. We will also use the assertion
+uniformly over compact parameter ranges.
+
+\begin{lemma}
+Let $5/2\le a\le14$, $0\le d\le\min(.4,a/6)$,
+$\mu=1-d/2$ and $a'=(a-2d)/\mu$. For bounded $H'\ge0$,
+\[
+  B_q(a',H')\quad\Longrightarrow\quad
+  B_q\bigl(a,\mu H'+(q/2-6)_+d\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Horizontal multipliers.}
+At each fixed pair of vertical variables, a half-plane cut on the
+integer frequencies is bounded on $L^q(\T^2)$ with cost depending only
+on $q$. Indeed, on the finite frequency set we may move the boundary
+off the points and choose a rational normal without changing the cut.
+Complete its primitive integer normal to a unimodular matrix. In the
+new coordinates, modulation and the one-dimensional Riesz projection
+theorem give the assertion. We may compose a bounded number of these
+cuts. In particular they give interval restrictions in $\lambda$ and
+$s$, since $\ell>0$.
+
+On a bounded rectangle in $(\lambda,s)$ a smooth multiplier $m$ thus
+costs at most a constant times
+\[
+  \|m\|_\infty+\|\partial_\lambda m\|_\infty+
+  \|\partial_s m\|_\infty+\|\partial_\lambda\partial_s m\|_\infty .
+\]
+Apply the fundamental theorem of calculus in both variables from a
+corner and integrate the resulting interval projections. This works
+also in rescaled angular coordinates. Cuts and multipliers can depend
+on the vertical variables. A supremum depending on the horizontal
+point will be treated separately in Section~7.
+
+\paragraph{Localization within the band.}
+Write $Y=X^a$. Cover the vertical region by cells $C$ of widths
+$\sqrt Y$ in $U$ and $Y^{-1/2}$ in $v$, centered at $(U_C,c)$.
+Set $A=U$ and $B=U(v-c)$. The exact identity
+\[
+  \frac{\lambda U}{s-v}
+  =\frac{\lambda A}{s-c}+\frac{\lambda B}{(s-c)^2}
+     +\frac{\lambda U(v-c)^2}{(s-v)(s-c)^2}
+\]
+allows removal of the last exponential in horizontal norm, since
+$|U|(v-c)^2\ll1$ and the pole is separated. The absolute Jacobian
+is $|U|\asymp Y$. The image fits a square of side $O(\sqrt Y)$ about
+$(U_C,0)$. Majorize its indicator by
+$|\psi((A-U_C)/\sqrt Y,B/\sqrt Y)|^q$, with a common Schwartz
+function $\psi$ whose Fourier support is a sufficiently small compact
+neighborhood of zero.
+
+Apply cubic cone decoupling as in Section~2 to the sum with the first
+two vertical terms, multiplied by this cutoff. Indeed, after converting
+the horizontal frequencies to $(\lambda,\lambda s)$, the four entries
+divided by $\lambda$ become a basis of cubic polynomials on multiplication
+by $(s-c)^2$. The vertical thickening $O(Y^{-1/2})$ fits the mesh
+$X^{-d}$ since $X^{3d}\le\sqrt Y$. Take the horizontal periodic limit
+as in Section~2. For $q\le12$ use \cite[Corollary~2.13]{K}. For $q=14$
+interpolation with infinity costs $X^{d/14}$ in norm. The grid in $s$
+is common to all cells.
+
+To give the normalization explicitly, let $F_{C,I}$ be the sum with
+the first two vertical terms on a sector $I$, and set
+\[
+  P_{C,I}=\frac1Y\int_{\R^2}
+  \left|\psi\left(\frac{A-U_C}{\sqrt Y},\frac B{\sqrt Y}\right)\right|^q
+  \|F_{C,I}(\cdot\,;A,B)\|_{L^q(\T^2)}^q\,dA\,dB .
+\]
+Each original cell has area comparable to one. The Jacobian and the
+ambient probability normalization give weight $O(1/Y)$ per such
+normalized cell integral. Thus the decoupled bound is
+\[
+  \mathcal A_q(X,z;Y)\preceq X^{(q/2-6)_+d}
+  \frac1Y\sum_C\left(\sum_I P_{C,I}^{2/q}\right)^{q/2}.
+\]
+On each output sector truncate the cutoff at an $X^\kappa$ dilation
+for arbitrarily small $\kappa>0$. By rapid decay and the $O(X^2)$
+site bound the tails are negligible even after summing over the
+polynomially many cells and sectors. On the dilation $|A|\asymp Y$
+and $v=c+B/A$ satisfies $|v-c|\ll X^\kappa/\sqrt Y$. The inverse
+residual multiplier costs $O(X^{4\kappa})$ in norm by the mixed
+derivative bound. The pulled-back cells have overlap $O(X^{2\kappa})$
+on a fixed slightly enlarged vertical chart with the same separation
+property. Hence $Y^{-1}\sum_C P_{C,I}\preceq C_I$, where $C_I$ is
+the original oscillatory moment on $I$ with these common enlarged
+vertical ranges. An empty sector gives zero, and a nonempty one has
+$C_I\ge1$ by horizontal orthogonality, so the tails can be absorbed.
+This sums the positive integrals before enlarging the chart, as in
+\cite[(II.4.7)]{H}. Minkowski's inequality in the cell index, with
+exponent $q/2$, gives
+\[
+  \mathcal A_q(X,z;Y)\preceq X^{(q/2-6)_+d}
+       \left(\sum_I C_I^{2/q}\right)^{q/2}.
+  \tag{18}\label{eq:18}
+\]
+
+\paragraph{Reassembly after the basis change.}
+Put $D=X^{d/2}$ and $M=X/D=X^\mu$. If $D$ is bounded, the lengths
+and bands are comparable and we may change the fixed chart constants
+in the hypothesis. Otherwise use the geometry of Section~3 in sectors
+of width $D^{-2}$. For each dyadic bin $E\ge M$ there are $O(ME)$
+possible labels per sector. Horizontal orthogonality fixes the last
+label once the other $q-1$ are chosen. By \eqref{eq:10} the bin costs
+inside \eqref{eq:18}, before the decoupling factor,
+\[
+  N_E^{q/2}(ME)^{q-1}
+  \preceq X^q\frac{(1+zE/D)^{q/2}}{ME}
+  \ll X^q z^{q-2}.
+\]
+Indeed the nonconstant power in the ratio is
+$O(z^{q-1}/X)$ by $E\ll zD$ and $MD=X$.
+
+For $E<M$, choose for each label the first eligible shear in
+\eqref{eq:12} and split signs. This partitions the sector into a
+bounded union of pieces defined by boundedly many linear inequalities.
+The unimodular change of integer frequencies preserves horizontal Haar
+measure, and the terms linear in the labels in the derivation of
+\eqref{eq:13} translate the horizontal torus. The new variables are
+\[
+ U'=\pm D^{-4}(DE/\beta)^3 U,\qquad
+ V=-E^2\beta'/\beta,\qquad |U'|\asymp D^{-4}Y=M^{a'} .
+\]
+Since $|dV/dv|\asymp D^{-2}$ and $|\partial U'/\partial U|\asymp
+D^{-4}$, the normalized measure $dU\,dv/Y$ costs $O(D^2)$ relative
+to $dU'\,dV/M^{a'}$.
+
+On each of the finitely many separated rectangles of Section~3 the
+pulled-back labels are cut out of a full chart in $(n,m)$ by linear
+inequalities. Bound the restricted horizontal norm by that of the
+full chart using the projections above. At fixed $E$ and on a fixed
+rectangle the latter integrand at $(U',V)$ is common to all sectors,
+with $z'=E$ and $\nu'=0$. Enlarge the $U'$ bands to common bands
+and keep the pole images inside the integral. Their multiplicity is
+$O(\min(z^2,N_E))$ by Section~3. Applying $B_q(a',H')$
+after summing these integrals and using H\"older gives
+\[
+\begin{aligned}
+ \left(\sum_{I\text{ in bin}} C_I^{2/q}\right)^{q/2}
+ &\preceq N_E^{q/2-1}\min(z^2,N_E)D^2 M^{q+H'}E^{q-2}\\
+ &=X^q M^{H'}(E/D)^{q-2}N_E^{q/2-1}\min(z^2,N_E)\\
+ &\preceq X^q M^{H'}z^{q-2}.
+\end{aligned}
+\]
+For the last step use \eqref{eq:10}. When $E\le D$ the factor
+after $X^q M^{H'}$ is $\preceq z^2(1+zE/D)^{q/2-1}$, sufficient
+for $q\ge6$. When $E>D$ use the bound $N_E$ for the minimum to
+get $\preceq z^{q/2}(E/D)^{q/2-2}$ and recall $E\ll zD$.
+Combining the logarithmically many bins in \eqref{eq:18} proves the
+lemma.
+\end{proof}
+
+\begin{proposition}
+Uniformly in the indicated ranges we have
+\begin{align}
+ B_{14}\bigl(a,(8-a)/2\bigr)
+   &\qquad (7.3\le a\le8), \tag{19}\label{eq:19}\\
+ B_{12}(a,0)
+   &\qquad (4\le a\le14). \tag{20}\label{eq:20}
+\end{align}
+If $B_{10}(6v_0,H_0)$ holds with $v_0=.44$ and $H_0\ge0$,
+then
+\[
+ B_{10}\left(6v,H_0\frac{2-3v}{2-3v_0}\right)
+   \qquad(v_0\le v\le2/3).
+ \tag{21}\label{eq:21}
+\]
+\end{proposition}
+
+\begin{proof}
+At order fourteen use $d=(8-a)/2\le .35$ in Lemma~6. This gives
+$a'=8$, so Proposition~2 supplies the input.
+
+For the base case of order twelve, $12\le a\le14$, apply
+\eqref{eq:18} directly to mesh $X^{-2}$. Its proof only needs
+$3d\le a/2$, valid for $d=2$ here. The restriction $d\le .4$
+concerns the subsequent lattice change. We may keep any fixed
+subset of rays throughout the proof of \eqref{eq:18}, since the
+horizontal multipliers act on the sum with that subset.
+
+Group the rays $h/\ell$ by dyadic $g\asymp Xz/q_0$ for reduced
+denominator $q_0$. A ray supports $O(g)$ sites. Distinct reduced
+fractions in the group differ by $\gg(g/(Xz))^2$, so the normalized
+slopes have spacing $\gg g^2/X^2$. Thus there are $O(1+X^2/g^2)$
+rays and $O(1)$ per final interval. By horizontal orthogonality
+each occupied interval contributes $O(g^{11})$ to its own twelfth
+moment. The group therefore costs
+\[
+  \preceq g^{11}(1+X^2/g^2)^6
+    \ll g^{11}+X^{12}/g\ll X^{12}z^{10},
+\]
+since $1\ll g\ll Xz$ and $z\ll X$. Sum the dyadic groups by the
+triangle inequality in norm.
+
+The scale law in Lemma~6 is
+\[
+  a'-4=(a-4)/\mu,\qquad M^{a'-4}=X^{a-4}.
+\]
+At order twelve use $d=1/4$, hence $\mu=7/8$, repeatedly while
+$4\le a<12$. Stop on reaching $a\ge12$ (the first such exponent
+is $<4+8/(7/8)<14$) or when the current length is at most
+$X^\delta$ for an arbitrarily small fixed $\delta>0$. In the latter
+case the trivial site bound at length $P$ gives $O(P^{24})$, at
+most $O(X^{12\delta})$ times the desired bound at $P$. The number
+of steps is bounded in terms of $\delta$ alone, so the chart changes
+and small power losses are allowed. This includes $a=4$.
+
+At order ten write $a=6v$. Now $2-3v'=(2-3v)/\mu$, so for
+$v<2/3$ the new exponent moves downwards. Take $d=1/4$, reducing
+the last step if necessary to land at $v_0$. If this endpoint is
+reached, the product of the successive $\mu$'s is
+$(2-3v)/(2-3v_0)$, giving \eqref{eq:21}. Otherwise stop at the
+same length threshold, including when $v=2/3$, and absorb the
+trivial excess $O(X^{10\delta})$. Neither iteration incurs a
+decoupling power.
+\end{proof}
+\section{The tenth moment at smaller vertical scales}
+
+Write $W=X$, $t=z$, $\bar v=\nu$, $L=Wt$, $d_0=t^{-2}$ and
+$Y=W^{6v}$. Here $v$ is a scale exponent and the pole is denoted by $V$.
+The shear $h\mapsto h-\lfloor\bar v\rfloor\ell$ reduces $\bar v$ modulo
+one, preserving reduced denominators and horizontal Haar measure.
+Use the site coordinates
+\[
+ \lambda=\ell/L,\qquad s=(h/\ell-\bar v)/d_0,\qquad r_I=\bar v+d_0s_I
+\]
+where $s_I$ is the center of an interval $I$ in the slope chart.
+For $D=|I|$ write
+\[
+ S_I=\sum_{s\in I} a\bigl(\lambda,(s-s_I)/D\bigr)
+ e\left(\ell x_1+hx_2+\frac{\lambda U}{s-V}\right),
+ \qquad x\in\T^2 .
+\]
+The fixed chart cuts in $\lambda,s$ are understood. A static symbol $a$
+is independent of $x,U,V$ and has $C^2$ norm at most one on the normalized
+rectangle. Bounded factors in $L$ can be absorbed in the radial chart
+and the vertical parameter. By conjugation we can take $U\asymp Y$.
+
+\begin{proposition}
+For $.428\le v\le 2/3$ we have $B_{10}(6v,H(v))$, with
+\[
+ H(v)=
+ \begin{cases}
+ \dfrac{13}{4}-\dfrac{607}{120}v & (.428\le v\le .44),\\[4pt]
+ H(.44)\dfrac{2-3v}{2-3\cdot .44} & (.44<v\le 2/3).
+ \end{cases}
+ \tag{22}\label{eq:22}
+\]
+The estimate allows a smooth symbol in normalized site coordinates.
+\end{proposition}
+
+The symbol assertion follows from the horizontal multiplier bound of
+Section~5. By \eqref{eq:21} it suffices to prove the first branch.
+Throughout the proof take $.428\le v\le .44$.
+
+\subsection{Grids and spatial estimates}
+
+Use nested grids of widths $D_j$, branching ratios $B_j$ and population
+parameters $M_j$, with ideal values
+\[
+ \begin{gathered}
+ (v_0,v_1,v_2,v_3)=(0,v,5v/3,2v),\qquad
+ (b_1,b_2,b_3)=(v,2v/3,v/3),\\
+ D_j=W^{-v_j},\qquad B_j=D_{j-1}/D_j=W^{b_j},\qquad M_j=W^2D_j .
+ \end{gathered}
+\]
+Round to nested dyadic scales and pad with empty intervals. We may
+split the charts a bounded number of times, taking one root per piece.
+For localization use the slightly larger last width
+$D_3\asymp Y^{-(1-\kappa)/3}$ with $\kappa>0$ arbitrarily small.
+Use the actual widths in grid sums, ratios and normalizations.
+We suppress $W^{O(\kappa)}$ in power comparisons, choosing $\kappa$
+sufficiently small for any prescribed loss. The ray cutoff always uses
+$M_*=W^{2-2v}$, the ideal $M_3$. Each actual last interval splits into
+$W^{O(\kappa)}$ ideal ones. The triangle inequality, restriction of
+symbols and the power mean inequality thus transfer both pointwise and
+averaged upper bounds from the ideal grid at this cost.
+
+A ray is a reduced fraction $h/\ell=a'/q'$. On a dyad $L/q'\asymp g$
+there are $O(g)$ sites per ray, and distinct normalized slopes are
+separated by $\gg g^2/W^2$ by the integer determinant condition.
+Thus the population in width $D$ is $O(g+W^2D/g)$ on this dyad.
+Set aside the rays with $q'\le L/\sqrt{M_*}$. Summing the geometric
+bounds for $1\ll g\ll\sqrt{M_*}$ gives $O(M_j)$ retained sites per
+level-$j$ interval. We retain this whole union, so that restoring the
+omitted rays later recovers the full interval cuts.
+
+Choose once and for all rectangles in $(U,V)$,
+\[
+ \mathcal Q_0\Subset\mathcal Q_1\Subset\mathcal Q_2\Subset\mathcal Q_3,
+\]
+starting with the given rectangle. Each inclusion has fixed positive
+margin in $(U/Y,V)$, and all rectangles have sides comparable to $Y,1$
+with $U\asymp Y$ and $|s-V|\asymp1$ even on slightly enlarged slope
+charts. For retained sums define
+\[
+ Z(I,q)=M_j^{-q/2}\sup_a\Avg_{\T^2\times\mathcal Q_j}|S_I|^q,
+ \qquad Z_{j,q}=D_j\sum_{I} Z(I,q),\qquad F_0=2-4v .
+\]
+Here and below a grid sum at level $j$ uses all its intervals.
+We shall prove, for $q=8,10$ and $1\le K_j\le B_j$,
+\[
+ Z_{j-1,q}\preceq \frac{K_j}{B_j}Z_{j,q}
+ +\sum_{\substack{K_j\lesssim k\lesssim B_j\\ k\ \mathrm{dyadic}}}
+ \frac{k}{B_j}D_j\sum_I N_j(I,k)Z(I,q-2).
+ \tag{23}\label{eq:23}
+\]
+Here $M_jN_j(I,k)$ bounds a localized second moment, including a
+maximum over neighboring children specified below.
+
+\paragraph{Freezing the pole.}
+Fix a parent $P$ of width $\Delta=D_{j-1}$, center $S_0$, and put
+$D=D_j$, $B=B_j$, $M=M_j$. Divide $\mathcal Q_{j-1}$ into cells $C$
+of widths comparable to $H_A,\beta$ in $U,V$, where
+\[
+ H_A=Y^{1-\kappa},\quad
+ (H_{B,1},H_{B,2},H_{B,3})=(Y^{1/2},Y^{5/6},Y^{1-\kappa}),
+ \quad H_B=H_{B,j},\quad \beta=H_B/Y .
+\]
+Thus $H_A\ge H_B$, $Y\beta^2\Delta^4\ll1$ and $D\asymp H_B^{-1/3}$.
+For center $(U_C,c)$ put $z_0=S_0-c$, $d=V-c$ and
+\[
+ A_{\rm v}=U\frac{1-4d/z_0}{(1-d/z_0)^4},\qquad
+ B_{\rm v}=\frac{Ud}{(1-d/z_0)^4}.
+\]
+Up to an affine function of $s$, the difference between $U/(s-V)$
+and $A_{\rm v}/(s-c)+B_{\rm v}/(s-c)^2$ is
+\[
+ \frac{Ud^2(s-S_0)^4}{(S_0-V)^4(s-V)(s-c)^2}.
+\]
+Indeed subtraction of this expression cancels the principal parts
+at $V$ and $c$ and leaves growth at most linear at infinity. After multiplication by
+$\lambda$ the affine term translates $x$. The remaining exponential
+and its inverse have bounded derivatives through order two in
+$\lambda,(s-S_0)/\Delta$ on the cell. By the horizontal multiplier
+argument of Section~5 we may therefore pass in horizontal norm to
+the frozen sum $G_P$ with phase
+\[
+ \ell x_1+hx_2+\lambda\left(\frac{A_{\rm v}}{s-c}
+                   +\frac{B_{\rm v}}{(s-c)^2}\right)
+\]
+and the same symbol. Use $G_I$ for its restriction to a child.
+The image of $C$ lies in a box about $(U_C,0)$ of widths
+$O(H_A),O(H_B)$. The absolute Jacobian is
+$|U||1-d/z_0|^{-8}\asymp Y$, and the inverse has
+$d=z_0B_{\rm v}/(z_0A_{\rm v}+4B_{\rm v})$.
+
+\paragraph{Localization and projection.}
+Multiply the frozen sum by a product of Schwartz cutoffs in
+\[
+ x/R_x,\qquad (A_{\rm v}-U_C)/H_A,\qquad B_{\rm v}/H_B
+\]
+with sufficiently small compact Fourier supports in these scaled
+variables and moduli bounded below on the needed boxes. Such cutoffs
+are obtained by dilating the inverse transform of a smooth bump of
+nonzero integral. Let $R_x$ tend to infinity after normalizing by
+$R_x^2H_AH_B$. Periodicity in $x$ gives the Haar integral in this
+limit, up to the mass of the horizontal weight.
+
+Under a linear frequency map $\mathcal L$ the unthickened frequencies
+are $\varrho\,\nu(r)$, where
+\[
+ \nu(r)=(1,r,r^2/2,r^3/6),\qquad
+ \varrho=\mathrm{const}\cdot\lambda/(s-c)^2 .
+\]
+Here $r$ is an affine rescaling of $(s-S_0)/\Delta$ into the interior
+of $[0,1]$. Indeed, convert the horizontal coordinates to
+$(\lambda,\lambda s)$ and multiply the four basis functions by
+$(s-c)^2$ to obtain a basis of the cubic polynomials. Initial fixed
+subdivisions of the charts allow a fixed dilation on each piece putting
+$\varrho$ strictly inside $(1/2,1)$ uniformly in the cells.
+After a radial dilation this is the cone of \cite[Section 1.2]{JO} in
+dimension four. Take radius $R=B^3$ and mesh $\alpha=B^{-1}$.
+
+For a plate centered at $r_0$ let $T_{r_0}$ have columns
+$\alpha^i\nu^{(i)}(r_0)$, $0\le i\le3$. The ray in this frame has
+coordinates $\varrho((r-r_0)^i/(i!\alpha^i))_{i=0}^3$.
+For the cutoff matrix $J=\operatorname{diag}(R_x^{-1},R_x^{-1},
+H_A^{-1},H_B^{-1})$ we have
+\[
+ \|T_{r_0}^{-1}\mathcal LJ\|
+ \ll \alpha^{-3}\Delta^{-3}H_B^{-1}+C_{L,d_0,\Delta,\alpha}R_x^{-1}
+ \ll 1
+\]
+for sufficiently large $R_x$. The change of polynomial basis before
+rescaling is uniformly bounded, and the rescaling costs $O(\Delta^{-3})$.
+The same estimate holds at the ray parameter itself. Thus the
+thickening fits inside the prescribed cone by choosing small cutoff
+supports. On the resulting support a smooth plate partition can be
+taken in the ratio $\zeta_1/\zeta_0$ of cone coordinates, subordinate
+to overlapping angular intervals of length $O(\alpha)$. In the plate
+frame $(\zeta_1/\zeta_0-r_0)/\alpha$ is the first angular coordinate
+divided by the radial coordinate.
+
+In particular the projection multiplier at
+$\mathcal L(\text{ray}+J\xi)$ has uniformly bounded derivatives of
+each fixed order in the bounded cutoff variable $\xi$ and in
+$\lambda,(s-s_I)/D$ on each incident child. Insert smooth extensions
+on a fixed larger rectangle in the child variables and expand the
+multiplier there in a Fourier series. Integrating by parts also in
+$\xi$ shows that for the localized function $f$,
+\[
+ |f_\vartheta|\ll P_C\sum_{I,m} w_m |G_{I,m}| .
+\]
+Here $P_C\le1$ is a product of polynomially decaying weights in the
+three scaled arguments above with arbitrarily large fixed decay order,
+$w_m$ decreases faster than any required fixed power of $1+|m|$, and
+$G_{I,m}$ inserts a fixed Fourier character of the two child variables
+in $G_I$. Periods and modes are independent of the cell. Each plate
+meets boundedly many children and conversely. The original symbol
+stays inside $G_{I,m}$ and its new $C^2$ bound is $O((1+|m|)^2)$.
+The Jacobians of the linear change cancel on pulling back the
+integrals, including the volume and normalized weight of each spatial
+box.
+
+\paragraph{Reassembly and the square sum.}
+Let $\mathcal A_C$ mean Haar integration in $x$ and integration in
+$A_{\rm v},B_{\rm v}$ against the vertical part of $P_C$ divided by
+$H_AH_B$. For any fixed child symbol and fixed set of sites, uniformly
+for $p=4,6,8,10$,
+\[
+ \sum_C\frac{|C|}{|\mathcal Q_{j-1}|}\mathcal A_C(|G_I|^p)
+ \preceq \Avg_{\T^2\times\mathcal Q_j}|S_I|^p .
+\]
+To see this, truncate the weight at a $Y^\eta$ dilation,
+$0<\eta<\kappa/4$. The discarded integral is negligible by rapid
+decay and the polynomial site bound (also relative to the horizontal
+$p$th moment by orthogonality and Cauchy). On the enlarged box the
+inverse has $|d|\ll Y^\eta\beta$ and
+$|U-U_C|\ll Y^\eta H_A$ since $H_B\le H_A$. These boxes pull back
+inside $\mathcal Q_j$ for large $W$, with overlap $O(Y^{2\eta})$.
+The inverse multiplier now costs $Y^{O(\eta)}$ by the same residual
+identity. The Jacobian cancels the normalization since
+$|C|\asymp H_AH_B/Y$. Sum the positive integrals with the original
+symbol still fixed. In particular for a projected term this argument
+uses one and the same mode $m$ in every cell. Only after this sum
+do we bound by the supremum on $\mathcal Q_j$, paying the polynomial
+mode cost from the summable weights. This passage is made separately
+from $\mathcal Q_0$ to $\mathcal Q_1$, from $\mathcal Q_1$ to
+$\mathcal Q_2$ and from $\mathcal Q_2$ to $\mathcal Q_3$.
+
+For the ordinary square sum apply \cite[Corollary 2.13]{K} directly
+to the cutoff sums on the children. Move the radial coordinate last
+and dilate by two, so it belongs to $[1,2]$. The plate calculation
+above puts each support in the required conical set with a constant
+multiple of the mesh. Split centers into boundedly many separated
+families and complete each to a covering by adding zero terms.
+The allowed range extends to $p=12$ for the cubic. Minkowski in the
+cell index moves the square sum outside the $p$-norm, so reassembly
+and $M_{j-1}=BM$ give
+\[
+ Z(P,p)\preceq
+ \left(\frac1B\sum_{I\subset P}Z(I,p)^{2/p}\right)^{p/2}
+ \le \frac1B\sum_{I\subset P}Z(I,p).
+ \tag{23a}\label{eq:23a}
+\]
+The same proof works for any fixed subset of rays with the corresponding
+moments.
+
+For an omitted dyad $g\gg\sqrt{M_*}$, each terminal interval
+meets $O(W^{O(\kappa)})$ rays. On one ray the tenth norm is
+$O(g^{9/10})$ by horizontal orthogonality and the trivial bound.
+Iterating the first inequality of \eqref{eq:23a} and using separation
+bounds the unnormalized tenth norm on the dyad by
+\[
+ \preceq g^{9/10}(1+W^2/g^2)^{1/2}\ll W+L^{9/10}.
+\]
+This also bounds the sum over omitted dyads up to an arbitrarily
+small loss. Its tenth power fits $W^{10}t^8$ since $t\ll W$.
+
+\paragraph{A row calculation at the terminal width.}
+Use the ideal $D=W^{-2v}$ and $M=W^2D$ for the next two estimates.
+Put $Q_f=tW^{2v-1/3}$ and $P_f=L/Q_f=W^{4/3-2v}$.
+On a row $b=qh-a\ell$ with $(q,a)=1$, parameterized by the integer
+step $(q,a)$, the nonlinear phase is
+$(Ud_0/L)\ell^2/(h-u_0\ell)$ with $u_0=\bar v+d_0V$. The second
+derivative of the full phase in the row parameter is
+\[
+ \frac{2Ud_0 b^2}{L(h-u_0\ell)^3},
+ \qquad
+ \left|\frac{2Ud_0 b^2}{L(h-u_0\ell)^3}\right|
+ \asymp \frac{Yb^2}{L^4d_0^2}=\frac{b^2}{P_f^3}.
+\]
+On any interval of $n_b$ sites of a nonzero row, the second derivative
+test and partial summation therefore give
+$O(n_b|b|P_f^{-3/2}+P_f^{3/2}/|b|)$, since both symbol coordinates
+vary monotonically over bounded intervals.
+
+This gives $\sup |S_I|\preceq MP_f^{-1/2}$ for the
+retained sum. Partition physical slopes by the Farey fractions $a/q$
+of order $\lfloor Q_f\rfloor$, using mediants for boundaries and
+integer translates as needed. Neighboring denominators sum to more
+than the order and the neighboring determinant has modulus one,
+so $|h/\ell-a/q|\ll1/(qQ_f)$ and $|b|\ll P_f$. At most
+$O(1+d_0DQ_f^2)=O(M/P_f^2)$ cells meet $I$, by spacing and the two
+possible partial cells. On nonzero rows all sites have reduced
+denominator $>Q_f>L/\sqrt M$, hence all interval cuts still give an
+interval of the row. The first terms sum to $O(MP_f^{-1/2})$ by
+disjointness and the second to $O((M/P_f^2)P_f^{3/2}\log(2P_f))$.
+For $b=0$ the dyads $L/\sqrt M<q\le Q_f$ contribute in total
+$O(\sqrt M+M/P_f)$ by ray separation. This proves the stated bound.
+
+\paragraph{Terminal fourth moment.}
+We claim $Z(I,4)\preceq tW^{F_0}$, even with arbitrary fixed site
+coefficients of modulus at most one. Fix $V$, put
+$\delta\asymp Y^{-1/2}$, $B_4=D/\delta\asymp W^v$ and
+$M_4=W^2\delta$, and split into ray dyads as above.
+The frequencies $\lambda(1,s,1/(s-V))$ are linearly equivalent to a
+quadratic cone, since multiplication by $s-V$ gives a quadratic basis.
+Use the preceding cutoff and plate argument with dimension three,
+degree two, parent width $D$, mesh $\delta/D$ and $U$-window of
+width $Y$. Indeed $(D/\delta)^2D^{-2}Y^{-1}\asymp1$ controls the
+thickening. Reflect the sheet if necessary and normalize the radial
+coordinate, now proportional to $|\lambda/(s-V)|$, as before.
+
+If $\sqrt{M_4}<g\ll\sqrt M$, each $\delta$-interval meets $O(1)$ rays
+and $O(M/g^2)$ intervals are occupied. The quadratic square sum
+\cite[Corollary 2.13]{K} at order four and horizontal orthogonality
+give fourth power $\preceq (M/g^2)^2 g^3\ll M^2$.
+For $g\le\sqrt{M_4}$ each $\delta$-interval contains $O(M_4)$ sites.
+Use the cone square function theorem of Guth, Wang and Zhang
+\cite{GWZ} at $p=4$ and radius $(D/\delta)^2$. The quadratic cone
+is linearly equivalent to the circular cone by the change from
+$(a,b,c)=(\lambda,\lambda s,\lambda s^2)$ to $(2b,a-c,a+c)$,
+with fixed radial subdivisions and dilations as necessary.
+Angular lengths are comparable on the bounded chart. The fourth
+power on the right is the integral of $(\sum_\vartheta
+|f_\vartheta|^2)^2$ up to the allowed loss. The projection estimate
+and Cauchy give a sum over ordered pairs $K,K'$ of $\delta$-intervals
+of integrals of $|S_K|^2|S_{K'}|^2$ with bounded static coefficients
+and summable mode weights. Here one can majorize the vertical decay
+by a nonnegative integrable weight of scale $Y$ with Fourier support
+$O(1/Y)$, using a sufficiently high power of the sum of two squared
+sinc functions translated by half a period. Take the horizontal
+periodic limit. Pairs within boundedly many steps cost $O(B_4M_4^3)$
+by orthogonality and the population bound.
+
+For centers $u,u'$ separated by $k\delta$ farther apart, denote by
+$(a,b)$ the integer difference of the sites in $K$. Write $\mathcal D(f)$
+for the signed sum of $\lambda f(s)$ over the four sites in the expansion.
+The two horizontal balances and the vertical support require
+\[
+ \mathcal D(1)=\mathcal D(s)=0,\qquad
+ |\mathcal D((s-V)^{-1})|\ll\delta^2 .
+\]
+Replacing slopes by their centers in the exact conditions gives
+$|a|\ll L/k$. The test $F(s)=(s-u')^2/(s-V)$ lies in the span of
+the three functions with bounded coefficients and vanishes twice at
+$u'$. Expanding at $u$ on $K$ gives
+\[
+ F(u)\frac aL+F'(u)\frac{b-r_Ka}{Ld_0}=O(\delta^2).
+\]
+Since $|F'(u)|\asymp k\delta$ and
+$F(u)/F'(u)=(u-u')/2+O(k^2\delta^2)$, we get
+\[
+ |a|\ll L/k,\qquad |b-(r_K+r_{K'})a/2|\ll Ld_0\delta/k .
+\]
+Here $k^2\delta\ll W^{-v}$ and $Ld_0\delta\asymp t^{-1}W^{1-3v}=o(1)$.
+
+Fix the signed displacement. The midpoint slope advances by $d_0\delta$
+per step. For $a\ne0$ there are $O(1+|a|d_0D)$ possible $b$, each
+occupying $O(1+L/(k|a|))$ positions. Including the zero difference,
+the mean number of labels over the $B_4$ positions is at most
+\[
+ \ll 1+\frac1{B_4}\sum_{1\le a\ll L/k}
+ (1+ad_0D)\left(1+\frac L{ka}\right)
+ \preceq 1+\frac L{B_4 k}+\frac{M_4}{k^2}.
+\]
+A label fixes the second site in each pair once the first is chosen.
+Multiply by $O(M_4^2)$, sum over positions and displacements and
+divide by $M^2=B_4^2M_4^2$. Including nearby pairs gives
+$\preceq 1+L/B_4^2+M_4/B_4\ll tW^{F_0}$ since $1-2v\le F_0$.
+Sum dyads by the triangle inequality and average in $V$.
+
+\paragraph{From the amplitude estimate to the spatial inequality.}
+We need the following estimate only for $q=8,10$. The argument
+uses Theorem 1.8 of the preprint by Jeong and Oh \cite{JO}.
+We include the conversion because the boxes in that theorem are
+smaller than the ones we need for the lattice count.
+
+Work first in the cone coordinates above, with $B$ dyadic,
+$\alpha=B^{-1}$ and $R=B^3$. Fixed changes of scale do not affect
+the estimates. For a function $f$ localized as above, write $f_i$
+for its smooth angular pieces of width $\alpha$. We have
+\[
+ \int_{\R^4}|f|^q
+ \ll_\epsilon B^{q/2-2+\epsilon}
+ \int_{\R^4}\left(\sum_i|f_i|^{q/2}\right)^2 .
+ \tag{23b}\label{eq:23b}
+\]
+To see this, dilate the frequencies by two so that the radial
+coordinate lies in $(1,2)$. We may work with the sharp partition
+of \cite[Section 1.2]{JO}. Indeed one can split a smooth partition
+into a bounded number of families, each having at most one piece
+in any cap of a fixed coarser mesh $C\alpha$, with the whole piece
+inside that cap. Use two translated grids to avoid endpoints and
+separate pieces meeting the same cap by coloring. Translation in the
+angular parameter is a linear shear by the binomial formula. We
+work inside a fixed interior chart, so the translations of size
+$O(C\alpha)$ are harmless, and bounded $B$ is trivial. Apply the
+sharp estimate to the sum of each family and add by the triangle
+inequality. Here $C$ is fixed and dyadic. For each family take
+$B'=B/C$ and $R'=(B')^3$ and relabel them $B,R$ for this step.
+
+Here is the layer integral argument of \cite[Section 13]{JO}
+applied to cones. For each dyadic $s\in[B^{-1},1]$ and cap $\tau$
+of width $s$, put $S_\tau=\sum_{i\subset\tau}|f_i|^2$. For the
+averaging tiles $U$ of \cite[(1.4)]{JO} put
+\[
+ A_U=|U|^{-1}\int S_\tau^{7/4}W_U,
+ \qquad \int W_U=|U|,\quad \sum_{U\parallel U_{\tau,R}}W_U\ll1 .
+\]
+For $d=3$ the exponent in \cite[(1.10)]{JO} is seven. At height
+$a>0$ the integral of $|f|^7$ on $\{|f|>a\}$ is bounded, up to
+$O_\eta(R^\eta)$, by the sum of $|U|A_U^2$ over tiles with
+$a\ll_\eta R^\eta s^{-1}A_U^{2/7}$, since at most $O(s^{-1})$
+caps are occupied. Integrate against $(q-7)a^{q-8}\,da$ on $(0,\infty)$.
+Taking $\eta$ sufficiently small, then applying Jensen's inequality
+and summing the weights, gives
+\[
+ \int |f|^q\ll_\epsilon B^{\epsilon/2}
+ \sum_{s,\tau}s^{7-q}\sum_{U\parallel U_{\tau,R}}|U|A_U^{2q/7}
+ \ll_\epsilon B^{\epsilon/2}\sum_{s,\tau}s^{7-q}\int S_\tau^{q/2}.
+\]
+By H\"older the last integrand is at most
+$(CBs)^{q/2-2}(\sum_{i\subset\tau}|f_i|^{q/2})^2$.
+Since $7-q+q/2-2=5-q/2\ge0$, summing first in $\tau$ and then
+over dyadic $s$ proves \eqref{eq:23b}.
+
+\paragraph{The larger spatial boxes.}
+We give the Fourier argument for the cubic cone explicitly, following
+the geometric decomposition in \cite[Section 4]{G}.
+For a frequency $\xi$ define $u_j(r)$ by
+$\xi=\sum_{j=0}^3 u_j(r)\nu^{(j)}(r)$. These are polynomials of
+degree at most three in $r$, with $u_{j+1}'=-u_j$ for $0\le j<3$.
+For dyadic $1\le k\le B$ put $\sigma=k/B$ and use the boxes
+\[
+ \mathcal B_k(r)=\{\xi: |u_j(r)|\le k^{-3}\sigma^j,\ 0\le j\le3\}.
+\]
+The dual box has half widths $k^3\sigma^{-j}$ in the coordinates
+$x\cdot\nu^{(j)}(r)$. It contains the dual box at $k=1$.
+Boxes at the same scale with centers differing by $O(\sigma)$
+are comparable by Taylor expansion.
+
+Let $r_i$ be the center of the $i$th piece. Its Fourier support
+lies in a fixed dilate of $\mathcal B_1(r_i)$. Majorize $|f_i|^{q/2}$
+by a constant times $h_i=|f_i|^{q/2}*\psi_i$ with $\psi_i$ a positive
+unit-mass kernel adapted to the dual box, of sufficiently rapid
+polynomial decay and with Fourier support in $C\mathcal B_1(r_i)$.
+Indeed reproduce $f_i$ with a smooth Fourier cutoff on the box
+and apply H\"older. In scaled coordinates a product of high powers
+of the sum of two squared sinc functions offset by half a period
+majorizes the absolute reproducing kernel up to a constant and
+has the asserted Fourier support.
+
+Decompose $\widehat h_i$ by smooth cutoffs $\chi_{i,k}$ adapted
+to $\mathcal B_k(r_i)$, equal to one on $C\mathcal B_k(r_i)$ and
+supported on $2C\mathcal B_k(r_i)$. Use the differences
+$\chi_{i,k}-\chi_{i,2k}$ for $k<B$ and $\chi_{i,B}$ at the last scale.
+Use identical one-dimensional bumps in each scaled coordinate at
+all scales. Since the last coordinate width is independent of $k$,
+on the support of a difference we have
+\[
+ |u_j(r_i)|\asymp k^{-3}\sigma^j
+ \quad\text{for some }0\le j<3,\qquad
+ |u_{j+1}(r_i)|\ll k^{-3}\sigma^{j+1}.
+\]
+For fixed $\xi,k,j$ this set of centers lies in boundedly many
+intervals of length $O(\sigma)$. Indeed the polynomial inequalities
+cut out boundedly many intervals, and on each the derivative of
+$u_{j+1}$ has constant sign and magnitude $\gg k^{-3}\sigma^j$.
+Thus, on grouping the $i$ by intervals $\tau$ of length $\sigma$,
+the Fourier supports of the grouped differences have bounded overlap.
+At $k=B$ there is only one group.
+
+Apply Cauchy in the logarithmically many scales and Plancherel
+with this overlap at each scale. After inverse transformation
+each difference applied to $h_i$ is bounded in modulus by
+$|f_i|^{q/2}$ convolved with a positive normalized kernel adapted
+to $\mathcal B_k(r_\tau)^*$. In fact the two cutoff kernels have
+Schwartz bounds at this scale and convolution with $\psi_i$
+preserves the bounds up to the chosen polynomial order. Tile by
+translates $\mathcal U$ of this dual box. Uniformly for $x\in\mathcal U$
+the translated kernel is bounded by a constant times $w_{\mathcal U}$,
+a mass-one weight centered on the tile. One can again use products
+of shifted sinc powers in tile coordinates, choosing the preceding
+decay orders sufficiently large. This gives
+\[
+ \int |f|^q\preceq B^{q/2-2}
+ \sum_{k,\tau}\sum_{\mathcal U}|\mathcal U|
+ \left(\int\sum_{\vartheta\subset\tau}
+           |f_\vartheta|^{q/2}w_{\mathcal U}\right)^2 .
+ \tag{23c}\label{eq:23c}
+\]
+Here $\vartheta\subset\tau$ denotes membership by center, and
+$w_{\mathcal U}$ has Fourier support in a fixed dilate of
+$\mathcal B_k(r_\tau)$. This proves the estimate on the required
+larger tiles before the horizontal limit.
+
+Return to the parent and child notation $\Delta,D,B,M$ of the cubic
+localization. For a sector $\tau$ of width $\sigma=k/B$ the centers
+$s_\tau$ have spacing $\asymp kD$ in the slope variable. By construction the
+weights have bounded mass, summable decay in tile coordinates after
+multiplication by $|\mathcal U|$, and
+$\sum_{\mathcal U}|\mathcal U|w_{\mathcal U}\ll1$ for each $\tau$.
+Their Fourier supports lie in
+\[
+ \left\{\sum_{i=0}^3 u_i\nu^{(i)}(r_\tau):
+        |u_i|\ll k^{-3}\sigma^i\right\}
+\]
+in cone coordinates, by duality with the tile axes. These statements
+are pulled back under the same linear map as the frequencies.
+
+In particular a pair surviving integration of $|G_I|^2$ against
+$w_{\mathcal U}$ alone has difference $(a,b)=(\ell'-\ell,h'-h)$
+satisfying
+\[
+ |a|\ll A=L/k^3,\qquad |b-r_\tau^{\rm ph}a|\ll E=Ld_0D/k^2,
+ \qquad r_\tau^{\rm ph}=\bar v+d_0s_\tau .
+\]
+Indeed the functional for $\lambda$ evaluates on $\nu(r)$ as a
+constant times $(s-c)^2$, with bounded derivatives. The one for
+$\lambda(s-s_\tau)$ evaluates as a constant times
+$(s-s_\tau)(s-c)^2$, vanishing at $r_\tau$ with derivatives of
+orders one through three $O(\Delta)$. Its value on the support is
+$O(k^{-3}\sigma\Delta)=O(D/k^2)$. A label fixes the second site,
+so each label costs $O(M)$ by the population bound.
+
+\paragraph{Proof of the recurrence.}
+Use the projection bound, retaining the common summable weights.
+For $k<K_j$ Cauchy's inequality bounds the square in the spatial
+inequality by
+\[
+ \ll k\sum_{I,m}w_m\int |G_{I,m}|^q P_C w_{\mathcal U},
+\]
+since there are $O(k)$ incident children. For $k\ge K_j$, separate
+one power from the other $q/2-1$ powers and apply Cauchy to get
+\[
+ \ll\left(\sum_{J,m}w_m\int |G_{J,m}|^2 P_C w_{\mathcal U}\right)
+ \left(\sum_{I,m}w_m\int |G_{I,m}|^{q-2} P_C w_{\mathcal U}\right).
+\]
+Define $N_j(I,k)$ as the supremum of
+$M^{-1}\int |G_J|^2P_Cw_{\mathcal U}$ for normalized static symbols
+on $J$, over all sufficiently large horizontal cutoff radii, cells,
+tiles and incident sectors containing or
+neighboring $I$, and all their children $J$. Include the bounded
+plate overlaps, so $|s_J-s_I|+|s_\tau-s_I|\ll kD$.
+A polynomial mode cost can be absorbed in $w_m$. Thus for each term
+indexed by $I$ in the second factor the first costs $O(kMN_j(I,k))$.
+
+Now sum $|\mathcal U|w_{\mathcal U}$ in the remaining integral.
+Each child is used by boundedly many sectors for a given $k$. Divide
+by $R_x^2H_AH_B$, take the horizontal limit, and reassemble the
+remaining single-child moment with the fixed mode, as above.
+The bounds for $N_j$ are independent of the cell. Taking the symbol
+supremum and summing parents with weight $D_{j-1}$ produces the
+factor $B^{q/2-2}B^{-q/2}B=B^{-1}$, with the extra $M$ restoring
+the same normalization at order $q-2$. Summing the smaller dyadic
+$k$ proves \eqref{eq:23}.
+
+\paragraph{Exceptional slopes.}
+For $j=2,3$ we need the rectangle count also with $A$ replaced
+by $A'\le A$ up to fixed factors. Write $N'(I,k;A')$ for the maximum
+number of integer labels in such a rectangle with the neighborhood
+convention above. For the dyadic widths used below there is a common
+nonnegative excess $E_j(I,k)$ satisfying
+\[
+ \begin{gathered}
+ N'(I,k;A')\ll 1+A'E+E_j(I,k),\\
+ E_j(I,k)\preceq L/k^3,\qquad
+ D_j\sum_I E_j(I,k)\preceq 1+LD_j/k^2 .
+ \end{gathered}
+ \tag{23d}\label{eq:23d}
+\]
+Indeed if the rectangle contains two independent integer vectors,
+triangulation of the convex hull using all its lattice points gives
+$O(1+A'E)$ points, since each triangle has area at least $1/2$.
+If $E$ is bounded below, counting directly gives
+$O(1+A'E+E)$, and we can include $O(E)$ in the excess since
+$E\le LD/k^2$ and $E\ll A$ by $Dk\ll1$.
+
+Otherwise take $E$ sufficiently small to exclude nonzero vertical
+vectors. Any excess comes from multiples of a primitive $(a,b)$,
+$a\ne0$. If there are $m_0$ positive multiples then
+\[
+ |a|\ll A'/m_0,\qquad |b-r_\tau^{\rm ph}a|\ll E/m_0 .
+\]
+We need only $m_0\gtrsim\max(1,A'E)$. Group dyadically by $m_0$ and
+$|a|\asymp b_0$, so $m_0b_0\ll A'$ and $b_0E\ll1$.
+For a fixed $b/a$ the eligible children have total grid measure
+$O(kD+E/(m_0b_0d_0))$, including the whole neighborhood in the maximum.
+By spacing there are $O(1+d_0b_0^2+b_0E/m_0)$ candidate fractions.
+Thus the mean cost per dyad is
+\[
+ \ll(1+d_0b_0^2)\left(m_0 kD+\frac{E}{b_0d_0}\right)
+ \ll 1+LD/k^2 ,
+\]
+using $AkD=E/d_0$. The maximum collinear excess is pointwise
+$O(A')$. Take the maximum excess for each width and sum over the
+logarithmically many relevant widths, proving \eqref{eq:23d}.
+Include the cost of nonzero labels with $a=0$ in the same excess.
+
+\paragraph{Localizing a shifted pair.}
+For cancellation in the second moment defining $N_j$, first decompose
+space into unit translates in the scaled coordinates of $\mathcal U$.
+The suprema of $|\mathcal U|w_{\mathcal U}$ on these translates have
+bounded sum. Whenever a translate meets
+\[
+ |A_{\rm v}-U_C|\le c_1Y,\qquad |B_{\rm v}|\le c_1Y ,
+\]
+center a nonnegative Schwartz majorant at such a point, normalized
+by $|\mathcal U|^{-1}$ and with compact Fourier support in tile
+coordinates. A fixed dilation of the squared modulus of the inverse
+transform of a smooth bump suffices to cover the translate. Drop
+$P_C$ there. On the other translates the vertical decay of $P_C$
+gives $O(W^{-100})$ for a sufficiently high decay order depending
+on $\kappa$, since $H_A,H_B\le Y^{1-\kappa}$. The polynomial site
+bound makes their contribution negligible. Thus we may work with
+each new normalized majorant separately. Its Fourier support gives
+the same rectangle with fixed larger constants.
+
+Denote the vertical coordinates of its center by $A_0,B_0$, and put
+\[
+ \Theta(s)=\frac{A_0}{s-c}+\frac{B_0}{(s-c)^2},
+ \qquad \Phi(\ell,h)=\lambda\Theta(s).
+\]
+Choosing $c_1$ small ensures $|\Theta''|,|\Theta'''|\asymp Y$ and
+each fixed derivative is $O(Y)$. Expand the integral into pairs of
+fixed difference $(a,b)$. The horizontal center contributes a constant
+of modulus one and the remaining phase is
+$\Phi(\ell+a,h+b)-\Phi(\ell,h)$.
+
+For the calculation at an individual child, relabel the child $J$ in
+the first factor of the Cauchy bound as $I$. Set
+\[
+ H_s=Ld_0D,\qquad X=\ell/L,\qquad y=\frac{h-r_I\ell}{H_s},
+ \qquad \rho=a/L,\qquad z=\frac{b-r_Ia}{H_s}.
+\]
+Then $M=LH_s$, $X,X+\rho\asymp1$, $|y|\ll1$, $s=s_I+Dy/X$ and
+$|\rho|\ll k^{-3}$, $|z|\ll k^{-2}$ by the rectangle and
+$|s_I-s_\tau|\ll kD$. In particular the shift changes $s$ by
+$O(D/k^2)$.
+
+The Fourier multiplier left after removing the center phase has
+bounded first derivatives in $X,y$. Indeed its arguments, up to
+fixed factors, are
+\[
+ k^3\,\Delta_{\rho,z}\left[
+ X(s-c)^{-2}\left(\frac{r-r_\tau}{\sigma}\right)^i\right],
+ \quad 0\le i\le3 ,
+\]
+where $\Delta_{\rho,z}$ takes the difference at $(X+\rho,y+z)$ and
+$(X,y)$. This follows by expanding the frequency vector in the
+frame $\nu^{(i)}(r_\tau)$ and scaling by the tile axes.
+The ratio in parentheses is a bounded constant plus $O(1/k)$ times
+$y/X$, with change $O(k^{-3})$ also after one derivative.
+The factor $X(s-c)^{-2}$ has the same change bound by $Dk\ll1$.
+This proves the assertion and, with the static symbols, gives
+bounded variation on any straight row in the normalized rectangle.
+
+For each label restore the omitted rays at either site. The number
+added is at most a constant times
+\[
+ \sum_{\substack{q_0\lesssim L/\sqrt{M_*}\\q_0\ \mathrm{dyadic}}}
+ (1+d_0Dq_0^2)L/q_0
+ \ll L+M/\sqrt{M_*}\ll L ,
+\]
+since $D\ll W^{-v}$. The cost divided by $M$ is $O(H_s^{-1})$.
+When $H_s<1$ this covers the trivial estimate for the retained
+sum. Otherwise both sets of cuts now leave an interval on each row.
+This is the setup for the first grid in Section~6.3.
+
+\paragraph{Second and third grids.}
+Using the preceding coordinates separately at each child, we shall
+show that the full neighboring maximum satisfies
+\[
+ \begin{aligned}
+ N_j(I,k)&\preceq 1+E_j(I,k)\\
+ &\quad+\frac{M_j}{k^5}\left(
+ \frac{W^{3v-v_j/2-1}}{k}
+ +kW^{-(3v-v_j)/2}+kW^{-v_j/2}+tW^{v_j-1}\right),
+ \qquad j=2,3 .
+ \end{aligned}
+ \tag{23e}\label{eq:23e}
+\]
+Assume first $H_s\ge1$. Put $N_s=\sqrt M$ and
+$Q_s=L/N_s=N_s/H_s$. By Dirichlet approximation take an integer
+step $(q',p')$ with $1\le q'\lesssim Q_s$ and
+$|p'-q'r_I|\lesssim Q_s^{-1}$. In $(X,y)$ its step is
+$(u,w')/N_s$ with $\max(|u|,|w'|)\ll1$. Multiply the integer step
+by a positive integer if necessary to make this maximum comparable
+to one, retaining both upper bounds. There are $O(N_s)$ progressions
+on the support. Indeed $q'h-p'\ell=O(N_s)$ takes multiples of
+$g'=\gcd(q',p')$, with $g'$ progressions per value, and
+$g'\le q'\ll Q_s\le N_s$. Each progression has length $O(N_s)$.
+
+For $a\ne0$ group by dyadic $\gamma\asymp k^3|\rho|\lesssim1$
+and put $\Lambda=YD^2$. Taylor expansion gives, up to an affine
+function of $X,y$,
+\[
+ \Phi=\Lambda\left(C\frac{y^2}X+O_{C^3}(D)\right),
+ \qquad C=\frac{\Theta''(s_I)}{2Y},\qquad |C|\asymp1 ,
+\]
+where the error includes derivatives through order three.
+The second derivative of the phase difference along the progression,
+divided by $\Lambda/N_s^2$, is therefore
+\[
+ 2C R_X(y)+O(D/k^2),\qquad
+ R_X(y)=\frac{(w'(X+\rho)-u(y+z))^2}{(X+\rho)^3}
+             -\frac{(w'X-uy)^2}{X^3}.
+\]
+This scaled derivative is $O(k^{-2})$. The maximum absolute coefficient
+of $R_X$ as a polynomial in $y$ is $\gg\gamma^2/k^4$, uniformly in
+$X$. For $|u|$ bounded below the quadratic coefficient has modulus
+$\asymp|\rho|$. Otherwise $|w'|\asymp1$. Factor the difference of
+squares using the affine forms with denominators $(X+\rho)^{3/2}$
+and $X^{3/2}$. Their sum has constant coefficient bounded away from
+zero for sufficiently small $|u|$. Their difference has slope of
+modulus $\asymp|u\rho|$ and constant coefficient of modulus
+$\gg|\rho|$ unless $|uz|\gtrsim|\rho|$. In that case
+$|u\rho|\gtrsim\rho^2 k^2\asymp\gamma^2/k^4$. The coefficient norm
+of a product is comparable to the product of the norms by compactness
+on the unit spheres of these fixed-degree polynomial spaces.
+
+For $T_0\ge D/k^2$ the number of sites where the scaled derivative
+has modulus at most $T_0$ is
+\[
+ \ll M\left(k^2\sqrt{T_0}/\gamma+H_s^{-1}\right).
+\]
+Indeed $|R_X(y)|\ll T_0$ restricts $y$ to boundedly many intervals,
+each of length $O(k^2\sqrt{T_0}/\gamma)$ by interpolation at three
+equally spaced points. Count $h$ at each $\ell$ with step $H_s^{-1}$.
+Take
+\[
+ T_0=\max\left(D/k^2,\frac{\gamma}{k^2\sqrt\Lambda}\right).
+\]
+On larger dyadic levels of the absolute derivative each progression
+splits into boundedly many intervals per level since the exact phase
+is rational of bounded degree without poles on the support. The
+second derivative test and partial summation, summed over the
+$O(N_s)$ progressions and divided by $M$, cost
+$\preceq\sqrt\Lambda/(N_s k)+(\Lambda T_0)^{-1/2}$.
+Adding the small derivative sites and the ray cost gives per label
+\[
+ \preceq \frac{\sqrt\Lambda}{N_s k}
+ +\frac{k}{\sqrt\gamma\,\Lambda^{1/4}}
+ +\frac{k\sqrt D}{\gamma}+H_s^{-1}.
+\]
+Use \eqref{eq:23d} at $A'\asymp\gamma A$. For the
+$O(\gamma M/k^5)$ area contribution multiply by this per-label bound.
+For the constant and exceptional contributions use the trivial bound
+on the original retained pairs, as also for $a=0$. If $H_s<1$ the
+area contribution is covered by the last term alone. Summing dyads
+proves \eqref{eq:23e}. All individual child bounds hold uniformly
+in the maximum, already included in \eqref{eq:23d}.
+
+Finally the thresholds in \eqref{eq:23} will be $K_j\asymp W^{x_j}$,
+where
+\[
+ x_1=\frac7{20}(1-v),\qquad x_2=\frac12-\frac{5v}6,\qquad
+ x_3=\frac12-\frac{7v}8 .
+ \tag{24}\label{eq:24}
+\]
+\subsection{Factorial moments on the final grid}
+
+Three distinct noncollinear points of a Poisson graph impose two independent
+conditions on its vertical parameters. To exploit this fact we work with the
+original curved phase after reassembly.
+
+\begin{lemma}
+Suppose $.428\le v\le .44$ and put $g=.135$, $F_0=2-4v$. With the
+low-denominator rays removed, we have
+\[
+\begin{aligned}
+  Z_{3,q} &\preceq t^3 W^{F_0+(q-4)v/2-g}
+       &&(q=6,8,10),\\
+  \left(D_j\sum_I Z(I,q)^{3/2}\right)^{2/3}
+       &\preceq t^3 W^{F_0+(q-4)v/2-g}
+       &&(j=2,3,\ q=6,8).
+\end{aligned}
+\tag{25}\label{eq:25}
+\]
+The fourth moment keeps its original bound.
+\end{lemma}
+
+\begin{proof}
+We use the ideal grid, since changing the mesh by a factor $W^{O(\kappa)}$
+costs only $W^{O(\kappa)}$ by subdivision. Fix a last interval $I$ of
+width $D=W^{-2v}$ and center $s_I$. Use the local notation
+\[
+\begin{gathered}
+ d_0=t^{-2},\quad r_I=\bar v+d_0s_I,\quad \Delta=d_0D,\quad
+ L\asymp tW,\quad M=W^2D,\quad Y=W^{6v},\\
+ \delta=(tW)^{-1},\quad X=tW^{4v-1},\quad G=t^3 W^{6v-1},\quad
+ Q=G^{1/3},\quad P=(Q\delta)^{-1}=W^{4/3-2v},\\
+ q_c=tW^{v/2},\qquad K_*=\sqrt{\delta G}=tW^{3v-1},\qquad
+ Z=K_*/q_c=W^{5v/2-1}.
+\end{gathered}
+\]
+Thus $X=G\Delta$, $X\delta=W^{-F_0}$ and
+$X\Delta=t^{-1}W^{2v-1}\ll 1$. The symbol $Z$ without an argument
+denotes the graph scale. We give each cap mass $D$.
+
+\paragraph{Small denominators and completion.}
+The physical slope is $h/\ell=\bar v+d_0s$. After conjugating if necessary,
+the full phase is
+\[
+ \ell x_1+h x_2+\frac{\ell U}{L(s-V)},\qquad
+ U\asymp Y,\qquad |s-V|\asymp 1.
+\]
+The retained sites have reduced denominators $>L/\sqrt M$.
+First treat the caps for which
+\[
+ |r_I-a/b|\le C_0(\Delta+\delta/b),\qquad
+ (a,b)=1,\qquad 1\le b\le q_c
+ \tag{26}\label{eq:26}
+\]
+for some $a,b$, with $C_0$ a sufficiently large fixed constant allowing
+also for the enlargements below. For $b\asymp B\le 2q_c$ there are
+$O(1+d_0 B^2)$ candidate fractions on the chart, since their spacing is
+$\gg B^{-2}$ and $B\delta\ll1$. Each captures a proportion
+$O(D+t^2\delta/B)$ of the grid. Multiplying and summing dyadically
+bounds the measure of these caps by
+\[
+ \preceq D+\Delta q_c^2+t^2\delta+q_c\delta\ll tW^{-v}.
+\]
+The ray $a/b$ was removed, since $q_c<L/\sqrt M$ for large $W$.
+No different removed ray of denominator $b'\le L/\sqrt M$ can meet $I$.
+Indeed rational spacing would give
+$1\ll b'(b\Delta+\delta)\ll W^{-v/2}+W^{v-1}=o(1)$.
+Thus on each nonzero row $j=bh-a\ell$ the cuts leave an interval of
+the progression with step $(b,a)$. Here
+$|j|\ll L(q_c\Delta+\delta)\ll P^{3/4}$. Write $u_0=\bar v+d_0V$.
+The nonlinear part of the phase is $(Ud_0/L)\ell^2/(h-u_0\ell)$.
+Differentiating twice in the progression parameter gives
+\[
+ \Phi''=\frac{2Ud_0 j^2}{L(h-u_0\ell)^3},\qquad
+ |\Phi''|\asymp \frac{Yj^2}{L^4d_0^2}\asymp \frac{j^2}{P^3}.
+\]
+Both normalized symbol coordinates vary monotonically over bounded
+intervals. The second derivative test and partial summation therefore
+bound the contribution of a row of $n_j$ sites by
+$O(n_j|j|P^{-3/2}+P^{3/2}/|j|)$. By the ray count in the preceding
+subsection, $\sum_j n_j\ll M$. Summing gives
+\[
+ |S_I|\preceq MP^{-3/4}+P^{3/2}\ll W^{1-v/2}=\sqrt M\,W^{v/2},
+\]
+where the last comparison uses $v\ge 2/5$. Together with the terminal
+fourth moment $\preceq tM^2W^{F_0}$ this yields
+$Z(I,q)\preceq tW^{F_0+(q-4)v/2}$ here. In a grid norm of order
+$r=1$ or $3/2$, the measure of \eqref{eq:26} supplies the additional
+factor $\preceq t^{1/r}W^{-v/r}$, saving at least $2v/3>g$.
+
+On every other cap temporarily restore the omitted rays. Their total
+population satisfies
+\[
+ R_I\ll \sum_{q_c\lesssim B\lesssim L/\sqrt M}^{\mathrm{dyadic}}
+ (1+\Delta B^2)L/B
+ \ll L/q_c+\Delta L^2/\sqrt M\ll W^{1-v/2}.
+\]
+Horizontal orthogonality for the second moment and the trivial bound for
+the other $q-2$ powers bound their normalized moment by
+$O(R_I^{q-1}/M^{q/2})\ll W^{-1+(q+1)v/2}$. This saves
+$3-13v/2\ge .14$ over $F_0+(q-4)v/2$.
+
+For the restored sum, two-dimensional partial summation removes the
+normalized $C^2$ symbol at bounded cost, leaving rectangular restrictions
+on $\ell/L$ and $(s-s_I)/D$. Multiply by a smooth cutoff equal to one
+on the rectangle, with fixed enlarged support in these variables. Each
+cut is a half-plane in the horizontal frequencies. For a slope endpoint
+take the mediant between consecutive allowed slopes of denominator
+$O(L)$, choosing the gap to resolve ties. This gives a rational of
+height $O(L)$ and hence a cut in an integer linear form of size $O(L^2)$.
+Radial cuts are intervals in $\ell$. On a cyclic group larger than twice
+the range, the Fourier coefficients of an interval have sum of absolute
+values $O(\log(2L))$ by the geometric series formula. The characters
+translate $(x_1,x_2)$, so each cut costs only a logarithm in the
+horizontal $L^q$ norm. It suffices to treat smooth full sums on enlarged
+caps, uniformly. We use completion only for the moment of a fixed child
+after reassembly.
+
+\paragraph{The dual graph and its maximal count.}
+Set $\Lambda=YD^2=W^{2v}$. Apply Poisson summation in $(\ell,h)$ and
+change variables to $\lambda=\ell/L$, $s=s_I+Dz$. The Jacobian is
+$L^2d_0D\lambda\asymp M$. The term at $(m,n)\in\Z^2$ has the form
+\[
+ M\iint a_0(\lambda,z)\,
+ e\bigl(\lambda L(F_n(s)-m)\bigr)\,dz\,d\lambda,\qquad
+ F_n(s)=x_1+(x_2-n)(\bar v+d_0s)+\frac{U}{L(s-V)},
+\]
+with a smooth compactly supported amplitude of bounded derivatives,
+$\lambda\asymp1$. Stationarity in $s$ gives
+$x_2-n=U/(Ld_0(s_n-V)^2)$. Retain $n$ for which $s_n$ lies in a fixed
+enlargement of $I$ on the chosen side of the pole, allowing a margin
+beyond the support. The stationary value $F(n)=F_n(s_n)$ is, for
+a fixed sign $\epsilon=\pm1$,
+\[
+ F(n)=x_1+(\bar v+d_0V)(x_2-n)
+       +2\epsilon\sqrt{Ud_0(x_2-n)/L}.
+ \tag{27}\label{eq:27}
+\]
+Here $x_2-n\asymp tW^{6v-1}=X/D$. At fixed parameters the retained
+real abscissae form an interval of length $O(X)$, since the derivative
+of $U/(Ld_0(s-V)^2)$ has magnitude $\asymp X/D$. On this interval
+\[
+ -F'(n)=\bar v+d_0s_n=r_I+O(\Delta),\qquad
+ |F''(n)|\asymp G^{-1},\qquad |F'''(n)|\ll D/(GX).
+\]
+The original phase in $z$ has second derivative of magnitude
+$\asymp\Lambda$. After removing the stationary value, the smooth signed
+square root of $L|F_n(s)-F(n)|/\Lambda$ gives a coordinate $z'$ in
+which the remaining phase is $\pm\lambda\Lambda(z')^2$. The resulting
+integral in $z'$ is $O(\Lambda^{-1/2})$ also after any fixed number of
+$\lambda$ derivatives. Indeed split at $|z'|=\Lambda^{-1/2}$ and
+integrate by parts on the outer dyadic annuli, gaining powers of
+$(\Lambda|z'|^2)^{-1}$ to offset those introduced by differentiation.
+Integration in $\lambda$ now bounds the term by
+\[
+ \ll_A M\Lambda^{-1/2}(1+L|F(n)-m|)^{-A}.
+\]
+Outside the enlarged range remove the value at $s_I$ instead. The $z$
+derivative has magnitude $\gg\Lambda(1+|n-n_0|/X)$, where $n_0$ gives
+stationarity at $s_I$. Repeated integration by parts first in $z$ and
+then in $\lambda$ gives arbitrary power decay in this quantity and in
+$1+L|F_n(s_I)-m|$. The sum of these terms is negligible.
+
+Group the signed distances $L(m-F(n))$ into unit intervals. It suffices
+to consider
+\[
+ N=\#\{(n,m)\in\Z^2:n\ \text{retained},\ |m-F(n)|\le C\delta\},
+\]
+allowing any fixed additive shift of $F$. Such shifts affect only $x_1$
+and may be reduced modulo one by translating $m$. All estimates are
+uniform in the shift, so Minkowski's inequality sums the decaying
+weights at bounded cost. The prefactor after division by $\sqrt M$ is
+$\sqrt M\,\Lambda^{-1/2}=W^{1-2v}$.
+
+Let $N_L$ count all graph points lying in at least one collinear triple
+and put $N_R=N-N_L$. We prove that there are numbers $A_I$ depending
+only on the cap, uniform over the graphs just described, such that
+\[
+ N_L\preceq Z,\qquad N_R\preceq ZA_I,\qquad
+ 1\le A_I\preceq P^{1/4},\qquad D\sum_I A_I^6\preceq t^2.
+ \tag{28}\label{eq:28}
+\]
+For three collinear points the product of the two successive abscissa
+gaps is $O(\delta G)=O(K_*^2)$, by comparison with the chord using
+$|F''|\asymp G^{-1}$. Each gap is a multiple of the denominator $b$
+of the reduced line slope $a/b$, so $b\ll K_*$ and the span is
+$O(K_*^2/b)$. The mean value theorem and the curvature bound give
+$|F'(n)-a/b|\ll\delta/b$ at each point. Consequently $b>q_c$ by
+exclusion of \eqref{eq:26}, reversing the sign of the slope.
+
+For fixed $a/b$ extend $F$ outside its interval by quadratics matching
+its value and first two derivatives at the endpoints. Then $bF(n)-an$
+has a unique stationary point, and the candidate abscissae lie within
+$O(K_*^2/b)$ of it. Within distance $K_*$ there are
+$O(1+b\delta)=O(1)$ possible integer levels $bm-an$. Each fixes $n$
+modulo $b$, giving $O(1+K_*/b)$ points. At dyadic distance $S>K_*$
+there are $O(1+bS^2/G)$ levels. On either side the derivative has size
+$\asymp bS/G$, so each level gives $O(1+K_*^2/(bS))$ points. Since
+$S\ll K_*^2/b$, the product is
+$O(K_*/b+\delta S)\ll K_*/b$, using $\delta K_*\le1$.
+The number of slopes per denominator dyad $b\asymp B$ is
+$O(1+\Delta B^2+\delta B)$ by spacing. Summation gives
+\[
+ N_L\preceq K_*/q_c+\Delta K_*^2+\delta K_*+1\ll Z.
+\]
+We also need the measure of the union of caps where $N_L$ can be
+positive. The argument counting \eqref{eq:26}, now up to $O(K_*)$,
+gives
+\[
+ D\#\{I:N_L>0\ \text{for some parameters}\}
+ \preceq D+\Delta K_*^2+t^2\delta+\delta K_*
+ \ll t^2W^{-F_0}.
+ \tag{29}\label{eq:29}
+\]
+\paragraph{A curve in each block.}
+On each cap outside \eqref{eq:26} we prove \eqref{eq:28} with
+\[
+ A_I=\max\{1,Z^{-1}\sup N_R\},
+\]
+where the supremum includes all the graph parameters and constant shifts
+on the cap. For the cap average extend $A_I$ by one on \eqref{eq:26}.
+Let $p$ be the quadratic Taylor polynomial of $F$ at the midpoint of
+the retained interval. The error is $O(X^2D/G)=O(\delta)$, so the
+points counted by $N_R$ satisfy
+\[
+ |m-p(n)|\le C\delta,\qquad |p''|\asymp G^{-1},\qquad
+ -p'(n)=r_I+O(\Delta).
+\]
+We keep just these points when enlarging the strip. In particular,
+no three are collinear. In an interval of length $cQ$, subtracting a
+tangent line of $p$ from the ordinates bounds the absolute determinant
+of any three rows $(1,n,m)$ by $O(c^3+Q\delta)$, since $Q^3=G$.
+For small fixed $c$ and large $W$ this is less than one, as $Q\delta=P^{-1}$.
+Thus there are at most two points there, giving
+$N_R\ll 1+X/Q\ll ZP^{1/4}$.
+
+Fix $0<\eta<1/20$, put $\beta=1/4-\eta$ and divide the interval into
+blocks of length $J=QP^\beta$, padding the last one if needed. There
+are $O(X/J)=O(ZP^\eta)$ blocks, and the derivative estimate for $p$
+persists on them since $J\le X=G\Delta$. We may take $W$ sufficiently
+large in terms of $\eta$, since $P,Z,K_*$ all grow by fixed powers
+of $W$ and the preceding pointwise estimate suffices for bounded $W$.
+
+On any interval of length $Q\le R\le J$ centered at $n_c$, write
+$\ell_c$ for the tangent line there and put
+\[
+ \begin{gathered}
+ x=\frac{n-n_c}{R},\qquad y=\frac{G(m-\ell_c(n))}{R^2},\qquad
+ \gamma=\frac{Gp''}{2},\\
+ \rho=\frac{\delta G}{R^2},\qquad A=\frac{R^3}{G},\qquad
+ \xi=\frac{x^2-y/\gamma}{\rho}.
+ \end{gathered}
+\]
+Here $|\gamma|\asymp1$, $\rho\le P^{-1}$, and $x,y,\xi$ are bounded
+on the strip. For polynomials of degree at most $j$ use the basis
+\[
+ x^{i-2l}y^k\xi^l,\qquad i,k\ge0,\quad i+k\le j,\quad
+ l=\lfloor i/2\rfloor .
+ \tag{29a}\label{eq:29a}
+\]
+Let $T_j$ convert coefficient columns in this basis to ordinary
+monomial coefficients in $n,m$. Write
+\[
+ s(j)=\binom{j+2}{2},\qquad a(j)=\binom{j+2}{3},\qquad
+ b(j)=\sum_{l=1}^{\lfloor j/2\rfloor}\binom{j-2l+2}{2}.
+\]
+Then
+\[
+ |\det T_j|=A^{-a(j)}\rho^{-b(j)}.
+ \tag{29b}\label{eq:29b}
+\]
+Indeed, the translation and shear have determinant one, and the sum
+of each exponent over $x^iy^k$ is $a(j)$. The highest degree term
+of \eqref{eq:29a} is $\rho^{-l}x^iy^k$, giving a triangular change
+with $\sum_{i+k\le j}\lfloor i/2\rfloor=b(j)$.
+
+Take $R=J$. By \eqref{eq:29b} and boundedness in \eqref{eq:29a},
+the determinant of the ordinary monomials of degree at most $j$
+evaluated at any $s(j)$ of the points in a block is bounded by
+\[
+ \ll_j A^{a(j)}\rho^{b(j)}
+   =P^{3\beta a(j)-(1+2\beta)b(j)} .
+\]
+Since $b(j)/a(j)\to1/2$ and $3\beta<(1+2\beta)/2$, we can fix
+$j=d_{\max}(\eta)$ making the exponent negative. Each integral
+determinant then vanishes. Thus a nonzero polynomial of degree at most
+$d_{\max}$ vanishes on the points of the block, also when there are
+fewer points than monomials.
+
+\paragraph{Smooth pieces of the curve.}
+Factor over $\mathbb C$. A component distinct from its conjugate has
+only $O_\eta(1)$ real points by B\'ezout's theorem, and each line
+contains at most two of our points. On a real absolutely irreducible
+component of degree $2\le d\le d_{\max}$ we may assume that we have
+more than $d^2$ points. B\'ezout's theorem then makes its equation
+unique up to scalars in degree at most $d$. Since the evaluation
+matrix is integral, we can take a primitive integral equation
+$f(n,m)=0$.
+
+Choose an integer $e>d_{\max}$ sufficiently large in terms of $\eta$
+as specified below. Restrict the component to the block and the strip
+and cut it into smooth graphs $m=\psi(n)$ on which each derivative of
+$\psi-p$ of orders one through $s(e)$ has constant sign or vanishes
+identically. There are $O_{d,e}(1)$ graphs and isolated points.
+Indeed, cut at singularities, vertical tangencies, zeros of the
+leading coefficient in $m$, intersections with the strip boundaries
+and zeros of those derivatives. Implicit differentiation expresses
+the derivatives as rational functions of $n,m$ of bounded degree.
+Omitting identities, B\'ezout's theorem bounds the number of cuts,
+and the real roots can be ordered between successive cut abscissae.
+
+Subdivide each graph dyadically by distance from the nearer endpoint
+of its projection. The two end portions of length at most one contain
+$O(1)$ points, since each integer abscissa has at most one ordinate.
+There are $O_\eta(\log W)$ other pieces per block. On such a piece
+of length $R$, the distance to either original endpoint is $\gg R$,
+and
+\[
+ |(\psi-p)^{(j)}|\ll_{d,e}\delta R^{-j}\qquad(0\le j<s(e)).
+ \tag{29c}\label{eq:29c}
+\]
+For $j\ge1$ take the $j$th finite difference with step of magnitude
+$c_e R$ in the direction in which the absolute $j$th derivative is
+nondecreasing. For small enough $c_e>0$ all arguments remain on the
+graph. By the integral formula and constant sign, the absolute
+difference is at least $(c_eR)^j|(\psi-p)^{(j)}|$ at the starting point,
+and at most $2^j C\delta$ by the strip condition. Pieces with $R<Q$
+have $O(1)$ points by the triangle determinant bound.
+
+\paragraph{A determinant modulo the curve equation.}
+On a piece with $Q\le R\le J$ let $K$ count our points. Use
+\eqref{eq:29a} at the center of the piece and let $\widetilde H$ be
+the maximum absolute coefficient of $f$ in this basis. Put
+\[
+ B=A\sqrt\rho=\frac{K_*R^2}{G}\le1,
+ \qquad K_*=QP^{-1/2}.
+\]
+We claim that for $K>de$,
+\[
+ \widetilde H\ll_\eta W^\eta B^d K^{-d^2}.
+ \tag{29d}\label{eq:29d}
+\]
+Put $m_0=s(e-d)$ and $h_0=s(e)-m_0$. Some $de+1$ consecutive points
+lie in an interval of length $O_{d,e}(R/K)$, by grouping disjoint
+sets of $de+1$ successive abscissae. Their evaluation matrix in
+degree at most $e$ has rank $h_0$. Indeed, B\'ezout's theorem implies
+that every polynomial in the kernel is divisible by $f$. Take $h_0$
+independent rows $E$ in ordinary monomials, and let $M_f$ be the
+$s(e)$ by $m_0$ integral matrix of multiplication by $f$ from degree
+at most $e-d$ to degree at most $e$. Its columns span $\ker E$.
+
+Write $\mathcal M$ for the largest absolute maximal minor of a
+matrix of full row or column rank. For any $s(e)$ by $h_0$ matrix
+$C$ we have
+\[
+ \det(EC)=c_0\det[\,C\ \ M_f\,]
+\]
+with a fixed nonzero scalar $c_0$, since both alternating forms
+descend to volume forms on the quotient by $\ker E$. Taking standard
+basis columns gives the relation between complementary minors.
+The maximal minors of $M_f$ are coprime, since multiplication by the
+primitive $f$ remains injective modulo every prime. Thus $c_0$ is
+an integer. Replacing $C$ by $T_e C$, factoring out $\det T_e$ on
+the right and changing the kernel basis by $T_{e-d}$ gives
+\[
+ \mathcal M(ET_e)\ge
+ \left|\frac{\det T_e}{\det T_{e-d}}\right|
+ \mathcal M(T_e^{-1}M_f T_{e-d}).
+ \tag{29e}\label{eq:29e}
+\]
+The last matrix represents multiplication in \eqref{eq:29a}, and
+its largest absolute maximal minor is $\gg_{d,e}\widetilde H^{m_0}$.
+To see uniformity, normalize $f$ by $\widetilde H$. In the ring
+\[
+ \mathbb R[x,y,\xi]/(x^2-y/\gamma-\rho\xi)
+\]
+the monomials $x^iy^k\xi^l$ with $i=0,1$ form a basis by division in
+$x$. Reduction using $x^2=y/\gamma+\rho\xi$ respects the weight
+bound with weights $1,1,2$ and is continuous even at $\rho=0$.
+The ring is a domain by elimination of $y$, so multiplication by the
+normalized polynomial is injective throughout. Compactness of the
+unit coefficient sphere and of the closed parameter ranges
+$0\le\rho\le1$, $|\gamma|\asymp1$ gives the asserted lower bound.
+
+On the graph, $\xi=-(\psi-p)/(\gamma\delta)$ and
+$y=\gamma(x^2-\rho\xi)$. Thus \eqref{eq:29c} gives bounded
+derivatives in $x$ through order $h_0-1$ for the functions evaluated
+in $ET_e$. Successive divided differences extract the Vandermonde
+product of the $h_0$ abscissae in $x$ from each maximal minor,
+leaving bounded entries. These abscissae span $O_{d,e}(1/K)$, so
+\eqref{eq:29b} and \eqref{eq:29e} give
+\[
+ \widetilde H^{m_0}\ll_{d,e}
+ K^{-h_0(h_0-1)/2} A^{a(e)-a(e-d)}\rho^{b(e)-b(e-d)}.
+\]
+Here $h_0=de+d(3-d)/2$, $m_0=e^2/2+O_d(e)$, and the differences
+in $a,b$ are respectively $de^2/2+O_d(e)$ and $de^2/4+O_d(e)$,
+using $b(j)-b(j-1)=\lfloor j^2/4\rfloor$. After taking the $m_0$th
+root the three exponents are $-d^2,d,d/2$ up to $O_d(1/e)$.
+Since $K,A,\rho^{-1}$ lie between one and fixed powers of $W$, one
+choice of $e$ for all $d\le d_{\max}$ makes the total error factor
+at most $W^\eta$. This proves \eqref{eq:29d}.
+
+\paragraph{Integral directions.}
+Suppose $W^\eta V_*<K\le2W^\eta V_*$ for dyadic $V_*$ above a
+sufficiently large constant depending on $\eta$. We need only
+$V_*\ll P^{1/4}$ by the triangle determinant bound. Let $f_d$ be
+the top homogeneous part of $f$. The binary form
+\[
+ f_d\bigl(K_* X',\,p'(n_c)K_* X'+(R^2/G)Y'\bigr)
+\]
+has maximum absolute coefficient $\ll_\eta B^d V_*^{-d^2}$.
+Indeed, take the terms of degree $d$ in $x,y$ and then substitute
+$x=\sqrt\rho\,X'$, $y=Y'$. The factor $\rho^{-\lfloor i/2\rfloor}$
+from \eqref{eq:29a} becomes $\rho^{i/2-\lfloor i/2\rfloor}\le1$,
+and $R\sqrt\rho=K_*$. Now apply \eqref{eq:29d}.
+
+The linear map inside the form has determinant $B$. The inverse
+image of $\mathbb Z^2$ is a lattice of covolume $B^{-1}$. Complete
+a shortest nonzero vector to a basis and subtract an integral multiple
+of it from the second vector so that the projection onto the first
+has length at most half the first vector's length. The resulting
+lengths $s_1\le s_2$ satisfy $s_1s_2\asymp B^{-1}$, since the sine
+of the angle is at least $\sqrt3/2$.
+If $f_d$ is not a scalar multiple of a $d$th power
+of a linear form, evaluating the displayed form at a linear
+combination of these two vectors gives an integral binary form
+with a nonzero coefficient involving the first vector. Hence
+\[
+ 1\ll_\eta B^d V_*^{-d^2}s_1s_2^{d-1}
+       \ll_\eta B V_*^{-d^2}s_1^{2-d}.
+\]
+For $d=2$ this is impossible by the choice of threshold. For
+$d\ge3$ it gives $s_1\ll_\eta V_*^{-d^2/(d-2)}\le V_*^{-3}$.
+Mapping the first vector back gives a nonzero integral pair $(q,a)$
+with $|q|\ll_\eta K_*V_*^{-3}$ and
+$|a-p'(n_c)q|\ll_\eta (R^2/G)V_*^{-3}$. We have $q\ne0$, since
+$R^2/G\le K_*^{-1}=o(1)$.
+
+In the power case write $f_d=c(an+bm)^d$ with coprime integers
+$a,b$ and a nonzero integer $c$. Indeed, comparison of coefficients
+gives a rational ratio when both linear coefficients are nonzero,
+and the power of a primitive linear form is primitive. The two
+extreme coefficients of the transformed form give
+\[
+ |b|\ll_\eta K_* V_*^{-d},\qquad
+ |a+bp'(n_c)|\ll_\eta (R^2/G)V_*^{-d}.
+ \tag{29f}\label{eq:29f}
+\]
+In particular $b\ne0$. Thus for $d\ge3$ both cases give, after
+adjusting signs and reducing, a fraction $a'/q'$ with
+\[
+ 1\le q'\ll_\eta K_*V_*^{-3},\qquad
+ |q'p'(n_c)+a'|\ll_\eta K_*^{-1}V_*^{-3}.
+ \tag{29g}\label{eq:29g}
+\]
+
+\paragraph{The parabolic case.}
+For $d=2$ the equation now has the form
+$c(an+bm)^2+d'n+e'm+f_0=0$, where $E_0=ae'-bd'\ne0$ by absolute
+irreducibility. On the graph let $u=an+b\psi$ and $H=a+b\psi'$.
+Implicit differentiation gives
+\[
+ H=\frac{E_0}{2cbu+e'},\qquad
+ \psi''=-\frac{2cH^3}{E_0},\qquad \psi'''=\frac{3b(\psi'')^2}{H}.
+\]
+By \eqref{eq:29c}, $|\psi''|\asymp G^{-1}$ since
+$\delta G/R^2\le P^{-1}$. At the center \eqref{eq:29f} gives
+$|H|\ll_\eta R^2/(GV_*^2)$, as the error $O_\eta(|b|\delta/R)$
+is $\ll_\eta (R^2/(GV_*^2))(K_*/R)^3$. Hence the third derivative
+identity and \eqref{eq:29c} give
+\[
+ |b|\ll_\eta \frac{\delta G^2|H|}{R^3}
+       \ll_\eta \frac{\delta G}{RV_*^2}
+       \le \frac{Q}{PV_*^2}.
+\]
+In particular $R\ll_\eta\delta G/V_*^2$ since $|b|\ge1$.
+Using both this and $R^2/G\le K_*^{-1}$ in \eqref{eq:29f}, we obtain
+\[
+ 1\le |b|\ll_\eta\frac{Q}{PV_*^2},\qquad
+ |a+bp'(n_c)|\ll_\eta
+ \min\left(\frac{P^{1/2}}{QV_*^2},\frac{Q}{P^2 V_*^6}\right).
+ \tag{29h}\label{eq:29h}
+\]
+
+\paragraph{Averaging the directions.}
+In either \eqref{eq:29g} or \eqref{eq:29h} there is a reduced
+fraction $a'/q'$ satisfying, throughout the entire block,
+\[
+ 1\le q'\ll_\eta B_0,\qquad |q'p'(n)+a'|\ll_\eta H_0,
+\]
+where we use
+\[
+ \begin{array}{c@{\qquad}c@{\qquad}c}
+       & B_0 & H_0 \\[2pt]
+ d\ge3 & K_*V_*^{-3} & K_*^{-1}V_*^{-3} \\[3pt]
+ d=2 & QP^{-1}V_*^{-2} &
+ \displaystyle\min\left(\frac{P^{1/2}}{QV_*^2},\frac{Q}{P^2V_*^6}\right)
+            +\frac{P^{-3/4}}{QV_*^2}.
+ \end{array}
+\]
+Indeed the variation costs $O_\eta(B_0J/G)$, covered in the first
+case by $K_*^2J/G=P^{-3/4-\eta}\le1$ and in the second by the last
+summand. Whenever the denominator condition is possible we have
+\[
+ V_*^6D\ll1,\qquad V_*^6B_0H_0\ll1,\qquad V_*^6H_0\ll_\eta1.
+ \tag{29i}\label{eq:29i}
+\]
+For the first inequality use $DP^{3/2}=W^{2-5v}\le1$. For $d\ge3$
+the other two follow from the formulas and $V_*^3\ll_\eta K_*$.
+For $d=2$ we have $V_*^6B_0H_0\ll P^{-1/2}V_*^2\ll1$ and
+\[
+ V_*^6H_0\ll
+ \min(P^{3/2}/Q,Q/P^2)+P^{1/4}/Q\ll1,
+\]
+since the minimum is at most $P^{-1/4}$ and
+$P^{1/4}/Q=t^{-1}W^{2/3-5v/2}$.
+
+Group $q'\asymp b_0$ dyadically for each of the two cases and
+each $V_*$. For a fixed graph the number of blocks supporting such
+a piece is $O_\eta((X/J)\mathcal F)$, where
+\[
+ \mathcal F=\min\left(1,\frac{(1+b_0^2\Delta)H_0}{b_0\Delta}\right).
+ \tag{29j}\label{eq:29j}
+\]
+Indeed $-p'$ ranges over an interval of length $O(\Delta)$.
+Enlarging it by $O_\eta(H_0/b_0)$ leaves $O_\eta(1+b_0^2\Delta)$
+possible fractions by spacing, since $b_0H_0\ll_\eta1$. For each
+fraction the permitted abscissae have total length
+$O_\eta(GH_0/b_0)$ by $|p''|\asymp G^{-1}$. They contain every
+corresponding block in full, giving \eqref{eq:29j} by $X/G=\Delta$.
+
+If $b_0^2\Delta\ge1$, then
+$V_*\mathcal F\ll V_*b_0H_0\ll_\eta1$ by \eqref{eq:29i}.
+Otherwise a necessary condition, independent of the graph, is that
+$I$ belong to the set $\mathcal C$ of caps with
+\[
+ |r_I-a'/q'|\ll_\eta\Delta+H_0/b_0
+\]
+for some reduced fraction in the dyad. The chart has length $O(d_0)$
+in $r_I$, so spacing gives $O_\eta(1+d_0b_0^2)$ candidate fractions,
+including the enlargement at the ends. Each captures cap measure
+$O_\eta(D+t^2H_0/b_0)$. Consequently
+\[
+ D\#\mathcal C\ll_\eta D+\Delta b_0^2+t^2H_0+b_0H_0.
+\]
+As $\Delta b_0^2\mathcal F^6\le\Delta b_0^2\mathcal F\ll b_0H_0$
+by \eqref{eq:29j}, it follows from \eqref{eq:29i} that
+\[
+ D\sum_I\bigl(V_*\mathcal F\,\mathbf 1_{\mathcal C}(I)\bigr)^6
+ \ll_\eta t^2 .
+\]
+
+Each block has $O_\eta(\log W)$ pieces. Isolated points, components
+with boundedly many points and pieces below the threshold contribute
+$O_\eta(ZP^\eta W^\eta\log W)$ in total. Each remaining group
+contributes at most this bound times $V_*\mathcal F$, with the
+additional factor $\mathbf 1_{\mathcal C}(I)$ when $b_0^2\Delta<1$.
+These bounds hold simultaneously for all graphs on the cap. Taking
+the supremum and then the triangle inequality in the sixth norm over
+caps, with $O_\eta((\log W)^2)$ groups, gives
+\[
+ D\sum_I A_I^6\ll_\eta (P^\eta W^\eta)^6(\log W)^{18}t^2.
+\]
+Since $\eta$ is arbitrarily small, this proves \eqref{eq:28}.
+
+\paragraph{Averaging individual points, pairs and triples.}
+Write $\mathbb E$ for the normalized integral over
+$(x_1,x_2,U,V)\in\T^2\times\mathcal Q_3$ with the original curved
+phase. Let $T$ count ordered triples of distinct noncollinear graph
+points. On a cap outside \eqref{eq:26} we claim
+\[
+ \mathbb E N\ll X\delta,\qquad
+ \mathbb E[N(N-1)]\preceq (X\delta)^2,\qquad
+ \mathbb E T\preceq (X\delta)^3.
+ \tag{30}\label{eq:30}
+\]
+For the first bound integrate in $x_1$ for each of the $O(X)$ retained
+abscissae. For the other two fix $x_2$. Before enforcing stationarity
+there are $O(X/D)$ possible base integers $n$ from the range of $x_2-n$.
+The gaps are $O(X)$ and there is at most one ordinate per abscissa.
+At gap $h\ge1$ an integer ordinate difference $l$ must satisfy
+\[
+ |l/h+r_I|\ll\Delta+\delta/h.
+\]
+On reducing $l/h$, its denominator exceeds $q_c$ by \eqref{eq:26}.
+Since $\delta/q_c\ll\Delta$, all such fractions lie within $O(\Delta)$
+of $-r_I$. For fixed $n,h,l,U$ the derivative of $F(n+h)-F(n)$ in
+$V$ is $-d_0h$. Thus each pair costs $O(\delta^2/(d_0h))$ after also
+integrating in $x_1$. For a reduced fraction of denominator $b$ the
+sum of $1/h$ over its positive multiples is $O(\log(2X)/b)$. Spacing
+in each dyadic denominator range gives
+\[
+ \sum_{h,l}\frac1h
+ \preceq \sum_{q_c\lesssim B\lesssim X}^{\mathrm{dyadic}}
+             \frac{1+\Delta B^2}{B}
+ \preceq q_c^{-1}+\Delta X\ll\Delta X,
+\]
+where the last inequality uses $v\ge2/5$. Multiplying by
+$(X/D)\delta^2/d_0$ proves the second estimate.
+
+For a triple use as base the endpoint nearest the middle abscissa.
+Up to a bounded number of orderings the other abscissae are
+$n+\sigma h,n+\sigma k$ with $\sigma=\pm1$ and $0<h\le k/2$.
+Take dyads $h\asymp J_1$, $k\asymp K$, $K\ll X$. The two ordinate
+differences divided by the respective signed gaps give distinct
+fractions in the same $O(\Delta)$ interval. On a dyad admitting such
+a triple, any reduced fraction there has denominator $\gg1/(K\Delta)$.
+Indeed at least one of the two fractions differs from it and has
+denominator $O(K)$. Thus the number of possibilities for the smaller
+gap and its integer ordinate difference is
+\[
+ \ll\sum_{c/(K\Delta)\le B\lesssim J_1}^{\mathrm{dyadic}}
+       (1+B^2\Delta)J_1/B\ll J_1K\Delta.
+\]
+Similarly the other gap and ordinate difference have $O(K^2\Delta)$
+possibilities.
+
+By \eqref{eq:27} the two phase differences are affine functions of
+$V$ and $\sqrt{U/Y}$. On the admissible range the absolute determinant
+of their linear parts is
+\[
+ \asymp d_0\sqrt{Yd_0/L}\,hk(k-h)(X/D)^{-3/2}
+ \asymp \frac{d_0hk(k-h)}{G}.
+\]
+Indeed, factor out the gaps and subtract the two divided differences
+of $n\mapsto\sqrt{x_2-n}$ based at $n$. Their difference has size
+$\asymp(k-h)(X/D)^{-3/2}$ by the constant sign and size of the second
+derivative. The new variables have bounded density under the normalized
+vertical measure. Each pair of difference tests therefore costs
+$O(\delta^2G/(d_0J_1K^2))$. Including the factor $O(\delta)$ from
+the base ordinate in $x_1$ gives
+\[
+ \mathbb E T\preceq
+ \frac XD\,\delta^3\sum_{J_1,K}^{\mathrm{dyadic}}
+ \frac{G}{d_0J_1K^2}(J_1K\Delta)(K^2\Delta)
+ \preceq \delta^3 X^2G\Delta=(X\delta)^3.
+\]
+This proves \eqref{eq:30} without any independence hypothesis about
+the residues of the graph.
+
+\paragraph{Completion of the moment bound.}
+Let $\|\cdot\|_r$ denote the norm on the remaining last-grid caps
+with mass $D$ per cap. Take $r=1$ for $q=6,8,10$ and $r=3/2$ for
+$q=6,8$. Write $z=5v/2-1$ and $\pi_0=1/3-v/2$, so that $Z=W^z$
+and $P^{1/4}=W^{\pi_0}$. The exponent to improve is
+\[
+ H_q=F_0+(q-4)v/2=q(1-2v)-F_0+(q-4)z.
+\]
+First consider the points lying in lines. Since $N_L=0$ or $N_L\ge3$,
+we have $N_L^q\preceq Z^{q-2}N(N-1)$ by \eqref{eq:28}. Using
+\eqref{eq:29} and the pair estimate of \eqref{eq:30} yields
+\[
+ \|\mathbb E N_L^q\|_r
+ \preceq Z^{q-2}W^{-2F_0}(t^2W^{-F_0})^{1/r}.
+\]
+After multiplying by $W^{q(1-2v)}$ this saves
+$F_0+F_0/r-2z\ge .20$ against $H_q$.
+
+Among the remaining points there is no collinear triple. For
+$N_R\ge3$ the ordered triples of these points alone number $\gg N_R^3$,
+and for $N_R\le2$ we use $N_R^q\ll N$. Hence
+\[
+ N_R^q\preceq N+(ZA_I)^{q-3}T,\qquad
+ \|A_I^{q-3}\|_r\preceq t^2 W^{\pi_0}.
+\]
+For the latter bound apply H\"older to \eqref{eq:28} up to the sixth
+moment and use the supremum for any remaining power, since
+$q-3-6/r\le1$. Consequently \eqref{eq:30} gives
+\[
+ \|\mathbb E N_R^q\|_r
+ \preceq W^{-F_0}+t^2W^{\pi_0}Z^{q-3}W^{-3F_0}.
+\]
+After multiplication by the same prefactor the two savings are
+\[
+ (q-4)z\ge5v-2\ge .14,\qquad
+ 2F_0-z-\pi_0=14/3-10v\ge .266.
+\]
+All these bounds are uniform in the allowed symbols and cuts, with
+the graph majorants independent of their choice. Including the costs
+of completion and the caps in \eqref{eq:26} proves both final-grid
+bounds in \eqref{eq:25}.
+
+For a level-two interval $I$ with $B_3$ children, the cubic cone
+square sum with integrated reassembly in \eqref{eq:23a} gives
+\[
+ Z(I,q)\preceq
+ \left(\frac1{B_3}\sum_{J\subset I}Z(J,q)^{2/q}\right)^{q/2}
+ \le \frac1{B_3}\sum_{J\subset I} Z(J,q)
+ \qquad(q=6,8).
+\]
+The ideal final width in the original slope coordinate is
+$Y^{-1/3}$. Restricting and normalizing each parent symbol gives
+allowed child symbols up to fixed factors, so the inequality holds
+after the supremum. Jensen's inequality and $D_2/B_3=D_3$ transfer
+the $3/2$ norm bound to level two.
+\end{proof}
+\subsection{Differencing a row}
+
+Let $f$ be a smooth real phase on an interval of length at most
+$N\ge1$, and write $S_f$ for the sum of $e(f(n))$ over its integers.
+If $|f'''|\asymp\Lambda>0$, then
+\[
+  |S_f|/N\ll\Lambda^{1/6}+N^{-1/4}+(N^3\Lambda)^{-1/4}.
+  \tag{31}\label{eq:31}
+\]
+Indeed, for a shift $h>0$ the second derivative of
+$f(u+h)-f(u)$ has modulus comparable to $h\Lambda$ on the overlap,
+since $f'''$ has constant sign. The second derivative test bounds the
+correlation by $O(N(h\Lambda)^{1/2}+(h\Lambda)^{-1/2})$. Van der
+Corput differencing with $1\le R\le N$ gives
+\[
+ \frac{|S_f|^2}{N^2}\ll
+ \frac1R+\frac1R\sum_{1\le h<R}
+       \left((h\Lambda)^{1/2}+N^{-1}(h\Lambda)^{-1/2}\right)
+ \ll R^{-1}+(R\Lambda)^{1/2}+N^{-1}(R\Lambda)^{-1/2}.
+\]
+After taking square roots, choose $R$ comparable to
+$\max(\Lambda^{-1/3},N^{-1}\Lambda^{-1})$ clipped to $[1,N]$.
+In the interior $R^{-1/2}\ll\Lambda^{1/6}$, and
+$R\Lambda\asymp\max(\Lambda^{2/3},N^{-1})$, giving the first
+two terms of \eqref{eq:31}. At the upper clip $\Lambda\le N^{-2}$,
+so $(N\Lambda)^{1/4}\le N^{-1/4}$ and the last term from
+differencing is $(N^3\Lambda)^{-1/4}$. At the lower clip the trivial
+bound suffices. The same estimate holds for every prefix, hence by
+partial summation for weights of bounded supremum and total variation.
+
+\paragraph{First grid.}
+Use the localized shifted pairs of Section~6.1 with
+\[
+ D=W^{-v},\qquad M=W^2D,\qquad H_s=Ld_0D=W^{1-v}/t,
+ \qquad X=\ell/L,\qquad \rho=a/L.
+\]
+For the integer difference $(a,b)$ the phase is the difference of
+$X\Theta(s)$ at the two sites, where
+\[
+ \Theta(s)=\frac{A_0}{s-c}+\frac{B_0}{(s-c)^2},
+ \qquad |A_0|\asymp Y,\quad |B_0|\le c_1Y .
+\]
+Take $c_1$ sufficiently small so that $|\Theta'''|\asymp Y$
+uniformly. For the actual child under consideration, both $X$ and
+$X+\rho$ are comparable to one, and the shift obeys
+\[
+ |\rho|\ll k^{-3},\qquad
+ |b-r_Ia|\ll E,\qquad E=Ld_0D/k^2 .
+\]
+Here $r_I$ refers to the actual child center. Replacing the sector
+center by that center costs $O(d_0 kD\, L/k^3)=O(E)$. In particular
+the slope changes by $O(D/k^2)$, since
+\[
+ s'-s=\frac{b-r_Ia-d_0(s-s_I)a}{d_0(\ell+a)}.
+\]
+At fixed $\ell$, the slope is affine in the integer row coordinate
+$h$, with derivative $1/(Ld_0X)$. Thus the $i$th derivative of the
+shifted phase, multiplied by $(Ld_0)^i$, is
+\[
+ (X+\rho)^{1-i}\Theta^{(i)}(s')-X^{1-i}\Theta^{(i)}(s)
+ =\big((X+\rho)^{1-i}-X^{1-i}\big)\Theta^{(i)}(s)
+    +O_i(YD/k^2).
+\]
+For $i=3$ the coefficient in parentheses has modulus comparable
+to $|\rho|$. Thus for $|\rho|\ge CD/k^2$ with $C$ sufficiently
+large, the third derivative has modulus comparable to
+\[
+ \Lambda=\frac{Y|\rho|}{(Ld_0)^3}=t^3W^{6v-3}|\rho| .
+\]
+
+As in Section~6.1, restore the omitted rays at both sites for each
+shift. This adds $O(L+M/\sqrt{M_*})=O(L)$ pairs, a cost
+$O(H_s^{-1})$ in units of $M=LH_s$. If $H_s<1$ this covers even
+the trivial bound for the retained pairs. Otherwise all the restored interval cuts intersect
+each row in an interval of length $O(H_s)$. The first derivative
+bound for the multiplier in the normalized row coordinate
+$(h-r_I\ell)/H_s$ from Section~6.1 gives bounded variation there,
+up to the summable mode costs. Apply \eqref{eq:31} with $N\asymp H_s$,
+sum over $O(L)$ rows and divide by $M$. Apart from the ray cost
+we get, on $|\rho|\asymp r$,
+\[
+ \ll t^{1/2}W^{v-1/2}r^{1/6}
+       +t^{1/4}W^{-(1-v)/4}
+       +W^{-3v/4}r^{-1/4},
+\]
+using $H_s^3\Lambda=W^{3v}|\rho|$.
+
+There are $O(Lr(1+E))$ differences on a nonempty dyad, since
+$a$ is nonzero there. Use the trivial retained population bound in
+units of $M$ for the $Lr$ part. For $LrE$ each of the above bounds,
+including the ray cost, increases after multiplication by $r$. Sum
+at $r\asymp k^{-3}$, where $LrE\asymp M/k^5$. The remaining small
+shifts, including $a=0$, cost $O((1+LD/k^2)(1+E))$. Since
+$E\le LD/k^2$, this proves uniformly over the neighboring children
+\[
+\begin{aligned}
+ N_1(I,k)&\preceq 1+\frac{L}{k^3}+\frac{LD}{k^2}+\frac{MD}{k^4}
+            +\frac{M}{k^5}(H_s^{-1}+R_3),\\
+ R_3&=t^{1/2}W^{v-1/2}k^{-1/2}
+       +t^{1/4}W^{-(1-v)/4}+W^{-3v/4}k^{3/4}.
+\end{aligned}
+\tag{32}\label{eq:32}
+\]
+
+\subsection{Closing the three grids}
+
+Put $\delta_j=b_j-x_j$ with $x_j$ as in \eqref{eq:24}, and
+$g=.135$. Then $0<x_j<b_j$ and
+$\delta_3=29v/24-1/2\le19/600$. We prove by descending induction
+for $j=3,2,1$ that
+\[
+ Z_{j-1,q}\preceq t^{7-j}
+ W^{F_0+(q-4)v/2-1/10-\sum_{i=j}^3\delta_i},
+ \qquad 12-2j\le q\le10,\quad q\text{ even}.
+ \tag{33}\label{eq:33}
+\]
+At $j=3$, $q=6$, sum \eqref{eq:23a} over the level-two grid
+to get $Z_{2,6}\preceq Z_{3,6}$. Lemma~9 suffices since
+$g\ge1/10+\delta_3$. This avoids any need for an improved fourth
+moment in \eqref{eq:23}.
+
+In all other cases apply \eqref{eq:23}. For each required order $p$
+on level $j$, the induction hypothesis or \eqref{eq:25} gives
+\[
+ Z_{j,p}\preceq t^{6-j}
+ W^{F_0+(p-4)v/2-1/10-\sum_{i>j}\delta_i}.
+\]
+The first term of \eqref{eq:23} saves $\delta_j$ since
+$K_j/B_j\asymp W^{-\delta_j}$ up to the allowed mesh losses.
+For a uniform main contribution $N'$ to $N_j$ it suffices that
+\[
+ kN'\preceq tK_jW^v,
+\]
+since lowering the order from $q$ to $q-2$ saves $v$. The constant
+term uses $k\ll B_j$ and $\delta_j\le v$. All other main terms
+decrease after multiplication by $k$, so evaluate at $k\asymp K_j$.
+
+For \eqref{eq:32} write $x=x_1$. After removing the allowed factor
+$t$, the first four nonconstant powers outside $R_3$ are
+\[
+ 1-3x,\qquad 1-v-2x,\qquad 2-2v-4x,\qquad 1-5x .
+\]
+Each must be at most $v$. For $R_3$ we need
+\[
+ 2-2v-5x+\max\{v-1/2-x/2,\;-(1-v)/4,\;-3v/4+3x/4\}\le0 .
+\]
+For $j=2,3$ the four main powers in \eqref{eq:23e} require
+\[
+\begin{aligned}
+ \max\{&1+3v-3v_j/2-6x_j,\;2-3v/2-v_j/2-4x_j,\\
+       &2-3v_j/2-4x_j,\;1-5x_j\}\le v .
+\end{aligned}
+\]
+For clarity, subtract the allowed power in each comparison.
+The seven differences at level one, in order, are
+\[
+ \frac{v-1}{20},\quad \frac{3-13v}{10},\quad
+ \frac{3-8v}{5},\quad \frac{3(v-1)}4,\quad
+ \frac{37v-17}{40},\quad 0,\quad \frac{41-101v}{80}.
+\]
+At levels two and three they are respectively
+\[
+\begin{aligned}
+ &9v/2-2,\qquad 0,\qquad -v/6,\qquad 19v/6-3/2,\\
+ &17v/4-2,\qquad 0,\qquad -v/2,\qquad 27v/8-3/2 .
+\end{aligned}
+\]
+All are affine and nonpositive at both $.428$ and $.44$.
+
+\paragraph{Exceptional slopes.}
+At levels two and three use the pointwise and mean estimates
+of Section~6.1, in particular \eqref{eq:23d}, to obtain
+\[
+ \left(D_j\sum_I E_j(I,k)^3\right)^{1/3}
+ \preceq (L/k^3)^{2/3}(1+LD_j/k^2)^{1/3}.
+\]
+Use H\"older in \eqref{eq:23} with the $3/2$ norm of
+$Z(I,q-2)$ from \eqref{eq:25}. Here $q-2=6$ or $8$ throughout.
+That norm has factor $t^3\le t^{6-j}$ and saves $g\ge1/10$,
+so compared with the inductive estimate the loss in the exponent
+is at most $\sum_{i>j}\delta_i$. The exceptional norm costs at
+most one power of $t$ and decreases even after multiplication by
+$k$. Taking $k\asymp K_j$, it suffices to have
+\[
+ \frac23-2x_j+\frac{(1-v_j-2x_j)_+}3+\sum_{i>j}\delta_i\le v .
+\]
+The expression inside the positive part is $0$ at level two and
+$-v/4$ at level three. The excess over $v$ is $15v/8-5/6$ and
+$3v/4-1/3$, respectively. At $v=.428,.44$ these give
+$-37/1200,-1/120$ at level two and $-37/3000,-1/300$ at level
+three. This proves \eqref{eq:33} throughout the range.
+
+For $j=1$, $q=10$, the exponent of $W$ in \eqref{eq:33} is
+\[
+ F_0+3v-\sum_{j=1}^3\delta_j-1/10
+ =2-3v+x_1+x_2+x_3-1/10
+ =\frac{13}{4}-\frac{607}{120}v .
+\]
+Undoing the normalization multiplies the moment by $M_0^5=W^{10}$,
+and $t^6\le t^8$ fits \eqref{eq:17}. The omitted rays have tenth
+norm $\preceq W+L^{9/10}$ by Section~6.1, with tenth power
+$\preceq W^{10}t^8$ since $t\ll W$. The triangle inequality and
+\eqref{eq:21} now prove Proposition~8.\hfill$\square$
+\section{Application to reciprocal sums}
+
+We now use $T$ as the ambient parameter and reset the length notation. Put
+\[
+ \theta=\frac{21}{68},\qquad p_*=\frac{11}{17},\qquad
+ p_{\max}=1-\theta=\frac{47}{68},\qquad
+ h_0=\frac72\theta-1=\frac{11}{136}.
+\]
+We shall prove $S\preceq T^\theta$ for
+\[
+ S=\frac1H\left|\sum_{H\le j<H'}\ \sum_{n\in I\cap\Z} e(jf(n))\right|,
+ \qquad f(n)=\frac T{4n\pm1}\quad\text{or}\quad
+              \frac T{4n}\pm\frac14 .
+ \tag{34}\label{eq:34}
+\]
+Here $I\subset[M,2M]$ is an interval, $M\le\sqrt T$,
+$1\le H\le MT^{-\theta}$ and $H\le H'\le 2H$.
+
+\paragraph{Reduction from the disk.}
+We give the reduction of \cite[Proposition 2.1 and (2.1)]{C} with our cutoff.
+Let $\psi(x)=\{x\}-1/2$, let $\chi$ be the nonprincipal character modulo four,
+and put $C(x)=\sum_{d\le x}\chi(d)$, $A=\lfloor\sqrt T\rfloor$.
+For nonintegral $T$, the two-square divisor identity and the hyperbola split give
+\[
+ \frac{E(T)-1}{4}
+ =\sum_{d\le A}\chi(d)\lfloor T/d\rfloor
+   +\sum_{j\le A}\big(C(T/j)-C(A)\big)-\frac{\pi T}{4}.
+\]
+Use $C(x)=1/2+\psi(x/4+1/4)-\psi(x/4-1/4)$ and
+$\sum_{d>A}\chi(d)/d=(1/2-C(A))/A+O(A^{-2})$.
+The latter follows by partial summation since $C(x)-1/2$ is periodic with
+mean zero. As $L(1,\chi)=\pi/4$ and $T/A=A+O(1)$, the terms outside the
+sawtooth sums contribute $O(1)$. Splitting $d$ into $4n\pm1$ and treating
+$d=1$ separately gives the four arguments in \eqref{eq:34}.
+
+Dyadically subdivide the sawtooth sums. Blocks with $M<2T^\theta$ cost
+$O(T^\theta)$ in total. Otherwise take $J=\lfloor MT^{-\theta}\rfloor$.
+The upper and lower trigonometric approximants in \cite[(2.1)]{C} give
+\[
+ \left|\sum_{n\in I\cap\Z}\psi(f(n))\right|
+ \ll M/J+\sum_{\substack{H=2^i<J\\i\ge0}}
+       \sup_{H\le H'\le\min(2H,J)} S .
+\]
+Indeed the coefficients on a harmonic block have size and total variation
+$O(1/H)$, so partial summation keeps the original denominator even for a
+short prefix. The first term is $O(T^\theta)$ and both dyadic subdivisions
+cost only logarithms. Right continuity gives the result at integral $T$.
+Write
+\[
+ M=T^m,\quad H=T^h,\quad \rho=HT/M=T^p,\quad
+ \tau=1-p=m-h\ge\theta,\quad Z=5-p-10m .
+\]
+
+\paragraph{Dissection and sample points.}
+For the applications of sampling take an integer $N\asymp T^n$ and set
+\[
+ R=\left\lceil\sqrt{C_R M^3/(2NT)}\right\rceil,\quad
+ W=H/R,\quad Y=HN/R^2,\quad n_0=M/N,\quad X_0=T/M^2 .
+\]
+Here $C_R=4C_3$ as in \cite[(5.2)--(5.3)]{C}. Write $R\asymp T^r$,
+$W\asymp T^w$, $Y\asymp T^y$. With $\sigma=m-n$ we have
+\[
+ r=m-\tfrac12+\tfrac{\sigma}{2},\qquad
+ w=p-\tfrac12-\tfrac{\sigma}{2},\qquad
+ y=p-2\sigma=4w+2-3p .
+ \tag{35}\label{eq:35}
+\]
+In each application $R,H/R,N/H,M/N$ grow by powers of $T$, while
+$H/R^2$ and $HN^2/(MR^2)\asymp HN^3T/M^4$ decay by powers of $T$.
+We check these conditions when choosing each length. For denominator
+blocks $Q=2^iR=tR$, $i\ge0$, only $Q\le c_*H$ will require sampling,
+with $c_*$ a sufficiently small fixed constant as in \cite[(5.14)]{C}. Put
+\[
+ d_0=t^{-2},\qquad K\asymp Nt/R,\qquad L\asymp Wt .
+\]
+We take the bounded number of dyadic rectangles of \cite[(5.11)]{C}.
+Thus $KLd_0\asymp Y$, $Ld_0\asymp H/Q\gg1$ and $K/L\asymp N/H$.
+
+Write $f(x)=T/(4(x+\delta))+\beta$ and add $j_0x$, $j_0=\lceil2T/M^2\rceil$,
+to obtain $g(x)$, leaving all integer phases unchanged. For clarity, in
+\cite[\S2]{W} use modulus one, $(2M,2H,2T)$ in place of $(M,H,T)$ and
+\[
+ \Phi(z)=\tfrac1{16}\log(z+\delta/(2M))
+          +\frac{\beta M}{2T}z+\frac{j_0M^2}{2T}z^2 .
+\]
+Then $g(x)=(2T/M)\Phi'(x/(2M))$. On $[1/3,3]$ the second and third
+derivatives are positive, derivatives of orders two through four are
+bounded above and away from zero in modulus, and the fifth is bounded.
+This follows from $2\le j_0 M^2/T\le3$ and $|\delta|\le1/4$.
+The choice of $R$ gives \cite[(2.6)]{W} exactly, and the size conditions
+above give \cite[(2.7)--(2.9)]{W} with room for the fixed constants.
+
+Extend the interval to the left by $2N$ and partition at length $N$.
+Use the long major arcs of \cite[(2.10)--(2.16)]{W} in the derivative
+intervals. For a remaining interval $I_i$ meeting the sum, let $a_i/d_i$
+be the selected reduced fraction in $g'(I_{i-2})$, and $m_i$ the nearest
+integer to the point there with derivative $a_i/d_i$. Thus $R\le d_i\ll H$
+and $N\le n-m_i\le3N$ on the integer summation range. Write $\mathcal I_Q$
+for the indices with $Q\le d_i<2Q$, $n_Q=\#\mathcal I_Q$. Set
+\[
+ \gamma_i=\tfrac12 g''(m_i)\asymp(NR^2)^{-1},\quad
+ b_i=\lfloor d_i g(m_i)\rfloor,\quad \kappa_i=d_i g(m_i)-b_i,\quad
+ t_i=(\gamma_i d_i^3)^{-1/2}.
+\]
+Let $\bar a_i$ be the inverse modulo $d_i$ and put
+\[
+ x_i=(\bar a_i/d_i,\ \bar a_i b_i/d_i,\ t_i,\ -\kappa_i t_i/2).
+\]
+The first two entries are periodic. The ordered pair count $B_Q$ of
+\cite[(5.9)]{C} uses $i,i'\in\mathcal I_Q$ with
+\[
+\begin{aligned}
+ \|x_{i,1}-x_{i',1}\|_{\T}&\le R^4/(HNQ^2),&
+ \left|\frac{\gamma_{i'}d_{i'}^3}{\gamma_i d_i^3}-1\right|&\le 1/Y,\\
+ \|x_{i,2}-x_{i',2}\|_{\T}&\le R^2/(HQ),&
+ |\kappa_i-\kappa_{i'}|&\le Q/H .
+\end{aligned}
+\]
+All indices retain their multiplicities.
+
+Here $n_Q\ll n_0t^{-2}$ as in \cite[(6.21)]{W} and \cite[(5.7)]{C}. To see the saving when
+$Q/R$ is large, \cite[(2.15)]{W} implies that $g'(I_{i-2})$ contains
+no reduced fraction of denominator in $[R,cQ]$ for a small fixed $c>0$.
+Its length is $\asymp R^{-2}$. If the least denominator $b$ in
+the interval is below $R$, then $b\ll R^2/Q$ by the upper bound
+in \cite[Lemma 2.2]{W} with modulus one. Otherwise the interval lies in a gap
+of the Farey sequence of order $\lfloor cQ\rfloor$. The larger endpoint
+denominator is $\gg Q$, so the smaller one $b$ is $\ll R^2/Q$ and the
+gap is $O(1/(bQ))$. In either case the interval meets a neighborhood of
+radius $O(1/(bQ))$ of a fraction with denominator $b\ll R^2/Q$.
+For each $b$ there are $O(bX_0)$ such fractions in range. Each accounts
+for $O(1+R^2/(bQ))$ disjoint interiors. Summing gives
+$O(X_0R^4/Q^2)=O(n_0t^{-2})$. For $Q\asymp R$ the total number suffices.
+
+\paragraph{The first two transformations.}
+We specify the stage of \cite[\S5.4]{C} used by \cite[\S II.3]{H}.
+All errors in this paragraph are before division by $H$. A long arc
+associated with $a/d$ has $d\ll R^2/H$ and $|g'-a/d|\ll1/(Hd)$.
+For each $j\asymp H$ with $\|ja/d\|_{\T}\gg1/d$ (with sufficiently
+large constant), the first derivative test costs $O(\|ja/d\|_{\T}^{-1})$.
+In the bounded number of remaining residue classes the second derivative
+test costs $O(R\sqrt{N/H})$ per $j$, since the arc has length
+$O(NR^2/(Hd))$ and $jg''\asymp H/(NR^2)$. As $d\ll H$, the total per
+arc is $\preceq (R/d)\sqrt{HN}$. Summing over $O(dX_0)$ fractions for
+each $d\ll R^2/H$ costs $\preceq MR/\sqrt{HN}\ll M\sqrt{H/N}$.
+
+On $I_i$ suppress the index $i$, write $x=n-m_i$, and expand
+\[
+ g(m_i+x)=(b+\kappa+ax)/d+\gamma x^2+E_i(x),\qquad
+ H(\|E_i\|_\infty+N\|E_i'\|_\infty)
+ \ll H/R^2+HN^2/(MR^2).
+\]
+This uses $|g'(m_i)-a/d|\ll1/(NR^2)$ and
+$g'''\ll1/(MNR^2)$. Two partial summations remove $e(jE_i(x))$
+at bounded cost, leaving arbitrary subintervals in $x,j$.
+The quadratic transformation \cite[Lemma 4.1 and (4.22)]{W} with
+modulus one gives the sum over $\ell\equiv-aj\bmod d$ with
+$\ell/(2\gamma dj)$ in the $x$-interval. Its summand is
+\[
+ (2\gamma j)^{-1/2}e\left(\tfrac18-\bar a b\ell/d+
+       \varphi_\ell(j)\right),\qquad
+ \varphi_\ell(j)=\kappa j/d-\ell^2/(4\gamma d^2j).
+\]
+The summed endpoint error is $\preceq (Q/R)\sqrt{HN}$ per arc since
+$Q\ll H<N$. For $Q>c_*H$ the first transform itself fits this bound
+by counting $O(L(1+H/Q))$ terms of size $O(R\sqrt{N/H})$.
+
+For smaller blocks write $j=j_\ell+dv$ with
+$j_\ell\equiv-\bar a\ell\bmod d$. At fixed $\ell$ the $v$-range is an
+interval and the phase derivatives of orders $s=2,3,4$ have size
+$\asymp Y(d/H)^s$. The interval van der Corput transformation in
+\cite[(5.17)]{C} uses $d\varphi_\ell'(j_*)=k$ and gives
+\[
+ j_*=\frac{\ell}{2\sqrt{\gamma d(k-\kappa)}},\qquad
+ x_*=\sqrt{\frac{k-\kappa}{\gamma d}},\qquad
+ \frac{e(-\bar a\ell(k+b)/d-t_i\ell\sqrt{k-\kappa})}
+      {2\sqrt{\gamma d(k-\kappa)}} .
+\]
+Here $j_*,x_*$ must belong to the original two subintervals.
+The error is $\preceq LR\sqrt{N/H}\asymp (Q/R)\sqrt{HN}$, since
+$Y(d/H)^2\gg N/H$ and the amplitude has variation $O(R\sqrt{N/H})$.
+Summing these errors with $n_Q\ll n_0t^{-2}$ gives $\preceq M\sqrt{H/N}$.
+Replacing $k-\kappa$ by $k$ in the restrictions alone changes at most
+two terms per $\ell$, costing $O(LR^2/Q)=O(H)$ per arc, also admissible.
+The resulting cuts are intervals in $k$ and $\ell/\sqrt k$.
+
+After conjugation the phase is $x_i\cdot y_{k\ell}$ plus
+\[
+ t_i\ell\left(\sqrt{k-\kappa}-\sqrt k+\frac{\kappa}{2\sqrt k}\right),
+ \qquad y_{k\ell}=(k\ell,\ell,\ell\sqrt k,\ell/\sqrt k).
+\]
+The remainder and its first and mixed derivatives in $k/K,\ell/L$ are
+$O(t_iLK^{-3/2})=O(H/(Nt^2))$. After extracting $R^2/Q$, the amplitude
+has the same derivatives bounded by constants. Two partial summations
+therefore leave rectangular prefixes intersected with the preceding cuts.
+
+\paragraph{Sampling.}
+For intervals $J_1,J_2,J_3$ let $\mathcal E_J$ consist of the integer
+pairs in the dyadic rectangle with $k\in J_1$, $\ell\in J_2$ and
+$\ell/\sqrt k\in J_3$. For $\mu\in\{0,1\}^4$ put
+\[
+\begin{aligned}
+ F&=(KL,L,L\sqrt K,L/\sqrt K),&
+ b_\mu(k,\ell)&=\prod_{a=1}^4(y_{k\ell,a}/F_a)^{\mu_a},\\
+ F_\mu^*(x)&=\sup_J\left|\sum_{\mathcal E_J}
+                b_\mu(k,\ell)e(x\cdot y_{k\ell})\right|,&
+ D_q&=\frac{\max_\mu\|F_\mu^*\|_{q}}{\sqrt{KL}} .
+\end{aligned}
+\]
+Use probability measure on $\T^2$ times the rectangle
+$x_3\asymp d_0\sqrt K$, $|x_4|\le C d_0\sqrt K$, with fixed bounds
+containing the samples. In particular the third coordinate has a
+strictly positive lower bound in units of $d_0\sqrt K$.
+Write $S_{Q,K,L}$ for the contribution to \eqref{eq:34} of one block
+and rectangle after the two transformations. The total error is
+$\preceq M/\sqrt{HN}$. For $q\ge2$ we have
+\[
+ S_{Q,K,L}\preceq\frac{R^2\sqrt{KL}}{HQ}
+          (W^2Y^2t^2)^{1/q}\,n_Q^{1-2/q}B_Q^{1/q}D_q,
+ \qquad n_Q\ll (M/N)t^{-2}.
+ \tag{36}\label{eq:36}
+\]
+
+Indeed the preceding reduction costs $(R^2/(HQ))\sum_i F_0^*(x_i)$
+per rectangle. As in \cite[(II.3.1), (II.9.3)]{H}, divide the box into
+equal cells with side lengths comparable to small fixed multiples of
+$1/F_a$. Their number is
+\[
+ P\asymp (KL)L(d_0KL)(d_0L)\asymp W^2Y^2t^2 .
+\]
+Two samples in a cell satisfy both periodic tests. Their $t_i$ differ
+relatively by $O(1/Y)$ and the last coordinates give
+$|\kappa_i-\kappa_{i'}|\ll 1/(Ld_0)+1/Y\ll Q/H$.
+Choosing the cell constants small enough thus gives for the occupancies
+$n_C$ that $\sum n_C=n_Q$ and $\sum n_C^2\le B_Q$.
+For a fixed cut, apply in each coordinate the bound by the mean absolute
+value plus the integral of the absolute derivative. Differentiating in
+coordinate $a$ introduces $2\pi i y_{k\ell,a}$, with the cell width
+supplying $O(1/F_a)$. Taking the maximum over the cuts afterwards gives
+$\sup_{x\in C} F_0^*(x)\ll\sum_\mu\Avg_C F_\mu^*$.
+Hölder over cells, Jensen within each cell
+and $\|n_C\|_{\ell^{q/(q-1)}}\le n_Q^{1-2/q}B_Q^{1/q}$ give
+\eqref{eq:36}.
+
+\paragraph{From moving prefixes to a full chart.}
+For $q=10,12,14$ we claim
+\[
+ D_q\preceq t+W^{-1}\sup_{\rm charts}\mathcal A_q(W,t;Y)^{1/q}
+ \qquad (N/R\gg W).
+ \tag{37}\label{eq:37}
+\]
+The supremum here is outside the integral, and the chart coefficients
+are one. We detail this refinement of \cite[(II.4.1)]{H} because arbitrary
+weights on individual rays would not give the hypotheses of Section~5.
+
+Write $(x_1,x_2,x_3,x_4)=(v_{\rm ph},\alpha,2\sqrt u,\omega\sqrt u)$,
+with $0\le v_{\rm ph}<1$. The last change has Jacobian one,
+$u\asymp Kd_0^2$ and $|\omega|\ll1$. We may enlarge the $(u,\omega)$
+domain to these product ranges at bounded cost. For fixed $\ell$ the
+three restrictions leave a single $k$-interval or the empty set.
+Apart from $\ell\alpha$ the phase is
+\[
+ \Phi_\ell(k)=\ell\big(kv_{\rm ph}+2\sqrt{uk}+\omega\sqrt{u/k}\big).
+\]
+Its second derivative is negative of size $Ld_0/K$, and its derivatives
+of orders $j\ge2$ are $O_j(Ld_0 K^{1-j})$. Each $b_\mu$ is a monomial
+with bounded derivatives in $k/K,\ell/L$. The interval transformation
+of \cite[\S II.4.1]{H}, at scale $KLd_0\asymp Y$, gives a sum over
+integers $h'$ in the derivative range with summand
+\[
+ \frac{b_\mu(k_*,\ell)}
+      {\sqrt{|\Phi_\ell''(k_*)|}}\,
+ e\big(\ell\alpha+\Phi_\ell(k_*)-h'k_*-1/8\big),
+ \qquad \Phi_\ell'(k_*)=h' .
+\]
+The error, uniform in the endpoints, after summing and normalizing is
+\[
+ \ll \frac L{\sqrt{KL}}
+       \left(\sqrt{\frac K{Ld_0}}+\log(2+L)\right)
+ \ll t+\sqrt{L/K}\log(2+L)\preceq t .
+\]
+Only $K/L\asymp N/H\gg1$ is needed in this comparison.
+
+Put $d=h'/\ell-v_{\rm ph}$, so that
+$d=\sqrt{u/k_*}(1-\omega/(2k_*))\asymp d_0$ is positive.
+Let $k_0=u/d^2$, $A=\omega d^2/u$ and $k=k_0z^2$. Then
+\[
+ \Phi_\ell(k)-h'k=\frac{\ell u}{d}(2z-z^2+A/z).
+\]
+Differentiation gives $z^2-z^3=A/2$. Since $A=O(K^{-1})$, the
+analytic root near one is $z=1-A/2+O(A^2)$, and $k_*=k_0+O(1)$.
+The value in parentheses is $1+A+A^2G(A)$ with $G$ analytic at zero.
+The whole phase, up to the constant $-1/8$, becomes
+\[
+ \ell(\alpha-\omega v_{\rm ph})+h'\omega+
+ \frac{\ell u}{d}+\frac{\ell\omega^2 d^3}{u}G(A).
+\]
+In $\ell/L,d/d_0$ the last term has each fixed derivative
+$O(Ld_0/K)=O((H/N)t^{-2})$. The stationary amplitude, divided by
+$t\sqrt{K/L}$, has uniformly bounded derivatives in the same variables.
+These statements follow by substitution of $k_0z^2/K\asymp1$ on a
+fixed enlargement of the stationary range.
+
+Use $k_0$ in the restrictions, retaining the exact stationary phase and
+amplitude. Each endpoint can affect only $O(1+Ld_0/K)=O(1)$ dual
+integers per $\ell$, by the derivative bound and $k_*-k_0=O(1)$.
+Their normalized cost is $O(Lt\sqrt{K/L}/\sqrt{KL})=O(t)$,
+including any half-weight endpoints. The cuts now have the form
+\[
+ \ell\in J_2,\qquad h'/\ell\in J'_1,\qquad
+ h'-v_{\rm ph}\ell\in J'_3 .
+\]
+Indeed $k_0$ is monotone in $h'/\ell$ on the positive branch, and
+$\ell/\sqrt{k_0}=(h'-v_{\rm ph}\ell)/\sqrt u$.
+
+Partition $v_{\rm ph}$ into intervals of length comparable to a small
+fixed multiple of $d_0$, of centers $\nu$, and put
+\[
+ V=(v_{\rm ph}-\nu)/d_0,\qquad s=t^2(h'/\ell-\nu),\qquad
+ \lambda=\ell/(Wt),\qquad U=Wt\,u/d_0 .
+\]
+Thus $s-V=d/d_0\asymp1$, $U\asymp Y$ and $\ell u/d=\lambda U/(s-V)$.
+Using $Wt$ in place of $L$ absorbs their bounded ratio exactly.
+Split the bounded $s$-range into a fixed number of intervals so each
+relevant product in $(s,V)$ stays separated from the pole. On each such
+chart the remaining symbol, including the residual exponential, has
+bounded first and mixed derivatives in $\lambda,s$. For a symbol $a$
+on a rectangle with lower corner $(\lambda_0,s_0)$, write
+\[
+\begin{aligned}
+ a(\lambda,s)={}&a(\lambda_0,s_0)
+   +\int_{\lambda_0}^{\lambda}a_\lambda(x,s_0)\,dx
+   +\int_{s_0}^{s}a_s(\lambda_0,y)\,dy\\
+ &+\int_{\lambda_0}^{\lambda}\int_{s_0}^{s}a_{\lambda s}(x,y)\,dy\,dx .
+\end{aligned}
+\]
+After interchanging sums and integrals, the additional interval cuts
+in $\lambda,s$ just intersect the first two cuts. The absolute value of
+the weighted sum is therefore bounded by a constant times the maximum
+absolute value with coefficients one and the same three kinds of cuts.
+This step is pointwise even when the symbol depends on the horizontal
+variables. The factor extracted after normalization is
+$t\sqrt{K/L}/\sqrt{KL}=t/L\asymp W^{-1}$.
+
+\paragraph{Removing the three maxima.}
+On the full chart the horizontal frequencies are the integer pairs
+$(\ell,h')$ with $\ell\asymp L$ and $|h'|\ll L$. For fixed $v_{\rm ph}$
+choose $a/b$ of height $O(L)$ with $b>0$ so that $bh'-a\ell$ has
+exactly the weak order of $h'-v_{\rm ph}\ell$. The crossings have the
+form $(h'_1-h'_2)/(\ell_1-\ell_2)$. Use the crossing itself in case of
+equality and otherwise the mediant of consecutive reduced crossings,
+adjoining $0,1$ as endpoints. This choice is independent of $\alpha,\omega$.
+
+Complete the intervals in $\ell,bh'-a\ell$ modulo an integer $P_1\asymp
+1+L^2$ exceeding twice both spans. An interval has Fourier coefficients
+bounded for $0\le j<P_1$ by $O((1+\min(j,P_1-j))^{-1})$, by the
+geometric sum. Insert both expansions and take these common majorants
+before maximizing over the endpoints. The total cost is $O(\log^2(2P_1))$,
+and the characters merely translate the two horizontal arguments to
+\[
+ \left(\alpha-\omega v_{\rm ph}+(j_1-aj_3)/P_1,\
+                    \omega+bj_3/P_1\right).
+\]
+At fixed $u,v_{\rm ph}$ integrate first over the full $\alpha$-period
+and then cover the translated bounded $\omega$-interval by $O(1)$
+periods. Minkowski thus reduces the estimate to the horizontal torus
+norm of the maximal slope interval for the polynomial
+\[
+ P_{U,V}(\alpha,\omega)=\sum_{\rm chart}
+       e\big(\ell\alpha+h'\omega+\lambda U/(s-V)\big).
+\]
+
+Order the distinct slopes $h'/\ell$, keeping ties together. A prefix is
+the half-plane projection $h'-c\ell<0$ for $c$ in a gap, including the
+two exterior gaps. Since $\ell>0$, this is a linear combination of the
+identity and the directional Hilbert transform with normal $(-c,1)$.
+There are $O(1+L^2)$ directions, and every interval is a difference of
+two prefixes. By \cite[Theorem 1, (1.7)]{DD}, for each $2<q<\infty$
+the resulting maximal operator costs $O_q(\log(2+L))$ in $L^q$.
+To justify the torus version, multiply the polynomial on $\R^2$ by
+$\phi(x/B)$ for a nonzero Schwartz function with compact Fourier
+support. For large $B$ each translated Fourier packet stays on the
+same side of every boundary as its central frequency. Thus each
+Euclidean projection gives exactly the same cutoff times the periodic
+projection. Apply the Euclidean estimate, divide the $q$th powers by
+$B^2$ and let $B\to\infty$. Periodic averaging gives the torus
+integrals times $\int_{\R^2}|\phi|^q$ on both sides, also for the
+finite maximum.
+
+The resulting bound at each $U,V$ involves only
+$\|P_{U,V}\|_{L^q(\T^2)}$. Integrate its $q$th power in $U,V$ with
+normalized measure. The linear changes on a patch preserve this
+normalization up to bounded factors. The $O(d_0^{-1})$ patches have
+relative weights $O(d_0)$, so their sum is bounded by a constant
+times the largest full-chart moment. This proves \eqref{eq:37}.
+
+\paragraph{The fourteenth moment near the transition.}
+Suppose
+\[
+ .638\le p\le p_*,\qquad .48\le m\le 1/2 .
+ \tag{38}\label{eq:38}
+\]
+Choose
+\[
+ w=\max\left(\frac{2-3p}{4},\frac{4p}{5}-\frac12\right),\qquad
+ \sigma=2p-1-2w,\qquad n=m-\sigma ,
+\]
+rounding $N$ to an integer. The branches meet at $p=20/31$.
+On the first $y=8w$ and on the second $\sigma=2y$. In particular
+$22/3\le y/w\le8$. Substituting $p=.638,20/31,11/17$ and
+$m=.48,1/2$ in the piecewise affine expressions gives
+\[
+\begin{gathered}
+ w>.016,\quad n>.221,\quad r>.096,\quad h-r=w,\quad m-n>.232,\\
+ 2r-h>.074,\qquad n-r-2w>.076,\qquad
+ 4m-h-3n-1=3\sigma-p>.060,\\
+ 2y-\sigma\ge0,\qquad y-1+2m>.089,\qquad m-y>.307 .
+\end{gathered}
+\]
+This verifies the transformation conditions, even the stronger
+$n-r>2w$ of \cite[(II.9.5)]{H}. Also $X_0R^2\asymp n_0$,
+$X_0\ll Y\ll M$ and $n_0\ll Y^2$.
+
+\paragraph{Two-coordinate spacing.}
+Under these last comparisons we have
+\[
+ B_Q\ll n_0t^2 .
+ \tag{39}\label{eq:39}
+\]
+We give the determinant argument of \cite[Lemma II.6.1]{H} to make
+explicit its independence of the condition $H^2N^3\ll MR^4$.
+Write $d=d_i$ and $B=j_0d-a_i$. Then $(d,B)=1$, $B\asymp X_0Q$,
+and the first sample coordinate is $-\bar B/d$ modulo one. At the
+point $\xi$ with $g'(\xi)=a_i/d$ we have
+$\xi+\delta=\tfrac12\sqrt{Td/B}$, whence
+\[
+ \gamma_i d^3=\frac{Td^3}{4(m_i+\delta)^3}
+       =2T^{-1/2}(dB)^{3/2}(1+O(M^{-1})).
+\]
+Thus two of the tests for $B_Q$ imply
+\[
+ \|\bar B/d-\overline{B'}/d'\|_{\T}\ll R^2/(YQ^2),\qquad
+ |dB-d'B'|\ll X_0Q^2/Y .
+\]
+Any fixed reduced fraction occurs at most twice, by strict monotonicity
+and disjointness of the derivative interval interiors.
+
+Complete $(d,B)$ to the lower row of
+$g_1=\left(\begin{smallmatrix}\bar B&(\bar B B-1)/d\\d&B\end{smallmatrix}\right)$,
+with $0\le\bar B<d$. Form $g_2$ similarly for the primed row, adding
+an integer multiple of its lower row to its upper row to realize the
+periodic distance. Write
+\[
+ g_1^{-1}g_2=\begin{pmatrix}u&b\\v&x\end{pmatrix},\qquad
+ d'=du+Bv,\quad B'=db+Bx,\quad |v|\ll R^2/Y .
+\]
+For $v=0$ the fractions of inverses agree modulo one, so $d'=d$ and
+$B'\equiv B\bmod d$. This gives $O(n_Q(1+X_0/Y))$ pairs by the
+product test. For $C\le |v|<2C$, $C\ge1$, the identities
+$u=(d'-Bv)/d$, $x=(d+vB')/d'$ give $|u|,|x|\ll X_0C$.
+There are $O(X_0C^2)$ choices of $u,v$ and $O(X_0)$ of $x$ since
+$ux\equiv1\bmod |v|$. Then $b$ is fixed.
+
+For one matrix put $\nu=B/d$. The product test gives
+\[
+ |F(\nu)|\ll X_0/Y,\qquad
+ F(\nu)=(u+v\nu)(b+x\nu)-\nu,\qquad F'(\nu)=2v(b+x\nu).
+\]
+Where $b+x\nu=B'/d\asymp X_0$ the derivative has fixed sign and
+size $\asymp CX_0$. Hence the permitted fractions lie in an interval
+of length $O(1/(CY))$. Their spacing is $\gg Q^{-2}$ and each fixes
+both rows. Summing $O(X_0^2 C^2(1+Q^2/(CY)))$ over dyadic
+$C\ll R^2/Y$ gives $O(n_0^2(1+t^2)/Y^2)$, also valid for an empty
+range. Together with the $v=0$ term this proves \eqref{eq:39}.
+
+\paragraph{Substitution.}
+Set $a=y/w$. Equations \eqref{eq:19} and \eqref{eq:37} give
+$D_{14}\preceq tW^{(8-a)/28}$ since $t^{12/14}\le t$.
+Using $R^2\sqrt{KL}/(HQ)\asymp\sqrt{N/H}$ and \eqref{eq:39},
+the block bound \eqref{eq:36} becomes
+\[
+ S_{Q,K,L}\preceq \frac{M}{\sqrt{HN}}
+    \left(\frac{W^2Y^2}{n_0}\right)^{1/14}
+    t^{-3/7}W^{(8-a)/28}.
+\]
+The $t=1$ bound absorbs the total error since $n_0\ll Y^2$.
+Summing in $t$ and using \eqref{eq:35}, the exponent is
+\[
+ \frac p2-w+\frac{2w+2y-\sigma}{14}+\frac{8w-y}{28}
+       =\frac{8+p}{28}\le\frac{21}{68}.
+ \tag{40}\label{eq:40}
+\]
+The cancellation of $w$ allows the dissection length to vary until
+the spacing condition $n_0\ll Y^2$ becomes tight.
+\section{Completing the parameter ranges}
+
+We continue with the normalized sum \eqref{eq:34}. Below $p_*$, outside
+\eqref{eq:38}, we shall use the short range of the fifth Taylor coefficient
+of a dual phase. Above $p_*$ we shall combine a cubic estimate with the
+tenth moment of Proposition~8. We keep the harmonic prefix $[H,H')$
+and the denominator $H$ throughout.
+
+\subsection{Below the transition}
+
+For $h\le h_0$ the first estimate of \cite[(2.2)]{C} gives
+\[
+ S\ll (HT)^{2/7}+M^2/(HT)\ll T^\theta .
+\]
+Indeed the pair $(2/7,4/7)$ on the original interval gives
+$(HT/M^2)^{2/7}M^{4/7}$ per harmonic, and $2(1+h_0)/7=\theta$.
+Here $M^2/(HT)\le1$. Assume henceforth $h\ge h_0$.
+
+\paragraph{The dual sum.}
+Write $f(x)=T/(4(x+\omega))+\beta$ with $|\omega|,|\beta|\le1/4$, and put
+\[
+ U_0=\rho/M=HT/M^2,\qquad F_j(q)=\sqrt{Tjq}-\omega q .
+\]
+We write $U=U_0$ locally. As in \cite[(3.7)--(3.9)]{C}, we have
+\[
+ S\preceq \frac{M}{H\sqrt\rho}
+ \sup_{\substack{|c_j|\le1\\ I_j\subset[U/100,2U]}}
+ \left|\sum_{H\le j<2H} c_j\sum_{q\in I_j\cap\Z}e(F_j(q))\right|
+ +1+\frac M{\sqrt\rho},
+\]
+where the $I_j$ are intervals. To see the uniformity in this range,
+let $\phi(x)=jT/(4(x+\omega))$. On $[M,2M]$,
+$|\phi^{(i)}|\asymp\rho M^{-i}$ for $1\le i\le4$ and
+$-\phi'\in[U/100,2U]$. At $x_q=\sqrt{jT/q}/2-\omega$,
+\[
+ \phi'(x_q)=-q,\qquad \phi(x_q)+qx_q=F_j(q),\qquad
+ \phi''(x_q)^{-1/2}=\frac{M}{2\sqrt\rho}
+ (j/H)^{1/4}(q/U)^{-3/4}.
+\]
+The van der Corput transformation on the actual interval has error
+$O(M/\sqrt\rho+\log(2+U))$ per harmonic, including changes of endpoint
+weights. Partial summation removes the last factor of the amplitude,
+which has bounded variation. The coefficients absorb the constant phases
+and vanish for $j\ge H'$. Also $U\ge H$ and $M/\sqrt\rho\le T^{1/4}$.
+
+For $p\le .624$ apply \cite[Theorem~2, $k=6$]{HB} on a bounded
+number of dyadic pieces of $I_j$. The derivative is
+$yq^{-1/2}-\omega$ with $y=\sqrt{Tj}/2$ and $yU^{-1/2}\asymp M$.
+The constant $-\omega$ has relative size $O(M^{-1})$ and disappears
+on differentiation. Thus the pair $(1/100,14/15+\varepsilon)$
+bounds each dual sum by $\preceq M^{1/100}U^{14/15}$.
+After multiplication by $M/\sqrt\rho$ the exponent is
+\[
+ \frac{13p}{30}+\frac{23m}{300}\le .308734<\theta .
+\]
+
+\paragraph{Choice of the shift length.}
+Take $.624\le p\le p_*$ with $p\le .638$ or $m\le .48$.
+Choose $0<\eta<10^{-4}$ in terms of the final loss and put
+\[
+ \xi=\begin{cases}
+ (11p+1)/15+.001 & (.624\le p<.6252),\\
+ (11p+1)/15 & (.6252\le p<.644),\\
+ 5p/6+\eta & (.644\le p\le p_*).
+ \end{cases}
+ \qquad J_0=\lceil T^\xi/M\rceil .
+\]
+Writing $J=J_0$ in this subsection, set
+\[
+ a=\frac{U^6}{\rho J^6},\qquad b=\frac{U^5}{\rho J^5}=\frac{aJ}U .
+\]
+Since $\rho^2=THU$,
+\[
+ \frac{H\rho b^3}{U^3}=\frac{M^4\rho^{11}}{T(MJ)^{15}}
+ \le T^{4m-2-15(\xi-(11p+1)/15)}\le1 ,
+\]
+using $m\le .48$ on the last branch. We record upper bounds for the
+exponents of $T$ in the other comparisons, up to fixed factors.
+\[
+\begin{array}{ll@{\qquad}ll}
+ J^{-1}&1/2-\xi & J/U&\xi-p\\
+ \rho(J/U)^7&7\xi-6p & a&5p-6\xi\\
+ b&4p-5\xi & UJ^{-5}&p+2-5\xi\\
+ Jb&5p-4\xi-1-h_0 & HJb^2&9p-1-9\xi\\
+ \rho b^2/U^3&6p+3/2-10\xi & \rho b/(HU^3)&p+2-5\xi
+\end{array}
+\]
+Here $MJ\asymp T^\xi$ and for $Jb$ we used $m\ge1+h_0-p$.
+Substitution at both ends of each affine branch bounds all entries
+except $5p-6\xi$ by $-1/3750$. That entry is strictly negative
+on the first two branches and equals $-6\eta$ on the third.
+
+\paragraph{The arithmetic count.}
+For $(j,q)\in\Omega=([H,2H)\times[U/100,2U])\cap\Z^2$ let
+\[
+ A_i=A_i(j,q)=\binom{1/2}{i}\sqrt{Tj}\,q^{1/2-i}
+                 -\omega\mathbf 1_{i=1}\qquad(1\le i\le6).
+\]
+Let $P$ count ordered pairs in $\Omega$ such that, for a fixed $C_0\ge1$,
+\[
+ \|A'_4-A_4\|_{\R/\Z}\le C_0J^{-4},\qquad
+ |A'_i-A_i|\le C_0J^{-i}\quad(i=5,6),
+\]
+where a prime indicates the second point. We prove $P\preceq HU$
+by the argument of \cite[Proposition~3.1 and \S4]{C}, allowing the
+lengths above.
+
+Put $k=q'-q$, $w=j'-j$. The identities
+$A_5=-4qA_6/3$, $A_4=-10qA_5/7$ and
+$|A_i|\asymp\rho/U^i$ for $4\le i\le6$ give
+\[
+ |k|\ll Ua,\quad j+w=j(1+k/q)^9+O(Hb),\quad
+ A'_4-A_4=A_4 k/q+O(UJ^{-5}).
+\]
+Indeed $|k A_6|\ll J^{-5}+UJ^{-6}$ and $(A'_5/A_5)^2=1+O(b)$.
+Let $\ell$ be the nearest integer to $A'_4-A_4$. When $\ell=0$
+the last formula gives $|k|\ll Ub$, and the fourth test gives
+$j+w=j(1+k/q)^7+O(HJb/U)$. Thus
+\[
+ |qw-7jk|\ll HJb+HU b^2 .
+\]
+If $k=0$ or $w=0$ the fourth test forces both to vanish, since
+$H\le U$ and $Jb=o(1)$. Otherwise fix $j,k$ and the integer $qw-7jk$.
+The divisor bound gives $\preceq1$ choices of $(q,w)$ since $qw\ne0$.
+Dividing by $HU$, the contribution is
+$\preceq1+b+HJb^2+HU b^3\ll1$, using $HU b^3=aHJb^2$.
+
+\paragraph{Inversion for a nonzero integer.}
+Exchange the points if needed so $k>0$ and group $k/U$ in dyadic
+intervals $[r,2r)$. Since $UJ^{-5}=o(1)$,
+\[
+ U^4/\rho\ll r\ll a,\quad b/r\ll UJ^{-5},\quad
+ k\asymp K_1=Ur,\quad n=-\ell\asymp Z_1=\rho r/U^4,\quad w\asymp Hr .
+\]
+All three scales $K_1,Z_1,Hr$ are $\gg1$ on a nonempty group.
+Set $\delta=(q/q')(1+w/j)^{1/9}-1$. Then
+$(1+\delta)^{9/2}=A'_5/A_5$, so $\delta=O(b)$, and
+\[
+ q=\frac{k}{(1+w/j)^{1/9}-1}+O(Ub/r),\qquad
+ (j+w)^{1/9}-j^{1/9}=\frac{j^{1/9}k}{q}(1+q'\delta/k).
+\]
+In $A'_4-A_4=(A_4/q)(q'(1+\delta)^{9/2}-q)$ the parenthesis
+differs from $k(1+q'\delta/k)^{9/2}$ by $O(Ub^2/r)$, since the
+linear terms agree. Using $A_4=-5\sqrt{Tj}\,q^{-7/2}/128$ gives
+\[
+ \left|\frac{5\sqrt T}{128 k^{7/2}}
+       \big((j+w)^{1/9}-j^{1/9}\big)^{9/2}-n\right|
+ \ll J^{-4}+\frac{\rho b^2}{U^4r}\ll\frac{\rho b^2}{U^4r}.
+\]
+Here $J^{-4}=(r/a)\rho b^2/(U^4r)$. The relative error is
+$O((b/r)^2)=o(1)$. Put
+\[
+ A=\frac{16384 n^2k^7}{25T}\asymp Hr^9,\qquad
+ g_{n,k}(x)=(x^{1/9}+A^{1/9})^9-x,\qquad D_1=Hb^2/r .
+\]
+Taking the $2/9$ power gives
+$|(j+w)^{1/9}-j^{1/9}-A^{1/9}|\ll H^{1/9}b^2/r$,
+so $|w-g_{n,k}(j)|\le C_1D_1$ for some fixed $C_1$.
+The formula for $q$ leaves $O(Ub/r)$ choices since $Ub/r\gg J$.
+Thus the count $P_r$ for this group satisfies
+\[
+ \frac{P_r}{HU}\ll\frac b{Hr}
+ \sum_{n\asymp Z_1}\sum_{k\asymp K_1}\sum_{H\le j<2H}
+ \#\{w\in\Z:|w-g_{n,k}(j)|\le C_1D_1\},
+\]
+with independent fixed intervals for $n,k$.
+
+\paragraph{Fourier cutoff and spacing.}
+Put $Q_1=\lfloor cZ_1K_1 b/r\rfloor=\lfloor c\rho br/U^3\rfloor$
+for a small fixed $c>0$. If $Q_1<2$, the bound $O(1+D_1)$ for the
+inner count gives $P_r/(HU)\ll \rho br/U^3+H\rho b^3/U^3\ll1$.
+Otherwise
+\[
+ Q_1D_1\le cH\rho b^3/U^3\le c,\qquad
+ Q_1/(Hr)\ll\rho b/(HU^3)=o(1).
+\]
+Choose $cC_1\le1/8$. At most one $w$ occurs. The Fej\'er kernel bounds
+the inner count by $2Q_1^{-2}|\sum_{0\le u<Q_1}e(u g_{n,k}(j))|^2$.
+Expanding before summing gives
+\[
+ \frac{P_r}{HU}\ll1+\frac{1}{Z_1K_1H}\sum_{1\le v<Q_1}|\Sigma_v|,
+ \qquad \Sigma_v=\sum_{n,k,j}e(vg_{n,k}(j)).
+\]
+We give the details of \cite[(4.13)--(4.17)]{C} to track the dependence
+on $r$. Fix $V\le v<\min(2V,Q_1)$ dyadically, put $Y_1=HrV$ and
+choose coefficients of modulus at most one in $v$ to realize the
+absolute values. For $g=g_{n,k}$,
+\[
+ g'(x)=(1+(A/x)^{1/9})^8-1\asymp r,\qquad
+ |g''(x)|\asymp r/H,\qquad |g^{(i)}(x)|\ll rH^{1-i}\quad (i=3,4)
+\]
+on $[H,2H]$. Transforming in $j$ costs
+$O(H/\sqrt{Y_1}+\log(2+rV))$ per $n,k,v$, including endpoint changes.
+For positive integer frequencies $t\asymp rV$ put
+\[
+ D(v,t)=\big(v^{-1/8}-(v+t)^{-1/8}\big)^{-8}.
+\]
+Solving $vg'(x_*)=t$ gives
+\[
+ x_*=-A D_t,\qquad vg(x_*)-tx_*=A D,\qquad
+ (v|g''(x_*)|)^{-1/2}=(A D_{tt})^{1/2}\asymp H/\sqrt{Y_1}.
+\]
+The amplitude separates in $(n,k)$ and $(v,t)$. The restriction
+$H\le x_*<2H$ selects an interval in $-D_t$ for each $(n,k)$.
+Order the distinct values of $-D_t$ and expand each interval of ranks
+by finite Fourier series. Each frequency of least absolute residue $l$
+costs $O((1+|l|)^{-1})$ uniformly, hence separation costs $O(\log T)$.
+
+The phase equals $(16384/25)Y_1xy$ with
+\[
+ x=(n/Z_1)^2(k/K_1)^7,\qquad y=(r^8/V)D(v,t),
+ \qquad x,y\asymp1.
+\]
+Let $B_x,B_y$ count pairs of indices with respective coordinates
+within $C/Y_1$. Then
+\[
+ B_x\preceq Z_1K_1+(Z_1K_1)^2/Y_1,\qquad B_y\preceq V^2.
+\]
+Indeed $n/n'$ must be within $O(1/Y_1)$ of $(k'/k)^{7/2}$.
+Group the two reduced fractions by dyadic denominator sizes $L_1,L_2$.
+Their multiplicities are $O(Z_1/L_1)$ and $O(K_1/L_2)$.
+The two sets of values have spacings $\gg L_1^{-2},L_2^{-2}$,
+respectively, since the ratios stay in compact positive intervals.
+Counting from the smaller set gives
+$O(\min(L_1^2,L_2^2)+L_1^2L_2^2/Y_1)$ distinct matches. Multiplication
+and summation prove the first bound.
+
+For the second use $v^{-1/8}-(v+t)^{-1/8}=rV^{-1/8}y^{-1/8}$.
+The tolerance for this difference is $O(rV^{-1/8}/Y_1)$.
+Since $t\le V/8$ for large $T$, split at $v=11V/8$ so that
+$v,v+t$ both lie in $[3V/4,3V/2]$ or both in $[5V/4,5V/2]$.
+Cross counts are controlled by the two within-group counts by binning
+the differences at the tolerance and applying Cauchy--Schwarz to
+neighboring bins. Apply \cite[Theorem~2]{RS} with exponent $-1/8$
+to the quadruple $(v,v'+t',v+t,v')$ in each group. This gives
+$\preceq V^2+rV^4/Y_1\ll V^2$, since $V\le Q_1\ll Hr\ll H$.
+
+The double large sieve \cite[Lemma~8]{RS} now costs
+$\ll (Y_1B_xB_y)^{1/2}$ for the separated sum with bounded coefficients.
+Restoring the amplitude and the transformation error, we obtain
+\[
+ \frac{\sum_{V\le v<\min(2V,Q_1)}|\Sigma_v|}{VZ_1K_1H}
+ \preceq \frac{\sqrt{B_xB_y}}{VZ_1K_1}+Y_1^{-1/2}+H^{-1}
+ \preceq (Z_1K_1)^{-1/2}+(HrV)^{-1/2},
+\]
+using $rV\ll H$. Summing over $V$ gives
+\[
+ \frac{P_r}{HU}\preceq1+\frac{Q_1}{\sqrt{Z_1K_1}}
+        +\sqrt{\frac{Q_1}{Hr}}
+ \ll1+\left(\frac{\rho b^2}{U^3}\right)^{1/2}
+      +\left(\frac{\rho b}{HU^3}\right)^{1/2}\ll1.
+\]
+There are $O(\log T)$ displacements $r$, proving $P\preceq HU$.
+
+\paragraph{Taylor expansion and the two sieve terms.}
+Average the dual sum over shifts $1\le u\le J$, at a total endpoint
+cost $O(HJ)$ before the factor $M/(H\sqrt\rho)$. In
+\[
+ F_j(q+u)=F_j(q)+\sum_{i=1}^6 A_i(j,q)u^i+R_{j,q}(u)
+\]
+we have $|R'_{j,q}(u)|\ll\rho J^6/U^7\ll1/J$ on $[0,J]$. In particular
+\[
+ \sum_{u=1}^{J-1}\sup_{(j,q)\in\Omega}
+ \big|e(R_{j,q}(u+1))-e(R_{j,q}(u))\big|\ll1 .
+\]
+Partial summation
+reduces the averaged term to $1/J$ times a uniform bound for
+\[
+ \left|\sum_{(j,q)\in\Omega}d_{j,q}\sum_{u=1}^J b_u
+       e\left(\sum_{i=1}^6 A_i(j,q)u^i\right)\right|,
+ \qquad |d_{j,q}|,|b_u|\le1 .
+\]
+Here $d_{j,q}$ includes the original interval restriction and constant
+phase, while $b_u$ can implement any common prefix.
+
+We detail the input from Wang \cite[Proposition~2.1 and Lemma~2.2]{Wa}.
+For a set of $L$ points with fifth and sixth coordinates bounded in
+modulus by $D_0,D'$ respectively, $J^{-4}\le D_0\le1/4$, put
+$\Delta=1+D'J^6$. Let $P_0$ count pairs within $J^{-i}$ in
+coordinate $i$, modulo one for $i\le4$ and in $\R$ for $i=5,6$.
+The bound for the last display restricted to those points, divided by
+$J$, is
+\[
+ \preceq (\Delta D_0)^{1/30}L^{1-2/30}P_0^{1/30}
+          +\Delta^{1/20}L^{1-2/20}P_0^{1/20}.
+\]
+For clarity, the level estimate used here, for a degree-five Weyl sum
+$W(y)=\sum_{u=1}^J b_u e(\sum_{i=1}^5 y_i u^i)$ and
+$J^{-4}\le |I|\le1$, is
+\[
+ |\{y\in\T^4\times I:|W(y)|>\lambda\}|
+ \preceq J^{-15}\big\{|I|(J/\lambda)^{30}+(J/\lambda)^{20}\big\}.
+\]
+We recall its deduction in \cite[\S2.1]{Wa} to identify the precise
+decoupling input. Use Lemmas~12.3 and~12.4 of Jeong and Oh
+\cite{JO}. Pad to a dyadic
+$N$ with $J<N\le2J$, put $R=N^5|I|$, and take small caps of width
+$N^{-1}=R^{-\beta_1}$, $1/5\le\beta_1\le1$.
+For uniformity one can first enlarge $I$ by at most $N^\varepsilon$
+so that $-\log_N|I|$ lies on a fixed finite mesh in $[0,4]$.
+In variables $x_i=N^iy_i$, multiply each summand of frequency
+$(u/N,\ldots,(u/N)^5)$ by a common Schwartz cutoff of modulus
+at least one on $[0,N^5]^4\times N^5 I$, Fourier supported in
+$[0,cN^{-5}]^4\times[0,c/R]$ for small $c$. Such a cutoff is obtained
+by translating and dilating a fixed band-limited function.
+The packets lie in distinct small caps. The first coordinate
+starts at a cap endpoint, the next three Taylor coordinates are
+$O(cN^{-5})$, and the last is $O(c/R)$. Their suprema are bounded and the
+sum of their squared $L^2$ norms is $O(N^{21}R)$.
+
+Write $F$ for the sum of the packets and $G_\nu$ for the sum of
+squared moduli of its canonical cap pieces of width $R^{-1/5}$ in
+a cap $\nu$ of width $s\ge R^{-1/5}$. Lemma~12.3 at exponent $16$
+bounds $\lambda^{16}|\{|F|>\lambda\}|$ by $\preceq\sum_\nu
+\int G_\nu^8$ restricted to $G_\nu>c_\varepsilon R^{-\varepsilon}
+\lambda^2s^2$. Raising the integrand power to ten there gives a
+bound for $\lambda^{20}|\{|F|>\lambda\}|$ with weight $s^{-4}$
+and an arbitrarily small power loss. By Lemma~12.4(ii) the factor
+multiplying the packet energy in $\nu$ is then
+$s^{-4}(Ns)^9=N^9s^5$. If the threshold is below $CNs$, this
+is $\preceq N^{14}\lambda^{-10}$. Otherwise Lemma~12.4(iii)
+supplies $(R^{-1/5}/s)^5$, giving $N^9/R$. Sum the energies
+at each width. The change of variables contributes $N^{-15}$ and
+the first four variables cover $N^{4+3+2+1}$ periods in total. Hence
+the original level measure is
+\[
+ \preceq N^{-25}(N^{21}R)
+ \big(N^{14}\lambda^{-30}+N^9R^{-1}\lambda^{-20}\big),
+\]
+as asserted since $R=N^5|I|$.
+
+For the sieve, smooth each point on $\T^4\times\R^2$ by a probability
+box of radii $1/(4J^i)$ in coordinate $i$. Its Fourier multiplier
+at $(u,\ldots,u^6)$ has modulus at least $(2/\pi)^6$ and can be
+divided out of $b_u$. The weighted density has $L^1$ norm at most $L$
+and squared $L^2$ norm $O(J^{21}P_0)$ by box overlap. On its support
+the fifth interval has length between $J^{-4}$ and $3D_0$, the sixth
+length is $O(\Delta J^{-6})$. Fixing the sixth coordinate absorbs
+its phase into $b_u$. Thus the level measure on the support is
+\[
+ \preceq J^{-21}\Delta\big\{D_0(J/\lambda)^{30}+(J/\lambda)^{20}\big\}.
+\]
+Integrate in $\lambda$ the minimum of $L$ and the $L^2$ norm times
+the square root of this measure. Splitting the two terms uses
+$\int_0^\infty\min(L,A(J/\lambda)^s)\,d\lambda
+=\frac{s}{s-1}JL^{1-1/s}A^{1/s}$ for $s=15,10$, proving the sieve bound.
+
+\paragraph{The full fifth-coordinate range.}
+Take $D=C\rho/U^5$, $D'=C\rho/U^6$ with $C$ large enough to cover
+$A_5,A_6$. Then $J^4D=C/(Jb)\gg1$ and $\Delta\asymp 1/a$.
+If $D\le1/4$ take $D_0=D$. Otherwise partition $[-D,D]$ into
+$B\ll1+D$ disjoint pieces of radius at most $D_0=1/4$, assigning
+boundary points only once. Subtract each center from $A_5$ on its
+piece and absorb the center phase into $b_u$. This leaves ordinary
+fifth-coordinate differences unchanged within each piece. With $B=1$
+in the unsplit case, the populations $L_i$ and pair counts $P_i$ satisfy
+$\sum L_i\ll HU$ and $\sum P_i\le P$ by dropping the first three
+tests. For $s=30,20$ H\"older gives
+\[
+ \sum_i L_i^{1-2/s}P_i^{1/s}
+ \le B^{1/s}\Big(\sum_i L_i\Big)^{1-2/s}
+              \Big(\sum_i P_i\Big)^{1/s}.
+\]
+Thus $BD_0\ll D$ for the first term, while the second costs at most
+$(1+D)^{1/20}$. Since $M HU/(H\sqrt\rho)=\sqrt\rho$, we have
+\[
+ S\preceq\sqrt\rho\left[
+ \left(\frac{\Delta D}{HU}\right)^{1/30}
+ +\left(\frac{\Delta(1+D)}{HU}\right)^{1/20}\right]
+ +\frac{MJ}{\sqrt\rho}+1 .
+\]
+Using $\rho^2=THU$, the three exponents are
+\[
+ \frac{1+4p+5m+6\xi}{30},\qquad
+ \frac{1+3p+6\xi+(5m-4p)_+}{20},\qquad
+ \xi-p/2 .
+\]
+The extra numerator $(5m-4p)_+$ is at most $.004$ and vanishes
+after the first branch. For the first exponent evaluate at the
+upper endpoints $(p,m)=(.6252,1/2),(.638,1/2),(.644,.48),(p_*,.48)$
+with the corresponding one-sided values of $\xi$. The maximum is
+$.30864$. The last exponent is below $.217$. The second is at most
+$.30828$ on the first two branches and on the third it is
+\[
+ \frac{1+8p}{20}+\frac{3\eta}{10}
+ \le\frac{21}{68}+\frac{3\eta}{10}.
+ \tag{41}\label{eq:41}
+\]
+Taking $\eta$ sufficiently small gives the claimed bound with
+arbitrarily small loss.
+\subsection{The standard lengths and the cubic estimate}
+
+Suppose \(p_*\le p\le p_{\max}\), still with \(h\ge h_0\). For \(m\le .4\)
+use the exponent pair
+\[
+ B(18/199,593/796)=(195/796,470/796)
+\]
+up to an arbitrarily small loss, by \cite[Lemma 1.1, (1.6)]{TY} and the
+classical \(B\)-process. Indeed, after removing the constant term and
+changing sign if needed, the first derivative of the phase at harmonic
+\(a\asymp H\) is \((aT/4)(x+\omega)^{-2}\), with
+\(\omega\in\{0,\pm1/4\}\). Its fixed-order derivatives agree with those
+of \((aT/4)x^{-2}\) up to relative errors \(O_j(M^{-1})\), and
+\(aT/M^2\asymp T^{p-m}\) grows by a power.
+Thus the exponent in \eqref{eq:34} is at most
+\[
+ \frac{195p+275m}{796}\le .307512<\theta.
+\]
+
+\paragraph{The dissection for \(m>.4\).}
+Use the three lengths of \cite[(5.1)]{C},
+\[
+ N_{\rm I}=2^{18/35}M^{57/35}H^{-22/35}T^{-17/35},\qquad
+ N_{\rm II}=\left(\frac{M^6}{TH^5}\right)^{1/7},\qquad
+ N_{\rm III}=2\left(\frac{M^6}{T^2H}\right)^{1/3}.
+\]
+Take the ceiling of \(N_{\rm I}\) if \(Z\le0\), equivalently
+\(HM^9\ge T^4\), and of \(\min(N_{\rm II},N_{\rm III})\) otherwise.
+Call the three cases I, II and III according to the length selected,
+breaking ties in favor of II. Ignoring fixed factors, their exponents are
+\[
+ n_{\rm I}=m+\frac{5-22p}{35},\qquad
+ n_{\rm II}=n_{\rm I}+\frac{3Z}{35},\qquad
+ n_{\rm III}=n_{\rm I}+\frac{8p-5}{35}-\frac{Z}{15}.
+\]
+We verify the comparisons in the proof of \cite[Lemma 5.1]{C}, since
+the range of \(\tau\) here extends beyond the one used there.
+In terms of \(\tau,h\) the three exponents are
+\[
+ \frac{57\tau+35h-17}{35},\qquad
+ \frac{6\tau+h-1}{7},\qquad
+ \frac{6\tau+5h-2}{3}.
+\]
+Each exceeds \(1/10\). For the first use \(m>.4\) and
+\(p\le47/68\) in \(n_{\rm I}\), for the second use
+\(\tau\ge\theta,\ h\ge h_0\), and for the third use
+\(6\tau+5h=5m+\tau>2+\theta\).
+
+With \(R\) as in Section 7, the exponents of the following ratios are
+bounded above by the larger of the two entries in each row.
+\[
+\begin{array}{c@{\qquad}cc}
+ H/R^2 &(8-33\tau)/70 &(1-3\tau-h_0)/3\\
+ H/N &(17-57\tau)/35 &(2-6\tau-2h_0)/3\\
+ R/H &3(8\tau-3)/35 &(3\tau-2h_0-1)/6\\
+ N/M &(22\tau-17)/35 &(-\tau-6h_0-1)/7\\
+ HN^3T/M^4 &(31\tau-16)/35 &(\tau-1)/5\\
+ H^2N^3/(MR^4) &(8\tau-3)/7 &(8\tau-3)/16
+\end{array}
+\]
+For the first row use \(HNT/M^3\) before rounding \(R\), which
+then gives \(R\asymp(M^3/(NT))^{1/2}\). On I insert
+\(m\ge(4+\tau)/10\). For \(Z>0\) use \(m<(4+\tau)/10\)
+and \(N\ll N_{\rm II},N_{\rm III}\), taking the larger reciprocal
+when bounding \(1/N\). In particular the last two rows for \(Z>0\)
+follow from
+\[
+ N\ll N_{\rm II}^{7/16}N_{\rm III}^{9/16}\asymp T^{m+\tau/2-7/16},
+ \qquad \tau/2-5/16\le(\tau-1)/5.
+\]
+All entries are below \(-.0024\) at \(\tau=\theta,1-p_*\), hence
+throughout by affinity.
+
+These checks give the size conditions of \cite[Sections 5.2 and 5.4]{C}
+including \(HN^2/(MR^2)=o(1)\). In the notation of \cite[(1.1)]{C}
+we have \(\alpha=\omega/M\) and \(\kappa=0\) or \(\pm M/(4T)\).
+Thus the derivative checks there apply unchanged, with the integral
+linear term \(\lceil2T/M^2\rceil x\) added to \(f\) for the dissection.
+In particular the substitution \((2M,2H,2T)\) with auxiliary modulus
+one in \cite[Lemma 8.2]{W} gives, by \cite[(5.9)--(5.10)]{C},
+\[
+ B_Q\preceq \frac{M^2R^4}{H^2N^4}\left(\frac QH\right)^{2/3}
+ \qquad(R\le Q\le c_*H).
+\]
+The extra factor on I is bounded since \(T^4/(64HM^9)\le 1\).
+On II and III the ceiling gives precisely the comparison in
+\cite[(8.20)]{W}.
+
+At these lengths use the completion in \cite[Section 5.4]{C}.
+The cuts in \(k\) and \(\ell/\sqrt k\) are separated from the arc
+indices by \cite[Lemma A.1]{C}, and partial summation removes the
+smooth amplitude, with total coefficient cost \(O(\log^2 T)\).
+This gives the blocks \(S_Q\) of \cite[(5.13)--(5.14)]{C} with
+fixed coefficients for the distribution bound
+\cite[Theorem 6.1]{C}. Take \(\eta=C_\eta R^2/(NH)\).
+Its hypotheses \(1\le L<K\le\eta^{-1}\le KL\) follow from
+\(L\asymp Wt,\ K/L\asymp N/H,\ \eta K\asymp C_\eta Q/H\)
+and \(\eta KL\asymp C_\eta t^2\), choosing \(C_\eta\) large and
+then \(c_*\) small. For each fixed fourth coordinate \(x_4\) absorb
+\(e(x_4\ell/\sqrt k)\) into the coefficients. The third coordinate
+has width \(\asymp (NR^2/Q^3)^{1/2}\asymp(\eta L\sqrt K)^{-1}\),
+as required. The two distribution terms use
+\[
+ E_4=\bigl(KL^2(L+\eta K^2)\bigr)^{1/4},\qquad E_6=(KL)^{1/2}.
+\]
+With the preceding \(B_Q\) and \(n_Q\ll (M/N)t^{-2}\), the
+distribution form of the double large sieve
+\cite[Lemma B.1, (B.2) and (5.15)]{C} gives
+\[
+ \frac{S_Q}{H}\preceq \frac{MR}{NH}\sum_{q=4,6} t^{-3+20/(3q)} W^{4/(3q)} E_q.
+\]
+Indeed the sieve volume is \(\asymp W^2Y^2t^2\) as in \eqref{eq:36}.
+Here \(E_6\asymp \sqrt{NH}\,t/R\) and
+\[
+ E_4\ll N^{1/4}H^{3/4}t/R+N^{1/2}H^{1/4}t^{5/4}/R^{3/4}.
+\]
+The three powers of \(t\) are \(-8/9,-1/3,-1/12\), respectively.
+The last contribution is \(W^{-5/36}\) times the first at \(t=1\).
+Summing and including the transformation error gives
+\[
+ S\preceq A+(H/M)^{1/2}A^{3/2},\qquad
+ A=\frac{M}{\sqrt{HN}}W^{2/9}.
+\]
+Substitution as in \cite[(5.4)--(5.5)]{C} gives the two exponents
+\(c_0,(3c_0-\tau)/2\), where
+\[
+ c_0=
+ \begin{cases}
+ (14-4p-7m)/27 &\text{on III},\\
+ (10-p-Z_+)/30 &\text{on I or II}.
+ \end{cases}
+\]
+Both fit if \(c_0\le\theta\), since \(\tau\ge\theta\).
+On III with \(c_0>\theta\) we must therefore treat
+\[
+ .4<m<m_0(p)=\frac{14-4p-27\theta}{7}\le .439076.
+\]
+
+\paragraph{The dual cubic sum.}
+For this range set
+\[
+\begin{gathered}
+ U=\rho/M=T^u,\quad u=p-m,\qquad
+ J=\lfloor U\rho^{-1/4}\rfloor\asymp T^x,\quad x=3p/4-m,\\
+ Z_0=\rho/U^2=T^b,\quad b=2m-p,\qquad
+ \lambda=2p-3m,\qquad \eta_1=(3b-u)/7=m-4p/7.
+\end{gathered}
+\]
+In particular \(U/Z_0=T^\lambda\). Substitution at \(m=.4,m_0(p)\)
+and \(p=p_*,p_{\max}\) verifies the affine comparisons
+\[
+\begin{gathered}
+ x>0,\quad \lambda<2x,\quad 0<\eta_1<b/2,\quad
+ b-h=1+m-2p>0,\quad p/4-h=1-m-3p/4>0,\\
+ 6p+5\ge19m,\qquad 3m+p<1.965 .
+\end{gathered}
+\]
+
+Write \(a\) for the harmonic in \eqref{eq:34}. The van der Corput
+transformation of \cite[(3.7)--(3.9)]{C} gives
+\[
+ S\ll\frac{M}{H\sqrt\rho}
+ \sup_{c_a,I_a}\left|\sum_{H\le a<2H} c_a
+       \sum_{q\in I_a\cap\Z}e(f_a(q))\right|
+       +\frac{M}{\sqrt\rho}+\log(2+U),\qquad
+ f_a(q)=\sqrt{Taq}-\omega q ,
+\]
+where \(|c_a|\le1\) and \(I_a\subset[U/100,2U]\) are intervals.
+Indeed the phase \(aT/(4(v+\omega))\) has second derivative
+\(\asymp\rho/M^2\) and first derivative \(-q\) at
+\(v=\sqrt{Ta}/(2\sqrt q)-\omega\). The transformed weight
+\((Ta)^{1/4}/(2q^{3/4})\) has supremum and variation
+\(O(M/\sqrt\rho)\), giving the stated form by partial summation.
+The constant phase and the original harmonic restriction are
+absorbed into \(c_a\).
+
+Average the inner sum after replacing \(q\) by \(q+j\) for
+\(1\le j\le J\), at cost \(O(HJ)\) inside the supremum.
+The coefficients through degree three are
+\[
+ A_i(a,q)=\binom{1/2}{i}\sqrt{Ta}\,q^{1/2-i}
+             -\omega\mathbf 1_{\{i=1\}},\qquad 1\le i\le3.
+\]
+The remainder has \(j\)-derivative \(O(\rho J^3/U^4)=O(1/J)\).
+Partial summation thus reduces to a common prefix in \(j\) with
+bounded coefficients depending on \((a,q)\). Indeed one takes the
+supremum over the common integration endpoint after summing over
+\((a,q)\), absorbing \(J\) times the differentiated weight into
+these coefficients.
+
+Let \(B\) count ordered pairs in the full rectangle
+\(H\le a<2H,\ U/100\le q\le2U\) of integers satisfying
+\[
+ \|A_2(a',q')-A_2(a,q)\|_{\R/\Z}\ll J^{-2},\qquad
+ |A_3(a',q')-A_3(a,q)|\ll J^{-3}.
+\]
+We claim that with \(q_*=12-2\lambda_+/x\),
+\[
+ S\preceq T^{p/4}+T^{p/2}
+       \left(\frac{T^{(-\lambda)_+}B}{(HU)^2}\right)^{1/q_*}.
+ \tag{42}\label{eq:42}
+\]
+Center the first two coefficients modulo one and keep the third
+in \([-CT^{-\lambda},CT^{-\lambda}]\). Apply
+\cite[Lemma B.1, (B.1)]{C} with frequencies \((j,j^2,j^3)\)
+and widths \(J,J^2,J^3\). Dropping the first pair test and
+relaxing the second to circular distance gives at most \(B\)
+pairs. The volume factor is
+\[
+ P\asymp J^6T^{-\lambda}\asymp J^{q_*/2}T^{(-\lambda)_+},
+\]
+since \(J^3T^{-\lambda}\gg1\). For coefficients \(|b_j|\le1\),
+\cite[Theorem 2]{GM} bounds the normalized moment on two periods
+and an interval \(I_3\) of length \(J^{-\sigma}\) by
+\[
+ \Avg_{\alpha\in\T^2\times I_3}
+ \left|\sum_{j=1}^J b_j e(\alpha_1j+\alpha_2j^2+\alpha_3j^3)\right|^{2s}
+ \preceq J^s+J^{2s-6+\sigma},
+ \qquad 0\le\sigma\le2,\quad s\ge1 .
+\]
+Take \(\sigma=\lambda_+/x\) and \(2s=q_*\). If \(\lambda<0\),
+cover the third interval by unit periods of comparable total length
+only for this integral, retaining the Euclidean pair test above.
+Otherwise a bounded number of translates of \(I_3\) suffices.
+This gives normalized norm \(\preceq J^{1/2}\), including prefixes
+by zero extension. For uniformity one can round \(\sigma\) down on
+a fixed mesh of step \(\delta\), enlarging the integration interval
+and using the corresponding order. The pair tests stay fixed,
+and since \(HU\ll T^2\) and \(B\gg HU\), the change in the final
+exponent is \(O(\delta)\), absorbed in the arbitrary loss.
+The sieve now bounds the shifted sum before division by \(J\) by
+\[
+ \preceq (HU)^{1-2/q_*}(PB)^{1/q_*}J^{1/2}.
+\]
+As \(MU/\sqrt\rho=\sqrt\rho\) and \(MJ/\sqrt\rho\ll T^{p/4}\),
+this proves \eqref{eq:42}.
+
+\paragraph{Stationarity of the quadratic difference.}
+For \(a'=a\), the cubic test gives
+\(|q'-q|\ll U^4/(\rho J^3)\asymp J\).
+The quadratic coefficient is monotone with derivative
+\(\asymp T^{-\lambda}\). Each possible integer difference up to
+the tolerance admits \(O(1)\) choices of \(q'\) since
+\(J^{-2}T^\lambda\ll1\). The total for equal harmonics is
+\(O(HU(1+JT^{-\lambda}))\).
+
+By symmetry let \(a'>a\), and put \(d=(a'/a)^{1/5}-1\asymp D\)
+on a dyadic interval. Then \(1/H\ll D\ll1\) and
+\(J/U\asymp\rho^{-1/4}=o(1/H)\). As
+\(A_3(a',(1+d)q)=A_3(a,q)\), the cubic test gives
+\(q'=(1+d)q+O(J)\). Also
+\(A_2(a',(1+d)q)=(1+d)A_2(a,q)\). Thus the quadratic test
+produces a positive integer \(l\) with
+\[
+ l=\frac{d\sqrt{Ta}}{8q^{3/2}}+O(JT^{-\lambda}+J^{-2})
+   \asymp DZ_0.
+\]
+Indeed \(JT^{-\lambda}=Z_0J/U=o(DZ_0)\) and
+\(DZ_0\gg Z_0/H\) grows by a power. Set
+\[
+ q_0=\left(\frac{d\sqrt{Ta}}{8l}\right)^{2/3},\qquad
+ k_0=dq_0,\qquad k=q'-q .
+\]
+Then \(q_0\asymp U\), and inversion gives
+\(|q-q_0|\ll J/D=o(U)\), using \(J^{-2}\ll JT^{-\lambda}\).
+
+For \(\Psi(v,k)=A_2(a',v+k)-A_2(a,v)\) we have
+\(\Psi(q_0,k_0)=-l\) and \(\partial_v\Psi(q_0,k_0)=0\)
+since \(\partial_q A_2=3A_3\).
+Between \(q_0\) and \(q\), the two terms of
+\(\partial_v^2\Psi(v,k_0)\) differ by \(O(D\rho/U^4)\)
+because \(a'/a=1+O(D)\) and \(k_0=O(DU)\).
+Also \(|\partial_k\Psi(q,\cdot)|\asymp\rho/U^3\) between
+\(k_0\) and \(k\). Taylor's formula therefore gives
+\[
+ |k-k_0|\ll\frac{U^3}{\rho}
+ \left(J^{-2}+\frac{D\rho}{U^4}\frac{J^2}{D^2}\right).
+\]
+As \(J^2/U\asymp T^{-b/2}\), this yields
+\[
+ |k-k_0(l)|\ll T^{-b/2}/D,\qquad
+ k_0(l)=\frac{T^{1/3}}4\bigl((a')^{1/5}-a^{1/5}\bigr)^{5/3}l^{-2/3}.
+ \tag{43}\label{eq:43}
+\]
+There are \(O(J/D)\) choices for \(q\) per quadruple
+\((a,a',l,k)\), and \(q'=q+k\) is fixed thereafter.
+
+\paragraph{Counting when \(\lambda<0\).}
+For fixed \(a,a'\) the phase \(k_0(l)\) is a multiple of
+\(l^{-2/3}\) of size \(\asymp DU\) on \(l\asymp DZ_0\).
+On any subinterval of this range, for integers \(j\ge1\),
+\[
+ \frac1{DZ_0}\left|\sum_l e(jk_0(l))\right|
+ \preceq (jDU)^{1/6}(DZ_0)^{-1/2}+(jDU)^{-1}.
+\]
+Use the classical exponent pair \((1/6,2/3)\) when \(jU/Z_0\)
+is large, and the second derivative test when it is bounded above
+and below by positive constants. Below a sufficiently small fixed
+constant the derivative is monotone and stays at distance
+\(\gg jU/Z_0\) from the integers, giving the second term.
+
+Take the Erd\H{o}s--Tur\'an cutoff to be the integer part of
+\[
+ V_0=(DZ_0)^{3/7}(DU)^{-1/7}=T^{\eta_1}D^{2/7}.
+\]
+The first term summed with weights \(1/j\) costs
+\(\ll(V_0DU)^{1/6}(DZ_0)^{-1/2}=1/V_0\) up to the arbitrary loss.
+The second costs \(O(1/(DU))\ll1/V_0\), as \(D\gg H^{-1}\)
+and \(u-\eta_1\ge5h/7\) by \(6p+5\ge19m\).
+Consequently the number of pairs \((l,k)\) in \eqref{eq:43} is
+\[
+ \preceq DZ_0\left(T^{-b/2}/D+T^{-\eta_1}D^{-2/7}\right).
+\]
+Direct counting gives the same bound if \(V_0<2\) or the tolerance
+exceeds \(1/2\). There are \(O(H^2D)\) harmonic pairs on this dyad.
+Multiplying also by \(O(J/D)\) and summing, using \(\eta_1<b/2\),
+gives
+\[
+ B\preceq HU(1+JT^{-\lambda})+H^2Z_0JT^{-\eta_1},\qquad
+ \frac{B}{(HU)^2}\preceq T^{-3x-\eta_1}.
+\]
+Indeed \(Z_0J/U^2\asymp T^{-3x}\) and \(HU=T^{2p-1}\).
+For the equal harmonics,
+\[
+ 2p-1-(x-\lambda)_+\ge 3x+\eta_1=47p/28-2m
+\]
+by \(p>7/11\) and \(m>.4\).
+The second exponent in \eqref{eq:42} is thus at most
+\[
+ \frac p2-\frac{3x+\eta_1+\lambda}{12}
+ =\frac{65p}{336}+\frac{5m}{12}\le .308124<\theta,
+\]
+by substituting \(m_0(p)\) and checking the two endpoints in \(p\).
+
+\paragraph{Counting in aggregate when \(\lambda\ge0\).}
+Put
+\[
+ \eta_0=\frac{2h+b-u}{2}=\frac{5m-2}{2}.
+\]
+We have \(U\ge H^2\) and \(0<\eta_0<b/2\) since
+\(u-2h=2-3m-p>0\) and \(m>.4\). Also \(Z_0\le U\).
+We claim
+\[
+ \#\{(a,a',l,k)\text{ in this dyad satisfying \eqref{eq:43}}\}
+       \preceq H^2DZ_0T^{-\eta_0}.
+ \tag{44}\label{eq:44}
+\]
+There are \(O(H^2D)\) harmonic pairs and \(O(DZ_0)\) choices
+of \(l\) per pair. For \(D\ll T^{-\eta_0}\), direct counting of
+\(O(1+T^{-b/2}/D)\) choices of \(k\) suffices. For larger \(D\)
+the tolerance is \(o(1)\). Enlarge the positive count to a common
+interval \(l\asymp DZ_0\) independent of \(a,a'\), and apply
+Erd\H{o}s--Tur\'an to all the fractional parts of \(k_0(l)\)
+together, with cutoff \(\lfloor T^{\eta_0}\rfloor\).
+The length and truncation terms cost
+\[
+ \ll H^2D^2Z_0(T^{-b/2}/D+T^{-\eta_0})
+ \ll H^2DZ_0T^{-\eta_0}.
+\]
+For frequencies \(j\asymp V\) up to the cutoff, remove the absolute
+values of the individual exponential sums by unimodular weights
+depending only on \(j\), bounding \(1/j\) by \(O(1/V)\).
+Write \(jk_0(l)=F\xi_{aa'}\zeta_{jl}\), where
+\[
+ \xi_{aa'}=\left(\frac{(a')^{1/5}-a^{1/5}}{DH^{1/5}}\right)^{5/3},
+ \qquad
+ \zeta_{jl}=\frac jV\left(\frac l{DZ_0}\right)^{-2/3},\qquad
+ F=\frac{VDU}{4}.
+\]
+Indeed \(TH=\rho^2/U=U^3 Z_0^2\). Both coordinates range over
+fixed compact subintervals of \((0,\infty)\).
+
+Let \(B_\xi,B_\zeta\) count ordered pairs at distance \(O(1/F)\)
+in their respective sets, with multiplicity. For the first count
+the two differences of fifth roots must be within
+\(O(H^{1/5}D/F)\). Dropping the dyad restriction after this
+implication, Robert--Sargos \cite[Theorem 2]{RS} with exponent
+\(1/5\) gives
+\[
+ B_\xi\preceq H^2+H^4/(VU)\ll H^2 .
+\]
+For the second count we need \(j/j'=(l/l')^{2/3}+O(1/F)\).
+Let \(R_1,R_2\) be dyadic sizes of the reduced denominators of
+\(j/j'\) and \(l/l'\). Distinct ratios within each dyad have spacing
+\(\gg R_i^{-2}\), also after taking the \(2/3\) power on the
+fixed compact range. Counting from either side gives
+\[
+ O\bigl(\min(R_1^2,R_2^2)+R_1^2R_2^2/F\bigr)
+\]
+pairs of ratios. Their multiplicity is \(O((V/R_1)(DZ_0/R_2))\).
+As \(R_1R_2\ll VDZ_0\ll F\), summing gives \(B_\zeta\preceq VDZ_0\).
+The double large sieve \cite[Lemma 8]{RS} thus bounds this frequency
+block by
+\[
+ \preceq V^{-1}\sqrt{FB_\xi B_\zeta}
+ \preceq HD\sqrt{UZ_0}=H^2DZ_0T^{-\eta_0}.
+\]
+This proves \eqref{eq:44} after summing over \(V\).
+
+Multiplying by \(O(J/D)\) and summing the dyads yields
+\[
+ \frac{B}{(HU)^2}\preceq T^{-3x-\eta_0}.
+\]
+The equal harmonics fit since
+\[
+ 2p-1-(x-\lambda)_+-(3x+\eta_0)
+ =b/4-(x-\lambda)_+=\min(b/4,\lambda/2)\ge0.
+\]
+The second exponent in \eqref{eq:42} is now bounded by
+\[
+ F(p,m)=\frac p2-
+ \frac{(9p/4-m/2-1)(3p/4-m)}{5p-6m}.
+\]
+This expression increases with \(m\) all the way to \(m_0(p)\),
+since \(9p/4-m/2-1\) and \((3p/4-m)/(5p-6m)\) are positive and
+decreasing there. Moreover
+\[
+ \frac{d^2}{dp^2}F(p,m_0(p))=
+ \frac{7(27\theta-14)(297\theta-95)}{(162\theta+59p-84)^3}>0.
+\]
+The endpoint values are below \(.30535\) and \(.308173\),
+respectively. This completes branch III.
+
+\paragraph{The remaining region.}
+On I and II the standard bound suffices when \(p+Z_+\ge10-30\theta\).
+Since \(m\le1/2\) gives \(Z\ge-p\), and on II comparison of
+\(n_{\rm II}\) with \(n_{\rm III}\) gives \(16Z\le3(8p-5)\)
+up to fixed length factors, it remains to consider
+\[
+ -p\le Z\le\frac{3(8p-5)}{16},\qquad
+ p+Z_+\le P_*:=10-30\theta=\frac{25}{34}.
+ \tag{45}\label{eq:45}
+\]
+Fixed length factors move these boundaries by \(O(1/\log T)\),
+which costs only bounded factors in the power estimates.
+\subsection{The last two moment estimates}
+It remains to cover \eqref{eq:45}. Following the length adjustment in
+\cite[Section II.9]{H}, put $N_*=M\rho^{-2/5}T^{-Z_+/15}$.
+For $Z\le0$ take $N=\lceil cN_*\rceil$ with a fixed small $c>0$.
+For $Z>0$ take $N=\lceil N_*/\log T\rceil$. This division ensures the fixed
+constants in the spacing inequalities, even when $Z$ is close to zero.
+The ideal exponents, computed before constant factors, logarithms and rounding, are
+\[
+ n=m-\frac{2p}{5}-\frac{Z_+}{15},\qquad
+ w=\frac{4p}{5}-\frac12-\frac{Z_+}{30},\qquad
+ y=\frac p5-\frac{2Z_+}{15}.
+ \tag{46}\label{eq:46}
+\]
+We first check the hypotheses at these lengths.
+
+\paragraph{Dissection and sampling.}
+Use $m=(5-p-Z)/10$, $h=m+p-1$ and $r=h-w$. In particular,
+\begin{align*}
+ 2r-h&=m-3p/5+Z_+/15,& n-h&=1-7p/5-Z_+/15,\\
+ 4m-h-3n-1&=(p+Z_+)/5,& n-r-2w&=3/2-11p/5-Z_+/30 .
+\end{align*}
+On $p_*\le p\le 2/3$ enlarge the region to $-p\le Z\le3(8p-5)/16$.
+On $2/3\le p\le p_{\max}$ use $-p\le Z\le P_*-p$.
+All these expressions are affine on either side of $Z=0$. Substitution
+of the two endpoints in $p$, each with the lower, zero and upper
+values of $Z$, gives the following minima on the enlarged regions.
+\[
+\begin{array}{@{}lccccccc@{}}
+\toprule
+ &m&n&r&w&2r-h&n-h& n-r-2w\\
+\midrule
+ p_*\le p\le 2/3 &41/96&5/32&1/16&9/544&1/32&1/16&1/32\\
+ 2/3\le p\le p_{\max}&29/68&5/34&19/306&19/612&1/68&1/34&-3/136\\
+\bottomrule
+\end{array}
+\]
+The positive margins persist under exponent changes of size
+$O(\log\log T/\log T)$. Thus $R<H<N<M$, $N/H$ grows by a power,
+and $H/R^2+HN^2/(MR^2)\ll1$ as required for the first two transformations.
+The sampling widths satisfy $KLt^{-2}\asymp Y$ and $Lt^{-2}\asymp W/t\gg1$.
+In the second region the last column can be negative. The third
+transformation in \eqref{eq:37} needs only $N/R\gg W$, which follows
+from $n-h>0$. We use the local estimates of Sections 5 and 6 here,
+so the distribution estimate of \cite[Section 6]{C} is unnecessary.
+
+\paragraph{Counting close pairs.}
+For $Z\le0$, $Y^2\asymp M/N$ and $T/M^2\ll Y\ll M$ since
+$1-2m=(p+Z)/5\le p/5$. Thus \eqref{eq:39} applies.
+For $Z>0$, at the ideal powers we have
+\[
+ n=n_{\mathrm{III}},\qquad m+4r-2h-3n=Z/3,\qquad
+ n-n_{\mathrm{II}}=(8p-5)/35-16Z/105\ge0.
+\]
+The last inequality uses the actual region \eqref{eq:45}.
+The factor $1/\log T$ in $N$ gives $N\ll N_{\mathrm{III}}$ and
+$H^2N^3/(MR^4)\ll T^{-Z/3}(\log T)^{-5}$.
+We use the second bound of \cite[Lemma 8.1, (8.16)]{W}, in the form
+\cite[(II.6.4)]{H},
+\[
+ B_Q\preceq
+ \frac{M^2R^4}{H^2N^4}\left(\frac QH\right)^{2/3}
+ \left(1+(N/N_{\mathrm{II}})^{7/3}t^{-2/3}\right).
+ \tag{46a}\label{eq:46a}
+\]
+Here are details of the substitution. Use modulus one, Watt's
+parameters $(2M,2H,N,2T)$ and the auxiliary function of
+\cite[(5.2)--(5.3)]{C}. Then $P\asymp (T/M^2)Q$ in Watt's notation and
+$(2T)/(2M)^2\ge1/2$. The above inequalities give the size conditions in
+\cite[(2.6)--(2.9), (5.2), (8.14)]{W} for the retained $Q$, with $c_*$
+sufficiently small. The four widths are those of \cite[(5.9)]{C} up to
+constant factors. In particular $\Delta_1Q^2\asymp R^4/(HN)$,
+$\Delta_2\asymp 1/Y$ and $\Delta_4\asymp Q/H$.
+Subdivide the first width by $V=1+4\Delta_1 Q^2\asymp R^4/(HN)$,
+where the last comparison uses $N\ll N_{\mathrm{III}}$.
+This costs $O(V)$ by partitioning into boxes of the finer widths and
+applying Cauchy--Schwarz to the populations of neighboring boxes
+(use logarithms for the relative coordinate). The same argument absorbs
+fixed dilations in any coordinate. Watt's second bound, which dispenses
+with his condition (8.15), now gives
+\[
+ B_Q\ll V\frac{R^2}{Q^2}\left(PQ+\Delta_2\Delta_4^{2/3}P^2\right).
+\]
+The second term is comparable to the prefactor in \eqref{eq:46a}.
+The ratio of the first term to the second is comparable to
+$Y(M^2/T)(H/Q)^{2/3}\asymp (N/N_{\mathrm{II}})^{7/3}t^{-2/3}$,
+as asserted.
+
+\paragraph{The factors before the local norm.}
+Write $n_0=M/N$. Substituting $n_Q\ll n_0t^{-2}$ in \eqref{eq:36} and
+using $R^2\sqrt{KL}/(HQ)\asymp\sqrt{N/H}$ gives, before $D_q$,
+\[
+ \preceq \frac M{\sqrt{HN}}\,t^{-2}
+ \left(\frac{W^2Y^2t^6 B_Q}{n_0^2}\right)^{1/q}.
+\]
+For $Z\le0$ the quantity in parentheses is $\ll W^2t^8$.
+For $Z>0$ it is
+$\preceq W^{4/3}t^{20/3}(1+(N/N_{\mathrm{II}})^{7/3}t^{-2/3})$,
+by \eqref{eq:46a}. For $q=10,12$ the powers of $t$ absorb a factor
+$t$ from the norm. As $n\ge n_{\mathrm{II}}$ at the ideal powers
+on the latter range, an upper exponent after including this factor is
+\[
+ m-\frac{h+n}2+
+ \begin{cases}
+  2w/q,& Z\le0,\\
+  (4w+7(n-n_{\mathrm{II}}))/(3q),& Z>0.
+ \end{cases}
+ \tag{46b}\label{eq:46b}
+\]
+This also bounds the transformation error. Logarithmic changes cost
+only powers of $\log T$, including at equality.
+
+\paragraph{Order twelve.}
+For $p_*\le p\le2/3$ we have $4\le y/w\le68/9$ at the ideal powers.
+Indeed $y-4w=2-3p$ and a ratio of affine functions with positive
+denominator attains its extrema at vertices on each of the two pieces
+above. The identity for $y-4w$ holds also with the adjusted length,
+up to bounded scale factors. Thus \eqref{eq:20} in \eqref{eq:37}
+gives $D_{12}\preceq t$. Since $m-(h+n)/2=p/2-w$, both branches
+of \eqref{eq:46b} simplify by \eqref{eq:46} to
+\[
+ \frac5{12}-\frac p6\le\frac{21}{68}.
+ \tag{47}\label{eq:47}
+\]
+
+\paragraph{Order ten.}
+For $2/3\le p\le p_{\max}$ put $v=y/(6w)$. The same vertex check
+on the second region gives $3/7\le v\le2/3$. The lower bound leaves
+room for the logarithmic adjustment since $3/7>.428$, and the upper
+bound follows from $y-4w=2-3p\le0$ for the adjusted length as well.
+Bounded scale factors are absorbed in the charts. Proposition 8
+and \eqref{eq:37} give $D_{10}\preceq tW^{H(v)/10}$. Here $H(v)$ is
+the function in \eqref{eq:22}. Adding $wH(v)/10$ to \eqref{eq:46b}
+and substituting \eqref{eq:46} gives in both cases
+\[
+ \frac25-\frac{7p}{50}-\frac{Z_+}{150}+\frac{wH(v)}{10}.
+ \tag{48}\label{eq:48}
+\]
+For a branch $H(v)=A-Cv$ this becomes
+\[
+ \frac25-\frac A{20}
+ +\left(-\frac7{50}+\frac{2A}{25}-\frac C{300}\right)p
+ +\left(-\frac1{150}-\frac A{300}+\frac C{450}\right)Z_+ .
+ \tag{49}\label{eq:49}
+\]
+For $v\le .44$ use $A=13/4$, $C=607/120$. The coefficients of $p$
+and $Z_+$ are $3713/36000$ and $-169/27000$. Taking $p=47/68$,
+$Z_+=0$ gives $755911/2448000<.308788$.
+For $v\ge .44$ use $A=3073/1020$, $C=3073/680$. The coefficients
+are $1169/13600$ and $-1/150$. At fixed $p\ge2/3$, $v$ is nonincreasing
+in $Z_+$ since $6v=4+(2-3p)/w$. Hence $v\ge .44$ forces
+$p\le165/239$ by setting $Z_+=0$. The resulting upper bound is
+$177073/573600<.308705$. Both bounds are strictly below $\theta$.
+Continuity of the piecewise affine expression ensures that logarithmic
+length adjustments still cost only logarithms.
+
+\begin{proof}[Conclusion of the proof of Theorem 1]
+For clarity we collect the ranges in order, applying each row to the
+cases that remain. All entries allow an arbitrarily small positive
+loss in the exponent of $T$.
+\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+\textbf{Range}&\textbf{Estimate}&\textbf{Upper exponent}\\
+\midrule
+$h\le11/136$&Classical exponent pair&$\theta$\\
+$p\le .624$&Dual sixth derivative&$.308734$\\
+$.638\le p\le11/17,\ m\ge .48$&Order fourteen, \eqref{eq:40}&$\theta$\\
+$p\le11/17$&Fifth Taylor coefficient, \eqref{eq:41}&$\theta$\\
+$m\le .4$&Dual exponent pair&$.307512$\\
+$c_0\le\theta$&Standard dissection&$\theta$\\
+Branch III&Dual cubic, \eqref{eq:42}&$.308173$\\
+$11/17\le p\le2/3$&Order twelve, \eqref{eq:47}&$\theta$\\
+$2/3\le p\le47/68$&Order ten, \eqref{eq:48}&$.308788$\\
+\bottomrule
+\end{tabular*}
+\end{minipage}\par\medskip
+The critical value $p=11/17$ is where the increasing exponents in
+\eqref{eq:41} and \eqref{eq:40} meet the decreasing one in \eqref{eq:47},
+\[
+ \frac{1+8p}{20}=\frac{8+p}{28}=\frac5{12}-\frac p6=\frac{21}{68}.
+\]
+The bounds cover \eqref{eq:34} for every $p\le1-\theta$, uniformly in
+the prefixes. Summation over dyadic blocks costs only logarithms.
+The reduction in Section 7 gives $|E(T)|\ll_\varepsilon T^{21/68+\varepsilon}$.
+Taking $T=r^2$ and using $\varepsilon/2$ for the loss gives the radius bound.
+\end{proof}
+\clearpage
+\pdfbookmark[1]{References}{bibliography}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\mbox{arXiv:#1}}}
+\begingroup\small
+\begin{thebibliography}{GWZ}
+\raggedright
+\setlength{\itemsep}{9pt}
+\bibitem[C]{C} X. Cen, X. Gao, C. Zhang and J. Zhang. A new bound for the Gauss circle problem. Preprint, 2026. \arx{2610.21730v1}.
+
+\bibitem[DD]{DD} C. Demeter and F. Di Plinio. Logarithmic $L^p$ bounds for maximal directional singular integrals in the plane. Theorem 1, (1.7). \arx{1203.6624v1}.
+
+\bibitem[G]{G} S. Gan, D. Maldague and C. Oh. Sharp local smoothing estimates for curve averages. Section 4. \arx{2507.09696v4}.
+
+\bibitem[GM]{GM} L. Guth and D. Maldague. Small cap decoupling for the moment curve in $\mathbb R^3$. Theorem 2. \arx{2206.01574v2}.
+
+\bibitem[GWZ]{GWZ} L. Guth, H. Wang and R. Zhang. \href{https://doi.org/10.4007/annals.2020.192.2.6}{A sharp square function estimate for the cone in $\mathbb R^3$.} \emph{Annals of Mathematics} 192 (2020), 551--581.
+
+\bibitem[HB]{HB} D. R. Heath-Brown. A new $k$-th derivative estimate for exponential sums via Vinogradov's mean value. \emph{Proceedings of the Steklov Institute of Mathematics} 296 (2017). Theorem 2 of \arx{1601.04493v3}.
+
+\bibitem[H]{H} X. Hu. Power improvements: maxima of sine sums, the circle and divisor problems, and point-to-point geodesic counting on translation surfaces. Part II. \arx{2612.02554v1}.
+
+\bibitem[JO]{JO} S. Jeong and C. Oh. Amplitude dependent wave envelope type estimates for moment curves and applications. \arx{2611.26581v1}.
+
+\bibitem[K]{K} H. Ko, S. Lee and S. Oh. Sharp smoothing properties of averages over curves. \emph{Forum of Mathematics, Pi} (2023), Corollary 2.13. \arx{2105.01628v4}.
+
+\bibitem[RS]{RS} O. Robert and P. Sargos. \href{https://doi.org/10.1515/crelle.2006.012}{Three-dimensional exponential sums with monomials.} \emph{Journal f\"ur die reine und angewandte Mathematik} 591 (2006), 1--20. Theorem 2 and Lemma 8.
+
+\bibitem[TY]{TY} T. S. Trudgian and A. Yang. Toward optimal exponent pairs. Lemma 1.1 and (1.6) in the 2024 revision. \arx{2306.05599v3}.
+
+\bibitem[Wa]{Wa} X. Wang. A technical note on exponential sums and small cap decoupling. Proposition 2.1 and Lemma 2.2. \arx{2611.41762v2}.
+
+\bibitem[W]{W} N. Watt. \href{https://doi.org/10.4064/aa111-4-1}{On the mean squared modulus of a Dirichlet $L$-function over a short segment of the critical line.} \emph{Acta Arithmetica} 111 (2004), 307--403, Section 8.
+
+\end{thebibliography}
+\endgroup
+\end{document}
